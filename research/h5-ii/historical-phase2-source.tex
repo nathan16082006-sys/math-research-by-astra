@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,needspace}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\mathcal A}\newcommand{\M}{\mathcal M}\newcommand{\N}{\mathcal N}\newcommand{\R}{\mathbb R}\newcommand{\rk}{\operatorname{rk}}\newcommand{\WLP}{\mathrm{WLP}}\newcommand{\Exp}{\operatorname{exp}}
+\title{Rank Four Is the Least Rank of a Free Real Arrangement\protect\\ Without a Lattice of Regions}
+\author{\small AI-driven mathematical research supervised by Nathan Bellavia}
+\date{1 December 2026 --- Research Preview --- not peer reviewed\\[-1pt]\small Phase 2 Lean certification update}
+\hypersetup{pdftitle={Rank Four Is the Least Rank of a Free Real Arrangement Without a Lattice of Regions},pdfauthor={AI-driven research supervised by Nathan Bellavia},pdfsubject={Research Preview - not peer reviewed; Phase 2 Lean certification update},pdfkeywords={hyperplane arrangements, posets of regions}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Björner, Edelman and Ziegler observed in 1990 that every central real arrangement of rank at most three admits a base region whose region poset is a lattice, and asked whether freeness suffices in general. We establish that the least rank of a free counterexample is four, even within the inductively free class. Two explicit subarrangements of the reflection arrangement of type $F_4$, with 20 and 19 hyperplanes, have polynomial logarithmic bases and a uniform four-point obstruction to joins, requiring no region enumeration. A third, nonisomorphic 19-hyperplane arrangement has exponents $(1,6,6,6)$; its freeness is established by an explicit Saito basis and its region orders are checked by exact finite sign enumeration. Addition--deletion certificates establish inductive freeness for all three; the first two are also hereditarily MAT-free. An explicit extension produces irreducible, MAT-free, hereditarily inductively free counterexamples in every rank at least four. The computational claims are accompanied by reproducible certificates, not formal proofs in a proof assistant. No minimality in the number of hyperplanes or historical priority is asserted.
+\end{abstract}
+\section{Statement and lower bound}
+All arrangements in this paper are finite, real, central, with distinct hyperplanes. For a region $B$ of $\A$, let $S_B(C)$ be the hyperplanes separating $B$ and $C$. Define $P(\A,B)$ by $C\le_B C'$ if $S_B(C)\subseteq S_B(C')$. A sign cell of a collection of defining linear forms is an intersection of open half-spaces, so every nonempty sign cell is exactly one region. Following Delucchi \cite[\S5]{delucchi}, we say that $\A$ has the \emph{weak lattice property} (WLP) if $P(\A,B)$ is a lattice for at least one base $B$. The property is not the factorization of the rank-generating function, nor is it the requirement that every base give a lattice.
+
+\begin{theorem}\label{main}
+The least rank (and the least ambient dimension) of a central free real arrangement without WLP is four. The same least rank and dimension hold if free is replaced by inductively free, or by hereditarily inductively free and hereditarily MAT-free simultaneously.
+\end{theorem}
+Here and below hereditary freeness properties refer to every restriction to an intersection flat, including the ambient space. The lower bound does not require freeness. Essentialization by the common intersection of all hyperplanes preserves regions and separation sets, and takes the ambient dimension to the rank. Shannon's simplicial-cell theorem \cite{shannon} supplies a simplicial region of every nonempty essential real central arrangement (apply the projective result and lift to the cone). In rank at most three a simplicial base gives a lattice by Björner--Edelman--Ziegler \cite[Theorem 3.2, p.~271]{bez}. Rank zero has one region. This is precisely the lower-bound observation in \cite[p.~277]{bez}, where the authors ask about free arrangements. The upper bound will follow from Sections~\ref{arr}--\ref{ifmat}. In particular the proof is independent of the earlier rank-five example \cite{h5}.
+
+\section{Three explicit arrangements}\label{arr}
+For linear forms $f$ write $[f]=\ker f$; a simultaneous sign change of all coefficients does not change $[f]$. Define in $\R^4$
+\begin{align*}
+D&=\{[x_i\pm x_j]:1\le i<j\le4\},\\
+L&=\{[x_1+s_2x_2+s_3x_3+s_4x_4]:s_i\in\{\pm1\}\},\\
+\M_{20}&=D\cup L,\qquad
+\M_{19}=\M_{20}\setminus\{[x_1+x_2+x_3+x_4]\}.
+\end{align*}
+These are the $F_4$ reflection arrangement with the four coordinate hyperplanes removed, and a further deletion of a half-root hyperplane, respectively. All eight choices of that further deletion are equivalent by signed permutations. The long-root subsystem $D$ already has rank four.
+
+For the third arrangement use coordinates $(a,b,c,d)=(x_1,x_2,x_3,x_4)$. The defining forms of $\N_{19}$, grouped by the permutation symmetry in $a,b,c$, are
+\begin{equation}\label{ndef}
+\begin{gathered}
+a,b,c,d;\quad a\pm d,b\pm d,c\pm d;\quad a+b,a+c,b+c;\\
+a+b+d,a+c+d,b+c+d;\quad a+b+c,\ a+b+c+d,\ a+b+c+2d.
+\end{gathered}
+\end{equation}
+There are 19 distinct hyperplanes; the coordinate forms imply essentiality. The ordering in the supplementary code is explicit and differs from the grouped order in \eqref{ndef}.
+
+\section{Explicit logarithmic bases}\label{saito}
+Let $S=\R[x_1,\ldots,x_4]$ and identify a derivation with its column of coefficients. Its logarithmic condition is $\theta(f)\in fS$ for every defining form $f$. We use Saito's determinant criterion \cite{saito,ot}: four logarithmic columns with determinant a nonzero constant times the defining product constitute an $S$-basis. The degrees are the exponents. We also use the elementary observation that if the columns are homogeneous with degree sum equal to the number of hyperplanes, logarithmicity implies the determinant is a constant multiple of the defining product. Indeed, modulo any defining form the columns lie in its kernel, so that form divides the determinant; distinct nonproportional forms are relatively prime. A single nonsingular evaluation then proves the constant is nonzero.
+
+\subsection{The two \texorpdfstring{$F_4$}{F4} deletions}
+Set $E=(x_i)_i$, $D_j=(x_i^j)_i$ for $j=3,5$, $G=(\prod_{k\ne i}x_k)_i$, and $p_2=\sum_i x_i^2$. For $s=(1,s_2,s_3,s_4)$ put $\ell_s=\sum_i s_ix_i$, and let $L_+$ and $L_-$ be the products of the four $\ell_s$ with $\prod_i s_i=+1$ and $-1$, respectively. Consider the four columns
+\begin{equation}\label{mbasis}
+E,\quad 6D_5-5p_2D_3,\quad L_-(D_3-3G),\quad L_+(D_3+3G).
+\end{equation}
+The columns $E,D_3,D_5,G$ are logarithmic on $D$. For $G$ this follows from $G_i\pm G_j=(x_j\pm x_i)\prod_{k\ne i,j}x_k$ (with the appropriate overall sign). On $\ell_s=0$ put $y_i=s_ix_i$. Then $\sum y_i=0$. Newton's identities give $p_3(y)=3e_3(y)$ and $6p_5(y)=5p_2(y)p_3(y)$, where $p_j$ and $e_j$ are the power sums and elementary symmetric functions. Moreover $\sum_i s_iG_i=(\prod s_i)e_3(y)$. Thus the second column is logarithmic on every $\ell_s$; the third and fourth are logarithmic on one sign class by the identities and on the other by their prefactors. The Euler column is always logarithmic.
+
+The determinant of $[E,D_5,D_3,G]$ equals $\prod_{i<j}(x_i^2-x_j^2)$. To see this, multiply row $i$ by $x_i$, set $t_i=x_i^2$, and extract $\prod_i x_i$ from the last column. The remaining matrix has columns $t,t^3,t^2,1$; its determinant is the Vandermonde with the indicated sign (the column permutation is even). Cancel $\prod_i x_i$ in the polynomial ring. By multilinearity the determinant in \eqref{mbasis} is
+\[
+36 L_- L_+\prod_{i<j}(x_i^2-x_j^2)=36Q_{\M_{20}}.
+\]
+Saito's criterion proves freeness with exponents $(1,5,7,7)$. If one $\ell_s$ is deleted, divide the corresponding column with the factor $\ell_s$ by it. For each remaining $f$ the quotient column remains logarithmic, since $f$ and $\ell_s$ are relatively prime. The determinant becomes $36Q_{\M_{19}}$ for the remaining forms, giving exponents $(1,5,6,7)$. This proves both freeness assertions without a search or a freeness classification.
+
+\subsection{An explicit basis for \texorpdfstring{$\N_{19}$}{N19}}
+A separate exact linear calculation in degree six gives a compact basis using the $S_3$ symmetry in $a,b,c$. Set
+\begin{align*}
+f={}&6a^3+18a^2(b+c+d)+15a(b^2+c^2)+40abc\\
+ &+35ad(b+c)+16ad^2+20bc(b+c)+10d(b^2+c^2)\\
+ &+40bcd+18d^2(b+c)+8d^3,\\
+V={}&\begin{pmatrix}
+a(a^2-d^2)f\\
+b(b^2-d^2)(b+2d)(3b+5c+4d)(2a+b+c+d)\\
+c(c^2-d^2)(c+2d)(5b+3c+4d)(2a+b+c+d)\\0
+\end{pmatrix}.
+\end{align*}
+Let $V^{(ab)}$ and $V^{(ac)}$ be obtained by simultaneously swapping the indicated variables and the corresponding coefficient positions. The columns $E,V,V^{(ab)},V^{(ac)}$ are logarithmic. Here is a finite polynomial identity check: the coordinate forms and $a\pm d,b\pm d,c\pm d$ are handled by the visible factors. By the symmetry $b\leftrightarrow c$, the remaining checks for $V$ reduce to the following substitutions (the result in each case is the zero polynomial):
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Form & Substitute & Form & Substitute\\\midrule
+$a+b$ & $a=-b$ & $b+c$ & $b=-c$\\
+$a+b+d$ & $a=-b-d$ & $b+c+d$ & $b=-c-d$\\
+$a+b+c$ & $a=-b-c$ & $a+b+c+d$ & $a=-b-c-d$\\
+$a+b+c+2d$ & $a=-b-c-2d$ & & \\\bottomrule
+\end{tabular}
+\end{center}
+In each row one substitutes into $V(g)$, where $g$ is the form in that row. The same checks apply to the permuted columns by invariance of \eqref{ndef}. The degree sum is 19. At $(1,2,4,8)$, the ratio of the determinant to the product of the forms as written in \eqref{ndef} (with the minus signs in $a-d,b-d,c-d$) is $-1800$. Hence Saito's criterion gives $(1,6,6,6)$. The supplementary script \texttt{n19\_saito.py} checks every tangency and the ratio exactly; \texttt{n19\_saito\_generate.py} records the linear-algebra discovery method. The basis is a phase-7 addition, not a result attributed to the original discovery agent.
+
+\section{A uniform obstruction for both \texorpdfstring{$\M$}{M} arrangements}\label{uniform}
+\begin{proposition}\label{mnowlp}
+Neither $\M_{20}$ nor $\M_{19}$ has WLP. The assertion holds for deletion of any one half-root hyperplane.
+\end{proposition}
+\begin{proof}
+Choose a point in an arbitrary base region. A signed permutation takes it to a point $b$ with $0\le b_1<b_2<b_3<b_4$: the strict inequalities between absolute values follow from $D$. This transformation preserves $\M_{20}$; in the deletion case it may move the deleted form, which must be allowed to vary. It induces an isomorphism of separation orders. First use the coordinate order $(a,b',c,d)=(x_1,x_2,x_3,x_4)$, and later also $(x_1,x_3,x_2,x_4)$; the symbol $b'$ is a coordinate, not the base point. Put $u=c+d$, $v=a+b'$, $w=a-b'$. The seven forms
+\begin{equation}\label{seven}
+(u,v,-w,u-v,u+w,u+v,u-w)
+\end{equation}
+are positive at the base point for either coordinate order, by $0\le b_1<b_2<b_3<b_4$ (in the second order $u-v=b_2+b_4-b_1-b_3>0$). Their kernels are exactly the seven hyperplanes of $\M_{20}$ through $z=(0,0,10,-10)$ in the chosen coordinates. Every other defining form has absolute value at least 10 at $z$. Its coefficients have absolute values at most one. The following points differ from $z$ by $\ell^1$-norm at most five, so they have identical strict signs outside these seven hyperplanes.
+\begin{center}
+\begin{tabular}{l r rrrrrrr}
+\toprule
+ & Point & $u$ & $v$ & $-w$ & $u-v$ & $u+w$ & $u+v$ & $u-w$\\\midrule
+$P$ & $(-1,0,11,-9)$ & 2&-1&1&3&1&1&3\\
+$Q$ & $(1,2,11,-9)$ & 2&3&1&-1&1&5&3\\
+$U$ & $(1,-2,9,-11)$ & -2&-1&-3&-1&1&-3&-5\\
+$V$ & $(-2,1,9,-11)$ & -2&-1&3&-1&-5&-3&1\\\bottomrule
+\end{tabular}
+\end{center}
+All evaluations are nonzero, including the forms outside the table by the perturbation bound. We use the same letters for their regions. Since the seven forms are positive on the base, the negative entries give the local separation sets; the other separation signs are common. Therefore $P,Q\le_B U,V$. If a join $J$ existed, the inclusions
+\[
+S_B(P)\cup S_B(Q)\subseteq S_B(J)\subseteq S_B(U)\cap S_B(V)
+\]
+would force $v,u-v<0$ and $-w,u+w>0$ on $J$, contradicting the identity $v+(u-v)=(-w)+(u+w)$.
+
+Only four forms are indispensable for the contradiction. Two, $v,-w$, are long-root forms and cannot be deleted. In the first coordinate order the two indispensable half-roots are $-x_1-x_2+x_3+x_4$ and $x_1-x_2+x_3+x_4$. In the second they are $-x_1+x_2-x_3+x_4$ and $x_1+x_2-x_3+x_4$. These two pairs are disjoint up to sign. For a base of the deletion, the same sorted-coordinate argument applies directly to any point of that base (the four surviving indispensable forms are strictly positive there). Deleting any one half-root leaves at least one of the two arguments intact: all separation-set inclusions persist after deletion, and all four indispensable hyperplanes for that argument survive. Consequently the join fails also in the deletion arrangement, for every base. No chamber count or classification is needed.
+\end{proof}
+
+\section{Exact inductive and MAT certificates}\label{ifmat}
+Inductive freeness is the closure of empty arrangements under the addition rule: if $\A'=\A\setminus\{H\}$ and the restriction $\A^H$ are inductively free and $\Exp(\A^H)$ is a submultiset of $\Exp(\A')$, then $\A$ is inductively free \cite[\S4]{ot}. The unmatched exponent increases by one. For essentialized arrangements a rank-increasing addition is a product with a one-hyperplane factor, and appends exponent 1. In rank two every central arrangement is inductively free, with exponents $(1,n-1)$ if essential and with $n$ hyperplanes. In rank one the essential exponent is 1. Essentialization removes zero exponents.
+
+The attached \texttt{certificates.json} contains explicit finite addition trees for the three arrangements and all positive hyperplane-restriction assertions below. Each node specifies the deleted primitive normal and, for same-rank additions, a rational (here integer) basis for its kernel and two subtrees. The verifier checks the basis rank and orthogonality, projects every remaining form, removes zeros and proportional duplicates, checks the multiset inclusion, and recurses to rank at most two. The input arrangements are the explicit forms in Section~\ref{arr}; the verifier does not call a freeness oracle or factor a characteristic polynomial. Its output is
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $\M_{20}$ & $\M_{19}$ & $\N_{19}$\\\midrule
+Inductive exponents & $(1,5,7,7)$ & $(1,5,6,7)$ & $(1,6,6,6)$\\
+Positive IF hyperplane restrictions & 20/20 & 19/19 & 15/19\\
+Positive MAT hyperplane restrictions & 20/20 & 19/19 & 15/19\\\bottomrule
+\end{tabular}
+\end{center}
+Thus all three are inductively free; the first two are hereditarily inductively free, since lower-dimensional proper restrictions have rank at most two. The same implies hereditary divisional freeness by Abe's inclusion $\mathrm{IF}\subseteq\mathrm{DF}$ \cite{abe}. No implication MAT $\Rightarrow$ IF is being used.
+
+For completeness, a MAT partition $\pi=(\pi_1,\ldots,\pi_s)$ is an ordered partition such that with $A_{m-1}=\bigcup_{j<m}\pi_j$, (i) normals in $\pi_m$ are independent; (ii) no previous normal lies in their span; (iii) for $H\in\pi_m$, $|A_{m-1}|-| (A_{m-1}\cup\{H\})^H|=m-1$. Over an infinite field (ii) is equivalent to the usual noncontainment in a union of previous hyperplanes. The MAT-partition characterization \cite[Lemma 3.8]{cm}, based on the multiple addition theorem \cite{abcht}, gives freeness with exponents dual to the block sizes. The following partition of $\M_{20}$ is given in terms of defining forms:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$m$ & Forms in $\pi_m$\\\midrule
+1 & $x_1-x_3,\ x_2-x_3,\ x_3+x_4,\ x_3-x_4$\\
+2 & $x_1-x_2,\ x_2+x_4,\ x_2-x_4$\\
+3 & $x_1+x_4,\ x_1-x_4,\ x_2+x_3$\\
+4 & $x_1+x_3,\ x_1-x_2-x_3+x_4,\ x_1-x_2-x_3-x_4$\\
+5 & $x_1+x_2,\ x_1-x_2+x_3+x_4,\ x_1-x_2+x_3-x_4$\\
+6 & $x_1+x_2-x_3+x_4,\ x_1+x_2-x_3-x_4$\\
+7 & $x_1+x_2+x_3+x_4,\ x_1+x_2+x_3-x_4$\\\bottomrule
+\end{tabular}
+\end{center}
+The three axioms are checked by integer rank and restriction counts in \texttt{supplement.py} (function \texttt{family}); equivalently the ranks of the blocks are $(4,3,3,3,3,2,2)$, no earlier normal lies in the block span, and each form in block $m$ loses exactly $m-1$ distinct restrictions. Removing $x_1+x_2+x_3+x_4$ from the final block preserves the three axioms. The independent certificate file also supplies a different MAT partition for each and a partition for every hyperplane restriction. These were checked using the three axioms, not inferred from freeness. Every central arrangement of rank at most two is MAT-free: in rank two take two independent forms first, then singletons (all earlier forms have a single common trace on the new line); ranks zero and one are immediate. Hence both $\M$ arrangements are hereditarily MAT-free. MAT-freeness also gives accuracy \cite{accurate}.
+
+\section{The third example and exact region computations}\label{nproof}
+We use finite computations only for the region-order claim for $\N_{19}$ and for the additional structural distinctions. To make the computation reproducible, we describe the enumeration independent of any linear programming package.
+
+For an ordered list $F=(f_0,\ldots,f_{n-1})$ of primitive integral normals with first nonzero coefficient positive, represent a feasible sign vector by an $n$-bit integer (bit 1 means positive). Recursively, for each index $i$ restrict all other normals to $H_i$. If $p$ is a nonzero coordinate of $f_i$, their restriction can be represented by the vector $(f_{i,p}f_{j,k}-f_{j,p}f_{i,k})_{k\ne p}$, taking $p$ to be the first nonzero coordinate. Normalize by positive gcd and by a sign, recording the orientation and the index of the representative of each proportional class. For each feasible sign vector of the restricted arrangement, lift the signs of the other normals using the recorded orientations and insert both signs of $f_i$. Take the union over all $i$. The empty arrangement contributes one empty sign vector. This is \emph{exact}: each restricted region has a point with no other hyperplane through it, and a sufficiently small perturbation on either side of $H_i$ realizes the two lifts. Conversely every region of a nonempty arrangement has a wall, and the relative interior of that wall contains a point avoiding all other hyperplanes. Recursion decreases dimension and the number of forms; no approximate feasibility test is needed.
+
+Let $T$ be the resulting set of sign masks and $b\in T$ a base. The separation masks are $S=\{t\mathbin{\mathrm{xor}}b:t\in T\}$. For any two masks $p,q\in S$, set $U=\{t\in S:p\cup q\subseteq t\}$. It is nonempty because $-B$ is a top element. A least upper bound exists if and only if $\bigcap_{t\in U}t$ lies in $S$: the intersection contains $p\cup q$ and is contained in every upper bound. The verifier searches for pairs of upper neighbors of a common mask, which is sufficient for a \emph{negative} certificate: a single actual missing join suffices, without any local-to-global theorem. It finds one for every base of every arrangement.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Arrangement & Hyperplanes & Feasible sign masks & Bases with missing join\\\midrule
+$\M_{20}$ &20&768&768\\
+$\M_{19}$ &19&672&672\\
+$\N_{19}$ &19&686&686\\\bottomrule
+\end{tabular}
+\end{center}
+These are exact integer computations, independently replayed from the phase-6 code. The numbers also agree with the region counts $\prod_i(1+e_i)$ by Terao's factorization and Zaslavsky's theorem \cite{ot,zas}. For each arrangement an additional check of rank-three localizations alone excludes all bases by the necessary simpliciality condition for a lattice \cite[Theorem 3.1]{bez}. The direct missing-join test does not depend on that check. The supplementary \texttt{rank4\_witnesses.json} records a pair of separation masks for every base; \texttt{rank4\_witnesses.py --check} validates every pair directly without searching for one. Thus $\N_{19}$ is a third free, inductively free, non-WLP arrangement. Its exponents (or its number of regions) distinguish it from $\M_{19}$.
+
+\paragraph{Distinctions.} The following claims are checked by the finite algorithms in the supplement. In $\N_{19}^{[a]}$ the characteristic polynomial is $t^3-10t^2+30t-21=(t-1)(t^2-9t+21)$, not split over the integers. Thus $\N_{19}$ is not hereditarily free, and in particular is neither HIF nor HDF nor hereditarily MAT-free. It is not MAT-free itself: the exponents force MAT block sizes $(4,3,3,3,3,3)$. Recursively choose the last three forms from the remaining set and test all three MAT axioms against the remainder, continuing only on success. At the final step four independent normals must remain. The exact search exhausts five recursive states without a successful leaf (\texttt{additional.py}, \texttt{nonmat}). This is a negative certificate, not the absence of a positive partition in the JSON file.
+
+We call an arrangement locally supersolvable here if every \emph{proper localization} (of smaller rank) is supersolvable. In rank four only rank-three localizations need checking. For a rank-three matroid of normals a modular rank-two flat is a rank-two flat having a common element with every rank-two flat (distinct rank-two spans intersect in a line, and the modularity condition asks for this line to be spanned by a normal). The existence of such a flat gives a modular chain. Enumeration of the rank-three flats and their rank-two flats gives zero nonsupersolvable rank-three localizations for either $\M$ and ten for $\N_{19}$. All ranks and flat memberships are computed by exact linear algebra. The results used in this paper are summarized in Table~\ref{summary}.
+\begin{table}[htbp]\centering
+\begin{tabular}{lccc}\toprule
+Property & $\M_{20}$ & $\M_{19}$ & $\N_{19}$\\\midrule
+Free / IF / DF & yes & yes & yes\\
+Hereditarily IF / DF & yes & yes & no\\
+MAT / hereditarily MAT & yes / yes & yes / yes & no / no\\
+Proper localizations supersolvable & yes & yes & no\\
+WLP & no & no & no\\
+Proof of non-WLP & uniform & uniform & exact finite\\\bottomrule
+\end{tabular}
+\caption{Properties established here. Hereditary always refers to restrictions, not localizations.}\label{summary}
+\end{table}
+\FloatBarrier
+\Needspace{8\baselineskip}\section{Irreducible examples in all higher ranks}\label{family}
+\begin{theorem}\label{familythm}
+For $n\ge4$ let $\A_n$ be the arrangement in $\R^n$ consisting of $\M_{20}$ in the first four coordinates and all $[x_k-x_i]$ with $5\le k\le n$, $1\le i<k$. It is essential, irreducible, MAT-free, hereditarily inductively and divisionally free, and has no WLP. Its cardinality is $\binom n2+14$ and its exponents are the multiset $(1,5,7,7)\uplus\{4,5,\ldots,n-1\}$.
+\end{theorem}
+\begin{proof}
+The new forms are distinct, and at stage $k$ one of them supplies the new coordinate direction modulo the old span. Thus essentiality follows by induction, and the number of hyperplanes is $20+\sum_{k=5}^n(k-1)=\binom n2+14$. For irreducibility use the connectedness of the matroid of normals: a product decomposition would separate the normals into independent summands, with no circuit crossing them. The long-root forms of $D_4$ are connected by three-element circuits: for distinct $i,j,k$, the forms $x_i+\epsilon x_j$, $x_j+\delta x_k$, $x_i-\epsilon\delta x_k$ are dependent and pairwise nonproportional. Thus any choices of signs on overlapping pairs are connected; opposite signs on a given pair are connected through a third index. The graph of overlapping coordinate pairs is connected. Each half-root is a sum of two long-root forms on disjoint pairs, giving a three-element circuit with them. The same reasoning shows $\M_{19}$ irreducible. At every new coordinate $x_k$, any pair of new forms $x_k-x_i,x_k-x_j$ is in a three-element circuit with $x_j-x_i$, which is in the old arrangement. Hence all new forms join the existing component, and the arrangement is irreducible.
+
+For non-WLP we use a localization observation. If $X$ is a flat, choose $z\in X$ outside the hyperplanes not containing $X$. All regions of $\A_X=\{H\in\A:X\subseteq H\}$ can be realized near $z$ by a sufficiently small displacement in a transverse complement. The signs outside $\A_X$ are then fixed; conversely all full regions with those fixed signs restrict to one of these localization sign cells. This induced subposet is an interval: its bottom and top have respectively the localization signs of the original base and their negatives, and its outside separation set is fixed. The same reasoning works if $X=\{0\}$, when the outside set is empty. A lattice interval is a lattice. Thus WLP passes to localizations (with the base induced by its signs), and in particular $\A_n$ cannot have WLP because its localization at $x_1=\cdots=x_4=0$ is $\M_{20}$ extended by a common kernel.
+
+\paragraph{Hereditary inductive freeness.} We use the following graph-extension argument, valid also for nonessential arrangements. Let $\mathcal B$ be an arrangement on $W$ and let $l_1,\ldots,l_q\in W^*$ be distinct linear forms such that $[l_i-l_j]\in\mathcal B$ for every $i\ne j$. Write $G(\mathcal B;l)$ for the cylinder of $\mathcal B$ in $W\times\R$ together with $[t-l_i]$ for all $i$. If $\mathcal B$ is IF, its cylinder is IF: lift an inductive addition tree to the product with an empty one-dimensional arrangement, appending a zero exponent (also to each restriction in the tree). In the addition of graph $i$, projection of that graph onto $W$ identifies the restriction with $\mathcal B$: the cylinder hyperplanes give $\mathcal B$, and all previous graphs give differences already in $\mathcal B$. Consequently the restriction exponents are $\Exp(\mathcal B)$, a submultiset of the current exponents $\Exp(\mathcal B)\uplus\{i-1\}$ (including zeros). The inductive addition rule yields $\Exp(\mathcal B)\uplus\{i\}$. This proves IF and the exponent formula, including $q=0$.
+
+Suppose now that $\mathcal B$ is HIF and $X$ is any flat of $G(\mathcal B;l)$. Write $X$ as an intersection of cylinder and graph hyperplanes. If no graph contains $X$, it is $Y\times\R$ for a flat $Y$ of $\mathcal B$. The restriction to $X$ is the graph extension of $\mathcal B^Y$ by the distinct functions $l_i|_Y$; repetitions are discarded, and whenever their difference is nonzero its kernel on $Y$ is a hyperplane of $\mathcal B^Y$. Hence the first part applies. Otherwise choose a graph $t=l_i$ containing $X$ and include it in the intersection description. The other graph equations become $l_i-l_j=0$ in $W$, so $X$ is the graph of $l_i|_Y$ over a flat $Y$ of $\mathcal B$. Under projection onto $Y$, the cylinder hyperplanes not containing $X$ give exactly $\mathcal B^Y$; the other graphs not containing $X$ give nonzero restricted differences already present there. Thus the restriction is isomorphic to $\mathcal B^Y$. This exhausts the flats, including the ambient space and zero-dimensional flats. In both cases the restriction is IF, proving HIF preservation.
+
+Apply the argument at every $k$, with $l_i=x_i$ for $1\le i<k$, since all pairwise differences are present from rank four onward. The base $\M_{20}$ is HIF by the exact certificates of Section~\ref{ifmat}. This proves HIF and appends the exponent $k-1$ at each step, yielding the asserted multiset. HDF follows from the inclusion $\mathrm{IF}\subseteq\mathrm{DF}$ applied to every restriction.
+
+It remains to prove MAT-freeness uniformly, not by extrapolating finite tests. Reverse the first four coordinates, writing $(y_1,y_2,y_3,y_4)=(x_4,x_3,x_2,x_1)$ and $y_k=x_k$ thereafter. The displayed MAT partition of $\M_{20}$ in Section~\ref{ifmat} has the invariant that $[y_m-y_j]$ lies in the first $m-1$ blocks for $1\le j<m\le4$. Given a partition of $\A_{k-1}$ into $s$ nonempty blocks with this invariant for all $1\le j<m<k$, put the new form $y_k-y_m$ into block $m$ for each $1\le m<k$. The resulting partition has $\max(s,k-1)$ nonempty blocks; for indexing purposes only, old blocks with $m>s$ are empty. The invariant is preserved (new differences with upper index $k$ lie in blocks $1,\ldots,k-1$).
+
+For a block $m<k$, the added form is independent of all old forms, which have zero $y_k$ coefficient. An old normal in the enlarged block span must already lie in the old block span, by comparing its $y_k$ coefficient with zero. Thus no previous old normal enters the block span; a previous new form $y_k-y_j$, $j<m$, would lie in that span only if $y_m-y_j$ lay in the old block span, contrary to the invariant and the old MAT condition. If the old block is empty the same argument applies, since the nonzero difference cannot lie in the zero span. When no new form is added to a block ($m\ge k$), the independence and avoidance are immediate because new forms have nonzero $y_k$ coefficient.
+
+For an old form in block $m$, restricting to its kernel cannot identify an old and a new previous form (their $y_k$ coefficients differ), nor can it identify two previous new forms: their proportionality on that kernel would have scalar $1$ (their $y_k$ coefficients are both $1$), so $y_i-y_j$ would be proportional to the old block form. But that difference is in a strictly earlier block, since $i,j<m$ and the invariant bounds its block index by $\max(i,j)-1$. Here the number of previous new forms may be $\min(m-1,k-1)$; in all cases none creates any additional loss. The old restriction loss remains $m-1$. On the new graph $y_k=y_m$, projection to the old space preserves every old prefix hyperplane. The $m-1$ earlier new forms become the distinct old forms $y_m-y_j$ already present in the prefix, so the loss is exactly $m-1$, even for a newly created singleton block. This proves all three MAT axioms for every block, completing the induction. In particular accuracy follows from \cite{accurate}. We do not assert hereditary MAT-freeness of this infinite family.
+\end{proof}
+
+\section{Historical scope and verification status}
+The question of \cite[p.~277]{bez} concerns existence of a lattice base, distinct from their rank-generating-function question. Their Example 3.3 and later fixed-base counterexamples (e.g. Pilaud \cite[pp.~1086--1088, Proposition 67, Lemma 68 and Examples 69--70]{pilaud}) do not by themselves exclude all bases of a free arrangement. Delucchi \cite[\S5]{delucchi} discusses WLP and asphericity separately; the non-aspherical rank-three examples of Edelman--Reiner \cite{er95} do have WLP. The earlier rank-five research preview \cite{h5} gives a different witness and is not a dependency of Theorem~\ref{main}. The classical lower bound was already known.
+
+The two $\M$ arrangements are concrete deletions of a classical reflection arrangement, not claimed to be historically new configurations. In the notation of Fried--Gerek--Gordon--Peruni\v{c}i\'{c} \cite[\S2]{fggp}, the root matroid has long-root set $A$ and short-root blocks $E,F,G$; the two deletions remove $E$ and $E\cup\{g_1\}$ respectively. Explicit logarithmic bases for Coxeter subarrangements are a classical topic \cite{js}. Indeed, ordinary deletion theory also gives their freeness: deleting the four coordinate hyperplanes of $F_4$ successively leaves the same restriction type on each removed coordinate (its missing traces are present from the long roots), with exponents $(1,5,7)$, so the exponent 11 drops to 7. The restriction to a half-root in $\M_{20}$ likewise coincides with the $F_4$ restriction, since the missing coordinate traces occur from the other half-roots. A further deletion lowers a 7 to 6. This is an alternative classical route to the freeness calculation, not used to infer inductive freeness by deletion. The reflection-arrangement literature on restrictions, ideal arrangements and MAT-freeness \cite{ah,abcht,cm,crs,mr,gmrs} supplies relevant neighboring results. In particular $\N_{19}$ is a subarrangement of the 25-hyperplane restriction $(E_8,A_4)$; the supplement gives an explicit parametrization $(0,0,0,a,b,c,d,a+b+c+d)$ of the restricting flat and checks membership in the restricted $E_8$ normals. The parent restriction is classical; results about its region-count polynomial do not determine the orders of this deletion. We make no claim that these deletions have not appeared under other descriptions.
+
+The accompanying priority audit documents the searches and limitations. No prior explicit statement establishing the all-base obstruction for these three arrangements was located in the examined literature. This is not a certification of priority. The argument for rank four rests on the classical lower bound and the explicit examples, not on the absence of prior work. No classification or global lower bound for the number of hyperplanes is asserted. Neither asphericity nor projective uniqueness is needed here.
+
+\paragraph{Reproducibility and provenance.} Gemini 4 Neon (phase 5) found the three examples, the $\M_{20}$ four-point argument, the induction/MAT search certificates and the higher-rank construction. GPT-6.2 coordination developed the two $\M$ logarithmic bases and the two-pairing uniform deletion proof. The independent phase-6 audit reconstructed the region masks and exact checks and verified exported certificates without the original discovery library. Phase 7 consolidated these proofs, supplied the $\N_{19}$ logarithmic basis and clarified the hereditary graph-extension argument. Nathan Bellavia directed the research and audit program; no AI system is presented as an accountable author. Human specialist review and final authorship arrangements remain pending. The public supplement retains the relevant verification scripts and certificates and records the release-preparation replay of the three Saito identities, IF/MAT certificates, all 2,126 missing-join witnesses, and the initial MAT invariant. The coordination also reported a separate partial replay on 30 November 2026; the complete public verification chain was independently re-executed during the final editorial preparation. A detailed contribution statement, dependency map, and claim register accompany this research preview. These ordinary exact calculations remain a separate verification path. Claude Opus subsequently developed the Lean 4 formalization (phases 1 and 2), including the explicit examples, the classical lower bound, and the certified family results described below. GPT-6.2 integrated the formal supplement and checked the correspondence and distribution integrity; the human supervisor directed the work and did not thereby provide specialist peer review.
+
+\paragraph{Scope of the Lean certification (1 December 2026).} The accompanying formal supplement uses Lean and Mathlib v4.36.0. In \texttt{H5II.Summary} the declaration \texttt{main\_theorem} proves the rank and ambient-dimension lower bound for all finite central real arrangements and attains rank four with $\M_{19}$, free, IF, HIF and MAT-free (with a MAT partition), without WLP. The classical lower bound is proved in \texttt{H5II.Minimality} as \texttt{classicalLowerBound}, with the rank-at-most-three forms of Shannon's theorem and BEZ Theorem 3.2 reconstructed in \texttt{H5II.Lower}. These classical results are not claimed as new. The former conditional declaration is retained for comparison, not used as an unproved assumption. The three examples are certified free, IF and without WLP; $\M_{19}$ and $\M_{20}$ are certified HIF (all flats) and MAT-free in the formal multiple-addition predicate. The family has certified essentiality, cardinality, irreducibility, freeness, IF, homogeneous basis degrees and absence of WLP in every rank $n=4+t$ ($t\ge0$). The joint HIF/HMAT refinement of Theorem~\ref{main}, the HDF and HMAT claims for the two $\M$ examples, and the HIF, HDF and MAT claims of Theorem~\ref{familythm} retain their written proofs but are not fully formalized. Hereditary MAT-freeness of the family is not asserted. The negative hereditary/MAT claims for $\N_{19}$, nonisomorphism, localization classifications and accuracy are also outside the formal scope. The general addition and multiple-addition theorems are not formalized; freeness is established separately via Saito's criterion. The formal basis degree statements do not certify every intermediate identity in the written determinant calculation or general uniqueness of exponents.
+
+\paragraph{Recorded checks and trust boundary.} The supplied phase-2 logs report a successful clean build, an axiom audit (only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), 63 modules checked by each of \texttt{leanchecker} and \texttt{leanchecker-paranoid}, and seven exports checked in both modes of the independent Rust checker \texttt{nanoda} (up to 40,339 declarations, no type-checking errors; a pretty-printer diagnostic in each run). All 20 mutation tests were rejected and the restored sources rebuilt. Distribution integration verified the supplied hashes, source correspondence and static checks; it did not rerun Lean or the external checkers. The exact declaration-to-claim register and original logs distinguish formal statements from ordinary computations, written proofs, and the trusted correspondence between mathematical definitions and their Lean encodings. The earlier H5 mathematical theorem is not a dependency, although its unchanged formal infrastructure is reused. No historical priority or peer-review certification is implied.
+\begingroup\small
+\begin{thebibliography}{19}
+
+\bibitem{abe}
+Takuro Abe.
+\newblock Divisionally free arrangements of hyperplanes.
+\newblock {\em Invent. Math.}, 204:317--346, 2016.
+\newblock \href{https://arxiv.org/abs/1502.07520}{Online record}.
+
+\bibitem{abcht}
+Takuro Abe, Mohamed Barakat, Michael Cuntz, Torsten Hoge, and Hiroaki Terao.
+\newblock The freeness of ideal subarrangements of weyl arrangements.
+\newblock {\em J. Eur. Math. Soc.}, 18:1339--1348, 2016.
+\newblock \href{https://ems.press/journals/jems/articles/13842}{Online record}.
+
+\bibitem{ah}
+Nils Amend, Torsten Hoge, and Gerhard R{\"o}hrle.
+\newblock Supersolvable restrictions of reflection arrangements.
+\newblock {\em J. Combin. Theory Ser. A}, 127:336--352, 2014.
+\newblock \href{https://arxiv.org/abs/1311.0620}{Online record}.
+
+\bibitem{bez}
+Anders Bj{\"o}rner, Paul~H. Edelman, and G{\"u}nter~M. Ziegler.
+\newblock Hyperplane arrangements with a lattice of regions.
+\newblock {\em Discrete Comput. Geom.}, 5:263--288, 1990.
+\newblock
+  \href{https://page.mi.fu-berlin.de/gmziegler/ftp/archiv/007pos-regions.pdf}{Full
+  text}.
+
+\bibitem{cm}
+Michael Cuntz and Paul M{\"u}cksch.
+\newblock {MAT}-free reflection arrangements.
+\newblock {\em Electron. J. Combin.}, 27(1):P1.28, 2020.
+\newblock \href{https://arxiv.org/abs/1904.06171}{Online record}.
+
+\bibitem{crs}
+Michael Cuntz, Gerhard R{\"o}hrle, and Anne Schauenburg.
+\newblock Arrangements of ideal type are inductively free.
+\newblock {\em Int. J. Algebra Comput.}, 29(5):761--773, 2019.
+\newblock \href{https://arxiv.org/abs/1711.09760}{Online record}.
+
+\bibitem{delucchi}
+Emanuele Delucchi.
+\newblock Combinatorial remarks on a classical theorem of deligne.
+\newblock arXiv:math/0611759, 2006.
+\newblock \href{https://arxiv.org/abs/math/0611759}{Online record}.
+
+\bibitem{er95}
+Paul~H. Edelman and Victor Reiner.
+\newblock Not all free arrangements are {$K(\pi,1)$}.
+\newblock {\em Bull. Amer. Math. Soc.}, 32:61--65, 1995.
+\newblock \href{https://doi.org/10.1090/S0273-0979-1995-00557-4}{Online
+  record}.
+
+\bibitem{fggp}
+Stephanie Fried, Aydin Gerek, Gary Gordon, and Andrija Peruni{\v c}i{\'c}.
+\newblock Matroid automorphisms of the {$F_4$} root system.
+\newblock {\em Electron. J. Combin.}, 14(1):R78, 2007.
+\newblock
+  \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1r78}{Online
+  record}.
+
+\bibitem{gmrs}
+Lorenzo Giordani, Paul M{\"u}cksch, Gerhard R{\"o}hrle, and Johannes Schmitt.
+\newblock Hyperpolygonal arrangements.
+\newblock {\em Glasgow Math. J.}, 68(1):134--146, 2026.
+\newblock \href{https://arxiv.org/abs/2502.02274}{arXiv:2502.02274}.
+
+\bibitem{h5}
+{H5 research program}.
+\newblock A free hyperplane arrangement with no lattice of regions.
+\newblock Hexagon research preview, 29 November 2026, hexagon:2611.01395v1.
+\newblock Contributed by Nathan Bellavia; not peer reviewed.\newline
+  \href{https://hexagonmath.org/2611.01395v1}{Hexagon record}; \href{https://github.com/nathan16082006-sys/h5-lattice-of-regions}{public verification repository}.
+
+\bibitem{js}
+Tadeusz J{\'o}zefiak and Bruce~E. Sagan.
+\newblock Basic derivations for subarrangements of coxeter arrangements.
+\newblock {\em J. Algebraic Combin.}, 2:291--320, 1993.
+\newblock
+  \href{https://ftp.gwdg.de/pub/EMIS/journals/JACO/Volume2_3/q6t9168u58065nmg.fulltext.pdf}{Online
+  record}.
+
+\bibitem{mr}
+Tilman M{\"o}ller and Gerhard R{\"o}hrle.
+\newblock Counting chambers in restricted coxeter arrangements.
+\newblock {\em Arch. Math.}, 112:347--359, 2019.
+\newblock \href{https://arxiv.org/abs/1706.09649}{Online record}.
+
+\bibitem{accurate}
+Paul M{\"u}cksch and Gerhard R{\"o}hrle.
+\newblock Accurate arrangements.
+\newblock {\em Adv. Math.}, 383:107702, 2021.
+\newblock \href{https://arxiv.org/abs/2003.01435}{Online record}.
+
+\bibitem{ot}
+Peter Orlik and Hiroaki Terao.
+\newblock {\em Arrangements of Hyperplanes}, volume 300 of {\em Grundlehren der
+  mathematischen Wissenschaften}.
+\newblock Springer, 1992.
+\newblock
+  \href{https://link.springer.com/book/10.1007/978-3-662-02772-1}{Online
+  record}.
+
+\bibitem{pilaud}
+Vincent Pilaud.
+\newblock Acyclic reorientation lattices and their lattice quotients.
+\newblock {\em Ann. Comb.}, 28:1035--1092, 2024.
+\newblock \href{https://doi.org/10.1007/s00026-024-00697-z}{Published version}; \href{https://arxiv.org/abs/2111.12387}{arXiv preprint}.
+
+\bibitem{saito}
+Kyoji Saito.
+\newblock Theory of logarithmic differential forms and logarithmic vector
+  fields.
+\newblock {\em J. Fac. Sci. Univ. Tokyo Sect. IA Math.}, 27:265--291, 1980.
+\newblock \href{https://repository.dl.itc.u-tokyo.ac.jp/records/39646}{Online
+  record}.
+
+\bibitem{shannon}
+R.~W. Shannon.
+\newblock Simplicial cells in arrangements of hyperplanes.
+\newblock {\em Geom. Dedicata}, 8:179--187, 1979.
+\newblock \href{https://link.springer.com/article/10.1007/BF00181486}{Online
+  record}.
+
+\bibitem{zas}
+Thomas Zaslavsky.
+\newblock Facing up to arrangements: face-count formulas for partitions of
+  space by hyperplanes.
+\newblock {\em Mem. Amer. Math. Soc.}, 1(154), 1975.
+\newblock
+  \href{https://oamonitor.ireland.openaire.eu/national/search/publication?pid=10.1090\%2Fmemo\%2F0154}{Online
+  record}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

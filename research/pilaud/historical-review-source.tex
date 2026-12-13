@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\LS{LS}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\LS}{\mathrm{LS}}\newcommand{\cone}{\operatorname{cone}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\PP}{\mathcal P}
+\title{The All-Localizations Simpliciality Criterion\\for Subarrangements of Finite Coxeter Arrangements}
+\author{Independent research programme --- authorship pending specialist review}
+\date{Revised research manuscript for private review --- 30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real central hyperplane arrangement with a distinguished base region, the induced base in every localization must be simplicial if the poset of regions is a lattice. Pilaud discussed the sufficiency of this condition for subarrangements of finite Coxeter arrangements, reporting positive results in rank at most three, in type $A$, and in type $D_4$, and a counterexample of Cartier in type $B_4$. We complete this classification: among irreducible finite Coxeter types, the condition is universally sufficient precisely in rank at most three, in type $A$, and in type $D_4$. The remaining negative cases follow from explicit seven-root and six-root configurations in types $D_5$ and $H_4$. The $H_4$ configuration realizes the oriented matroid of Pilaud's Example 69. Their local simpliciality and failure of the lattice property have elementary proofs using two-dimensional spaces of linear dependencies. We independently verify the known $D_4$ case by an exhaustive exact calculation and establish sharp size bounds for the two witnesses. An example in type $A_5$ separates the full criterion from the weaker condition involving only rank-three localizations and the global base. The supplement supplies exact executable verification and complete finite certificates.
+\end{abstract}
+\section{Introduction and statement}
+Let $\mathcal A$ be a finite central arrangement of distinct real hyperplanes, and let $B$ be a region (a connected component of the complement). The separation set $S_B(R)$ of a region $R$ consists of the hyperplanes separating it from $B$. The poset of regions orders the regions by inclusion of these sets. Bj\"orner, Edelman and Ziegler \cite[Theorems 3.1--3.2]{BEZ} proved that a lattice of regions must have a simplicial base, and that this is sufficient in rank at most three. Simpliciality of one base is not sufficient in higher rank.
+
+Pilaud \cite[pp.~1086--1088, Proposition 67 and Lemma 68]{Pilaud} considered the stronger condition expressed by simplicity of the source of every face of the associated zonotope. He established or reported the positive types above, and attributed the negative example in type $B_4$ (Example 70) to N. Cartier. We use the all-face interpretation, explicitly including the whole zonotope. Our condition, denoted $(\LS)$, is that the induced base of every localization, including the original arrangement, is simplicial in its essential quotient. Section~\ref{sec:setup} gives the equivalence and the necessary condition.
+\begin{theorem}[Classification]\label{thm:main}
+Let $\Phi$ be an irreducible finite real root system of Coxeter type. The following universal implication holds for every subarrangement of its reflection arrangement and every choice of base:
+\[
+ (\LS)\quad\Longrightarrow\quad \PP(\mathcal A,B)\text{ is a lattice}
+\]
+if and only if $\Phi$ has rank at most three, is of type $A_n$, or is of type $D_4$. For a reducible finite Coxeter arrangement the implication holds if and only if each irreducible factor is of one of these types.
+\end{theorem}
+The $D_5$ and $H_4$ root-system realizations below are the candidate new ingredients; the $B_4$ obstruction is not new. In type $H_4$ the abstract oriented-matroid obstruction is already present in Pilaud's Example 69 (itself adapted from BEZ's Example 3.3). The proof uses classical results and a finite exact computation in $D_4$. No priority claim is made for the classical inputs or for the straightforward subsystem transfers. The statement concerns a fixed base of a deletion, not the existence of some lattice base and not freeness.
+\section{Definitions and elementary tools}\label{sec:setup}
+Write the arrangement as $F=(a_i)_{i\in E}$ of pairwise nonproportional nonzero normal vectors, oriented so that $\langle a_i,b\rangle>0$ for a point $b\in B$. We work in $V=\operatorname{span}F$, identifying the essential quotient with $V$. Put $r=\dim V$. A region is exactly a feasible strict sign assignment: each nonempty strict sign cell is convex. We identify a separation set with the index set of negative evaluations. The all-positive and all-negative cells are respectively bottom and top.
+
+A flat of the normal configuration is a subset $I\subseteq E$ satisfying $I=\{i:a_i\in\operatorname{span}(a_j:j\in I)\}$. This corresponds to the intersection $X=\operatorname{span}(a_j:j\in I)^\perp$ of hyperplanes in the essential space. Its localization consists of all hyperplanes containing $X$, indexed by $I$. Its base has the positive signs on $I$. Thus
+\begin{equation}\label{eq:LS}
+ (\LS)\quad\Longleftrightarrow\quad
+ \cone(a_i:i\in I)\text{ is simplicial in its span for every flat }I.
+\end{equation}
+Indeed, the cone is full dimensional in its span and pointed because a strictly positive functional exists. Its dual is the closure of the localized base. A full-dimensional pointed cone is simplicial if and only if its dual is; the number of extreme rays of the normal cone is the number of walls of the base. The zero cone is simplicial by convention. A wall indexed by $i$ exists precisely when the sign assignment with only $i$ negative is feasible: the segment from a positive point to such a point crosses just that wall; conversely a relative interior point of a wall can be perturbed across it.
+
+\paragraph{Relation to the zonotope.} For $Z=\sum_{i\in E}[-a_i,a_i]$, a face exposed by $u$ is a translate of the zonotope generated by the $a_i$ orthogonal to $u$. Its free generators form a flat. Conversely every proper flat is obtained this way by choosing $u$ in its perpendicular space outside the finitely many other hyperplanes; $u=0$ gives the full face. The source for the orientation defined by $b$ minimizes $b$ on this face; its tangent cone is generated by the oriented free normals, so its degree equals the number of extreme rays. Equation~\eqref{eq:LS} is therefore the condition that every nonempty face has a simple source. Our sign convention reverses Pilaud's base-normal convention but leaves the separation order unchanged after reversing normals. In an essential realization, the first bullet of Pilaud's Proposition 67, read literally with only proper linear hyperplanes, omits $I=E$ and is strictly weaker (see the directed diamond in Section~\ref{sec:variants}). It becomes equivalent to the all-face statement on adding the global cone test, or by allowing all linear subspaces including the full space. The second bullet and the subsequent low-rank discussion make the intended complete criterion clear. If the normal span is proper in the ambient space, a linear hyperplane containing it already tests the global cone. Throughout we use the essential quotient and the all-face condition, not the proper-hyperplane-only or rank-three-only conditions. The relevant passage is Section 7 of the published PDF and arXiv v3, but Section 8 of the publisher's HTML rendering; we cite the printed pages and proposition numbers.
+\begin{lemma}[Localization interval]\label{lem:interval}
+The poset of regions of any essentialized localization, with induced base, is isomorphic to an interval of the original poset of regions.
+\end{lemma}
+\begin{proof}
+Choose $z\in X$ outside the hyperplanes not containing $X$; use $z=0$ for the full flat. For each representative $y$ of a localized sign cell, $z+\varepsilon y$ for sufficiently small $\varepsilon>0$ realizes those signs and the fixed signs of $z$ outside $I$. All localized patterns are therefore realized. They are exactly the interval between the patterns with no negative signs on $I$ and all negative signs on $I$, with the common outside signs. Inclusion gives the claimed isomorphism.
+\end{proof}
+As intervals of lattices are lattices, \cite[Theorem 3.1]{BEZ} proves the necessity of $(\LS)$, also given by \cite[Lemma 68]{Pilaud}.
+\begin{lemma}[Circuit and join tests]\label{lem:tools}
+If a family is independent, its positive cone is simplicial. If it has just one circuit and the circuit relation expresses a single normal as a positive combination of the others in the circuit, its cone is also simplicial. Further, if feasible separation sets $P,Q$ have upper bounds whose intersection is $P\cup Q$, but $P\cup Q$ is infeasible, then $P,Q$ have no join.
+\end{lemma}
+\begin{proof}
+A circuit is a minimal dependent subset. In the circuit case deleting the singleton leaves an independent generating set with the same cone. Indeed a dependence on the remaining vectors would contain another circuit. For the last claim a join would contain the union and be contained in every listed upper bound, hence would equal the infeasible union.
+\end{proof}
+\section{A seven-root obstruction in type \texorpdfstring{$D_5$}{D5}}\label{sec:D5}
+\begin{proposition}\label{prop:D5}
+There is a rank-five subarrangement of type $D_5$ with seven hyperplanes satisfying $(\LS)$ for a base but whose region poset at that base is not a lattice.
+\end{proposition}
+\begin{proof}
+Use the following row vectors, indexed from zero throughout:
+\[
+ (a_i)_{i=0}^6=\begin{pmatrix}
+ 1&1&0&0&0\\0&1&0&0&-1\\0&1&1&0&0\\0&0&0&1&1\\0&0&0&-1&1\\0&0&1&-1&0\\1&-1&0&0&0
+ \end{pmatrix}.
+\]
+They are distinct root directions of $D_5$. The point $(4,3,1,0,2)$ evaluates to $(7,1,4,2,2,1,1)$, defining the base. The determinant of the rows $a_1,a_3,a_4,a_5,a_6$ is $2$. The remaining rows satisfy
+\begin{equation}\label{eq:Drel}
+ a_2=a_1+a_3+a_5,\qquad a_0=2a_1+a_3+a_4+a_6.
+\end{equation}
+Thus the global cone is simplicial. These independent relations span the kernel. A general dependence has coefficients $(s,-2s-t,t,-s-t,-s,-t,-s)$. The minimal supports occur at $s=0$, $t=0$, $t=-s$, $t=-2s$: away from these lines no coefficient vanishes, and a smaller support exists. The four supports, with coefficients up to common scaling, are
+\begin{center}
+\begin{tabular}{lll}\toprule
+Support & Coefficients & Rank\\\midrule
+$1,2,3,5$ & $1,-1,1,1$ & 3\\
+$0,1,3,4,6$ & $1,-2,-1,-1,-1$ & 4\\
+$0,1,2,4,5,6$ & $1,-1,-1,-1,1,-1$ & 5\\
+$0,2,3,4,5,6$ & $1,-2,1,-1,2,-1$ & 5\\\bottomrule
+\end{tabular}
+\end{center}
+Every proper flat has rank at most four, so cannot contain either six-element circuit. The union of the first two circuits spans rank five, so no proper flat contains both. Each proper flat is therefore independent or has exactly one circuit, with singleton side by \eqref{eq:Drel}. Lemma~\ref{lem:tools} proves simpliciality at all ranks.
+
+For the failure of the lattice property, the following points yield the listed separation sets, as direct evaluation shows:
+\begin{center}
+\begin{tabular}{cll}\toprule
+Region & Point & Separation set\\\midrule
+$P$ & $(0,-1,2,-3,-2)$ & $\{0,3\}$\\
+$Q$ & $(4,3,-2,-1,0)$ & $\{3,5\}$\\
+$U$ & $(0,-1,-4,-3,-2)$ & $\{0,2,3,5\}$\\
+$V$ & $(0,-1,2,3,-4)$ & $\{0,3,4,5\}$\\
+$W$ & $(-4,3,-2,-1,0)$ & $\{0,3,5,6\}$\\\bottomrule
+\end{tabular}
+\end{center}
+All evaluations are nonzero. The three upper bounds intersect in $\{0,3,5\}=P\cup Q$. The identity $a_0+a_5=a_1+a_2+a_4+a_6$ makes this sign assignment impossible: its left side would be negative and its right side positive. Lemma~\ref{lem:tools} finishes the proof.
+\end{proof}
+\section{A six-root obstruction in type \texorpdfstring{$H_4$}{H4}}\label{sec:H4}
+\begin{proposition}\label{prop:H4}
+There is a rank-four subarrangement of type $H_4$ with six hyperplanes satisfying $(\LS)$ for a base but whose region poset at that base is not a lattice.
+\end{proposition}
+\begin{proof}
+Let $p=(1+\sqrt5)/2$, so $p^2=p+1$ and $1<p<2$. The standard $H_4$ root model scaled to squared length four comprises the eight vectors $\pm2e_i$, sixteen vectors $(\pm1,\pm1,\pm1,\pm1)$ and the 96 signed odd permutations of $(0,1,p,p-1)$ (the parity convention is changed by a coordinate swap). The supplement verifies the model exactly by the reflection orbit of four roots with Coxeter Gram diagram $5$--$3$--$3$. Use
+\[
+ (b_i)_{i=0}^5=\begin{pmatrix}
+ 0&1-p&p&1\\0&-p&-1&1-p\\1-p&0&1&-p\\1-p&-1&p&0\\1-p&1&-p&0\\-p&1&0&p-1
+ \end{pmatrix}.
+\]
+The six rows have distinct directions and belong to this model. For an explicit membership certificate, take simple roots
+\[
+ q_0=(2,0,0,0),\quad q_1=(-p,1-p,1,0),\quad
+ q_2=(0,p-1,-p,-1),\quad q_3=(0,1,p-1,p).
+\]
+Their Gram matrix has diagonal $4$ and consecutive off-diagonal entries $-2p,-2,-2$, all other off-diagonal entries being zero. This is the standard geometric representation of $H_4$, scaled by two. With $s_i(x)=x-\langle x,q_i\rangle q_i/2$, the following finite identities can be checked using $p^2=p+1$. The word is applied from left to right, starting at the indicated $q_j$.
+\begin{center}
+\begin{tabular}{cll}\toprule
+Root & Start & Word of reflection indices\\\midrule
+$b_0$ & $q_2$ & $2$\\
+$b_1$ & $q_1$ & $1,0,2,1,0,3,2,1,0,1,2,3$\\
+$b_2$ & $q_0$ & $1,0,2,1,0,1,3,2,1,0,1,0,2,1$\\
+$b_3$ & $q_0$ & $1$\\
+$b_4$ & $q_0$ & $0,1,0$\\
+$b_5$ & $q_1$ & $2,3$\\\bottomrule
+\end{tabular}
+\end{center}
+This establishes membership independently of an enumeration of the whole system. The point $(-2,-1,0,0)$ makes all evaluations positive. The determinant of $b_0,b_1,b_2,b_4$ is $-4p$, and
+\begin{align}
+ b_3&=2(p-1)b_0+(2-p)b_1+(p-1)b_2+(2-p)b_4,\\
+ b_5&=p b_0+(p-1)b_2+2b_4.
+\end{align}
+All coefficients displayed on the right are positive. This proves global simpliciality. The two relations span the kernel. Take the linear combination with coefficients $s,t$ of these relations written with $-b_3,-b_5$ on the left. If $s=0$, the support is $\{0,2,4,5\}$; if $t=0$, it is $\{0,1,2,3,4\}$ (for nonzero combinations). If $st\ne0$, indices $1,3,5$ do not vanish and at most one of $0,2,4$ vanishes because the ratios of the respective coefficients are $2(2-p),1,(2-p)/2$, which are distinct. Hence such a dependence has support at least five. The only circuit of rank at most three is $\{0,2,4,5\}$, whose singleton side is $b_5$. Every proper flat is independent or contains precisely this circuit. Lemma~\ref{lem:tools} proves $(\LS)$.
+
+The following sign evaluations give the required nonjoin certificate:
+\begin{center}
+\begin{tabular}{cll}\toprule
+Region & Point & Separation set\\\midrule
+$P$ & $(-1,0,-1,-1)$ & $\{0,3\}$\\
+$Q$ & $(-2,0,1,-2)$ & $\{0,4\}$\\
+$U$ & $(1,3,2,-2)$ & $\{0,1,3,4\}$\\
+$V$ & $(1,0,0,-1)$ & $\{0,3,4,5\}$\\\bottomrule
+\end{tabular}
+\end{center}
+The evaluations are strict, using $p^2=p+1$ and $1<p<2$. The union of the first two sets is the intersection of the last two. The identity
+\[
+ (1+p)b_3+3b_4=b_1+(2-p)b_2+2b_5
+\]
+excludes that union, $\{0,3,4\}$, by opposite strict signs on its two sides. There is no join.
+\end{proof}
+\paragraph{Relation to the published Example 69.} The six normals of Pilaud's Example 69 \cite[p.~1088]{Pilaud}, in their printed order (indexed from zero), have signed circuit bipartitions
+\[
+ 0\mid123,\quad 0124\mid5,\quad 014\mid35,\quad 04\mid235,\quad 1234\mid5,
+\]
+where concatenation denotes a set of indices and each pair is unordered. The normals $b_i$ have exactly the corresponding bipartitions under the map $(0,1,2,3,4,5)\mapsto(5,2,0,4,1,3)$, namely
+\[
+ 5\mid024,\quad 0125\mid3,\quad 125\mid34,\quad 15\mid034,\quad 0124\mid3.
+\]
+These lists follow by computing the one-dimensional kernels on minimal dependent subsets (the supplement checks them exactly). Consequently the oriented matroids, feasible separation masks and region orders are isomorphic for the indicated bases. Pilaud's Example 69 is adapted from \cite[Example 3.3]{BEZ}. The contribution in type $H_4$ is therefore a root-system realization of a known combinatorial obstruction and the consequent negative type classification, not a new abstract oriented-matroid obstruction.
+\section{The published obstruction in type \texorpdfstring{$B_4$}{B4}}\label{sec:B4}
+For completeness we reproduce an elementary verification of Cartier's example as given in \cite[Example 70]{Pilaud}. Put $c_0=e_1-e_2$, $c_1=e_2-e_3$, $c_2=e_3-e_4$, $c_3=e_4$ and add $c_4=c_0+c_1+c_2=e_1-e_4$ and $c_5=c_1+2c_2+2c_3=e_2+e_3$. The point $(4,3,2,1)$ is positive on all six. The first four form a basis, and the last two are positive combinations, so the global cone is simplicial.
+
+The kernel vectors have coefficients $(s,s+t,s+2t,2t,-s,-t)$. If $st\ne0$, at least five entries are nonzero; the only circuits of rank at most three are $\{0,1,2,4\}$ and $\{1,2,3,5\}$. Each has singleton side, and their union has rank four. Every proper flat thus satisfies Lemma~\ref{lem:tools}, proving $(\LS)$. The points $(2,3,2,1)$ and $(2,-3,2,1)$ give sets $\{0\}$ and $\{1,5\}$. The points $(-2,-1,0,-3)$ and $(-4,-3,2,1)$ give upper bounds $\{0,1,3,5\}$ and $\{0,1,4,5\}$. Their forced union $\{0,1,5\}$ is infeasible by $2c_0+c_1+c_5=2c_3+2c_4$. This is a verification of a published example, not a new counterexample.
+\section{Positive cases and the finite \texorpdfstring{$D_4$}{D4} verification}\label{sec:positive}
+\paragraph{Rank at most three.} Equation~\eqref{eq:LS} includes global simpliciality. The sufficiency theorem of Bj\"orner--Edelman--Ziegler \cite[Theorem 3.2]{BEZ} applies in essential rank at most three (rank zero is trivial).
+
+\paragraph{Type $A_n$.} A deletion is the graphic arrangement of a graph on $n+1$ vertices. Orient its arcs by decreasing potentials at the base. Regions correspond to acyclic reorientations ordered by sets of reversed arcs. The extreme rays of the cone on the oriented incidence vectors are exactly the arcs of the transitive reduction: a directed alternative path gives a positive combination by telescoping; conversely a nonnegative flow representing an arc decomposes into directed paths because the orientation is acyclic. The absence of the arc in the combination then forces an alternative path.
+
+For any vertex subset $U$, the induced edge set is a flat: its span is contained in the subspace supported on $U$ with coordinate sum zero, so no edge outside $U$ can lie in it. The rank of the induced configuration is $|U|$ minus the number of connected components, counting isolated vertices; transitive reduction preserves those components. Under $(\LS)$ the number of reduced arcs equals this rank, so the reduction is a forest. Pilaud's Theorem 1 \cite{Pilaud} gives the lattice property exactly when the transitive reduction of each induced directed subgraph is a forest. This establishes all $A$ types, including nonessential deletions.
+
+\paragraph{Type $D_4$.} Pilaud reports a computer experiment. We give an independent exact finite proof, without using deletion orbits. Take the 12 unoriented directions $e_i\pm e_j$ ($1\le i<j\le4$), oriented with coefficient $+1$ at $i$. They are all positive at $(4,3,2,1)$. Any deletion base contains a chamber of the full arrangement, which the Weyl group carries to the chosen dominant chamber. Thus testing all $2^{12}=4096$ subsets at that base covers every pair of deletion and base.
+
+The complete algorithm is as follows (a subset is represented by its bit mask).
+\begin{enumerate}
+\item Enumerate the sign masks $T$ of the full arrangement by all signed permutations of $(4,3,2,1)$. A generic point has distinct absolute coordinate values; the signs of $x_i\pm x_j$ depend only on absolute order and coordinate signs. If a coordinate is zero it can be perturbed. This proves completeness; each enumerated mask has an actual representative. There are 192 distinct masks.
+\item Compute ranks by rational elimination on subsets of size at most four and by taking the maximum size of an independent subset for larger masks. A full flat $F$ is detected by the strict rank increase on adjoining every excluded index.
+\item For each deletion mask $S$, the region masks are exactly $T_S=\{t\cap S:t\in T\}$: any deletion region contains a generic point off every full hyperplane. Its flats are precisely $S\cap F$ for ambient flats $F$; closure in a restriction of a vector configuration is intersection with ambient closure.
+\item For every such flat $L$, require that the number of singleton masks in $T_L$ equals $\rank(L)$. By Section~\ref{sec:setup} this is exactly $(\LS)$, including $L=S$.
+\item For each passing $S$ and every pair $a,b\in T_S$, compute the intersection $z$ of all $t\in T_S$ containing $a\cup b$. The set of upper bounds is nonempty since $S\in T_S$. A join exists exactly when $z\in T_S$. The code skips feasible unions and duplicated unions; neither shortcut changes the test. All joins imply all meets in a finite poset with bottom (or by sign-complement duality).
+\end{enumerate}
+The supplied standard-library Python program implements these steps with integers and rational numbers. The reproduced counts are:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Rank & All subsets & $(\LS)$ passes & Lattices among passes\\\midrule
+0&1&1&1\\1&12&12&12\\2&82&82&82\\3&468&432&432\\4&3533&1946&1946\\\midrule
+Total&4096&2473&2473\\\bottomrule
+\end{tabular}
+\end{center}
+There are $1,12,34,24,1$ ambient flats in ranks zero through four. Every passing subset is a lattice. The supplement includes the 2473 passing masks and the exact code, rather than relying on counts as a certificate of coverage. A subsequent independent implementation based on all 124 signed circuits, direct closure tests within each deletion, and downward dynamic programming for joins reproduces each of the 2473 masks and all lattice verdicts. This is the computer-assisted part of the classification; no proof without computation is claimed for $D_4$.
+\section{Transmission and proof of the classification}\label{sec:transfer}
+A subarrangement of a root subsystem is itself a subarrangement of the ambient system. Embedding the normal span adds only common translation directions to the complement. It leaves all separation patterns, the vector matroid flats, and their essentialized cones unchanged. In particular failure of the universal implication transfers to any system containing the witness directions. This argument does not assert preservation under arbitrary addition of hyperplanes.
+
+Cartier's $B_4$ obstruction transfers to $B_n$ ($n\ge4$) by coordinate inclusion, to $C_n$ because the reflection directions coincide, and to $F_4$ because its root directions include the coordinate and two-coordinate directions. The $D_5$ obstruction transfers to $D_n$ ($n\ge5$) in the same way. Each of $E_6,E_7,E_8$ has a standard parabolic subsystem of type $D_5$: at the branch vertex choose arms of lengths $1,1,2$ inside the arms of lengths $1,2,2$, $1,2,3$ and $1,2,4$, respectively. Standard finite Coxeter theory \cite{Humphreys} identifies the induced simple-root subsystem via its Gram diagram. The $H_4$ case follows from Proposition~\ref{prop:H4}.
+
+The finite irreducible classification consists of $A_n,B_n,D_n,I_2(m),E_6,E_7,E_8,F_4,H_3,H_4$ (with the familiar coincidences, including $G_2=I_2(6)$ and the equal $B/C$ reflection arrangements). Section~\ref{sec:positive} and the preceding transfers exhaust the list. For reducible systems, every deletion splits across irreducible factors. Its poset is the product of the factor posets, and every flat cone is a direct sum of factor flat cones. A direct sum of pointed cones is simplicial precisely when each summand is simplicial; a nonempty finite product is a lattice precisely when each factor is. Empty deletions in the other factors allow a negative factor to witness failure. This proves Theorem~\ref{thm:main}.
+
+Even under a full-rank deletion requirement, a lower-rank negative witness can be completed using independent additional ambient roots that extend a basis of its span. The new normal spans form a direct sum (not necessarily orthogonal); in dual coordinates the arrangement is a product with Boolean factors, preserving both the full condition and a missing join. Thus the same full-criterion classification holds with this requirement.
+\section{Optimal sizes of the two witnesses}\label{sec:min}
+\begin{lemma}\label{lem:size}
+A central arrangement of essential rank $r$ with at most $r+1$ distinct hyperplanes and a simplicial base has a lattice of regions at that base.
+\end{lemma}
+\begin{proof}
+If there are $r$ normals, they form a basis, yielding a Boolean poset. Otherwise the relation space is one-dimensional, with a unique circuit support $C$; all other normals are coloops. The circuit has both coefficient signs because evaluation at the base is positive. If both sides have at least two elements, no normal can be expressed as a nonnegative combination of the other normals: any such relation would have a singleton side and lie in the same one-dimensional kernel. All $r+1$ directions would then be extreme rays, contrary to simpliciality. Consequently one side is a singleton $\{i\}$.
+
+The only infeasible strict sign masks on $C$ are $\{i\}$ and $C\setminus\{i\}$. To see this, Gordan's strict alternative says a strict sign assignment is impossible exactly when its reoriented normals have a nonzero nonnegative linear dependence; the kernel has dimension one. The union of two feasible masks cannot equal $\{i\}$, as then at least one mask would be that singleton. If their union is $C\setminus\{i\}$, the full circuit is the unique feasible upper bound. In every other case the union is feasible and is the join. The coloops contribute independent Boolean factors because their spans and the circuit span form a direct sum. This proves the claim, including the finite meet property.
+\end{proof}
+\begin{corollary}\label{cor:min}
+For the full criterion, the minimum rank and minimum number of hyperplanes of a counterexample in $H_4$ are four and six. In $D_5$ they are five and seven. More generally the negative simply laced $D/E$ types have minimum counterexample rank five and minimum size seven when lower-rank deletions are allowed.
+\end{corollary}
+\begin{proof}
+The rank-three theorem and Lemma~\ref{lem:size} give the $H_4$ lower bounds, attained in Proposition~\ref{prop:H4}. For the simply laced case, take the normal span of any deletion of rank at most four. The ambient roots in this span form a parabolic root subsystem: choose a generic point in its perpendicular space, move the point into the closed fundamental chamber, and use the standard stabilizer theorem for finite reflection groups \cite[Theorem 1.12]{Humphreys}. The perpendicular roots are exactly those in the span by genericity; they span it because the deletion does. Every irreducible component of a simply laced subsystem of rank at most four is of type $A$ or $D_4$. All these have been proved positive, and products preserve the property. Thus a counterexample has rank at least five. Lemma~\ref{lem:size} gives at least seven hyperplanes; the $D_5$ witness and its embeddings attain the bounds.
+\end{proof}
+These are optimality statements for this fixed-base implication only. In particular the simply laced lower bound uses the positive $D_4$ computation.
+\section{Why rank-three tests are insufficient}\label{sec:variants}
+First, omitting the global test in the essential span is not innocuous: in type $A_3$ the directed diamond $1\to2\to4$, $1\to3\to4$ has one circuit with two normals on each side. Every proper flat is independent but the global cone has four extreme rays in rank three. The base is therefore not simplicial. This also illustrates the convention about proper linear hyperplanes in Section~\ref{sec:setup}.
+
+The full criterion must not be confused with the test of rank-three localizations alone. In $A_4$, take the directed five-cycle consisting of two directed paths $1\to2\to5$ and $1\to3\to4\to5$. Its rank is four and its sole circuit has sides of sizes two and three. Every proper flat is independent, but all five rays are extreme globally. The base is not simplicial and hence the region poset cannot be a lattice. In $D_4$, the five normals
+\[
+ (1,1,0,0),\ (1,0,-1,0),\ (1,0,0,-1),\ (1,0,0,1),\ (0,1,-1,0)
+\]
+are positive at $(4,3,2,1)$ and form a rank-four circuit with relation $a_0+a_1=a_2+a_3+a_4$. The same reasoning applies. These examples pass every rank-three test.
+
+Even adding global simpliciality does not suffice in $A_5$. Use the seven arcs on six vertices
+\[
+ 1\to2,\quad 2\to5,\quad 1\to3,\quad 3\to4,\quad 4\to5,
+ \quad 2\to6,\quad 6\to3.
+\]
+Use normals $e_u-e_v$ and a strictly decreasing potential in the order $1,2,6,3,4,5$. The transitive reduction is the directed path in that order, so the global cone has five independent extreme rays. Graphic flats contain exactly the graph edges internal to the components of their edge subsets. A rank-three flat has components of size at most four. The only cycle of length at most four in the graph is $1$--$2$--$6$--$3$--$1$. Its shortcut $1\to3$ is redundant by $1\to2\to6\to3$. Thus the reduction of each component of every rank-three flat is a forest. All rank-three localized bases are simplicial. On the other hand the induced graph on $\{1,2,3,4,5\}$ is precisely the five-cycle above. It is a rank-four flat with nonsimplicial base. By Lemma~\ref{lem:interval} and the classical necessity theorem the full poset is not a lattice. The supplement also verifies the 102 regions and 32 rank-three flats exactly.
+
+For clarity, the following table concerns unrestricted deletions in irreducible types (including nonessential ones). All statements are universal over bases.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Condition & Types where it suffices\\\midrule
+Rank-three localizations only & Rank $\le3$\\
+Rank-three localizations and global base & Rank $\le3$, $A_4,D_4$\\
+Every localization, including global base & Rank $\le3$, $A_n,D_4$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed ranks zero through two are automatic; in rank three the rank-three test includes the global base. In rank four the second test equals the full condition, because rank at most two is automatic. The negative examples of the main theorem satisfy both weaker tests. The $A_4$ and $A_5$ examples embed into larger $A$ types. This proves the table. The rank-three variants are separate statements, not substitutes for Proposition 67.
+\section{Reproducibility and scope of priority}
+The explicit negative proofs require only linear identities, strict evaluations and elementary properties of circuits. The exact supplement additionally computes all circuits, all flats and all region masks of the three witnesses. A follow-up audit directly checks the printed reflection words and compares the signed circuit systems of $H_4$ and Example 69. By Gordan's alternative, a strict sign assignment is feasible if and only if it avoids the two forbidden sign restrictions of every circuit. Indeed a minimal-support nonnegative dependence must be a circuit: if its kernel had dimension larger than one, perturb its positive coefficients within the kernel until one becomes zero without losing nonnegativity. This criterion applies on each flat and provides an independent check of wall counts. Calculations in $\mathbb Q(\sqrt5)$ use exact arithmetic and rational-square comparisons for signs. The $H_4$ orbit check uses four independent roots with the prescribed Gram matrix and reflections $x\mapsto x-\langle x,a\rangle a/2$.
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+Type & Rank 0 & 1 & 2 & 3 & 4 & 5 & Regions\\\midrule
+$D_5$ &1&7&21&32&21&1&104\\
+$H_4$ &1&6&15&17&1&--&50\\
+$B_4$ (Cartier)&1&6&15&14&1&--&48\\\bottomrule
+\end{tabular}
+\end{center}
+Every listed flat passes the criterion. The original verification programs were replayed during manuscript preparation, and the coordination subsequently reported a matching replay of all four programs and both JSON certificates. The follow-up audit adds two separate exact checks (see supplement). The exact finite $D_4$ computation is an essential proof component; the witness enumeration is redundant with the explicit algebraic obstructions. This is not a Lean formalization or a human-reviewed result.
+
+The version of record of Pilaud's paper explicitly contains the positive cases and Cartier's example; it does not give the remaining classification. Related work on facial weak order \cite{DHMP}, tightness \cite{Reading}, and subsequent work on graph reorientations and supersolvable arrangements \cite{ABGPS,BCMMM} was checked in a bounded priority search. In particular, \cite[Proposition 3.3 and Remark 5.10]{ABGPS} uses the graphical characterization in the setting of hypergraphic lattices, while \cite{BCMMM} treats Hamiltonicity and congruence quotients for supersolvable arrangements, including certain Coxeter subarrangements. Neither checked passage supplies the present type classification. The known abstract obstruction in Example 69 is isomorphic to our $H_4$ oriented matroid, as detailed above. No direct anticipation of the particular $D_5$ or $H_4$ root-system realizations or the completed type list was located. The search is not exhaustive; the separate bibliographic report records the queries, source coverage, and limitations, including unavailable citation-index access. Historical priority remains provisional.
+
+\paragraph{Contributions and disclosure.} The research programme was conceived and supervised by a human coordinator, who organized the agent phases and reports reproducing the exact checks. The two configurations originate in the phase-5 agent work; the subsequent independent AI audit supplied the circuit proofs, point certificates, exact verification, variant examples and optimality argument. The AI-assisted manuscript preparation checked the supplied proof and scripts and consolidated their presentation. A subsequent AI audit of the written manuscript identified the Example 69 isomorphism, checked the printed reflection words, and supplied a further exact $D_4$ implementation. These are not independent human or cross-model validations. No AI system is listed as an accountable author. Human specialist review and final authorship arrangements remain pending. No submission or public posting is authorized by this manuscript.
+\begin{thebibliography}{9}
+\bibitem{BEZ} A. Bj\"orner, P. H. Edelman, and G. M. Ziegler, \emph{Hyperplane arrangements with a lattice of regions}, Discrete Comput. Geom. 5 (1990), 263--288. \href{https://doi.org/10.1007/BF02187790}{doi:10.1007/BF02187790}.
+\bibitem{Pilaud} V. Pilaud, \emph{Acyclic reorientation lattices and their lattice quotients}, Ann. Comb. 28 (2024), 1035--1092. \href{https://doi.org/10.1007/s00026-024-00697-z}{doi:10.1007/s00026-024-00697-z}; \href{https://arxiv.org/abs/2111.12387}{arXiv:2111.12387}.
+\bibitem{Humphreys} J. E. Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge Studies in Advanced Mathematics 29, Cambridge University Press, 1990.
+\bibitem{Reading} N. Reading, \emph{Lattice theory of the poset of regions}, in Lattice Theory: Special Topics and Applications, vol. 2, Springer, 2016, pp. 399--487. \href{https://nreadin.math.ncsu.edu/papers/regions.pdf}{Author's version}.
+\bibitem{DHMP} A. Dermenjian, C. Hohlweg, T. McConville, and V. Pilaud, \emph{The facial weak order on hyperplane arrangements}, Discrete Comput. Geom. 67 (2022), 166--202. \href{https://arxiv.org/abs/1910.03511}{arXiv:1910.03511}.
+\bibitem{ABGPS} A. Abram, J. Bastidas, F. G\'elinas, V. Pilaud, and A. Sack, \emph{Ornamentation lattices and intreeval hypergraphic lattices}, Math. Z. (2026). \href{https://doi.org/10.1007/s00209-026-04080-x}{doi:10.1007/s00209-026-04080-x}.
+\bibitem{BCMMM} S. Brenner, J. Cardinal, T. McConville, A. Merino, and T. M\"utze, \emph{Combinatorial generation via permutation languages. VII. Supersolvable hyperplane arrangements}, European J. Combin. 135 (2026), 104367. \href{https://doi.org/10.1016/j.ejc.2026.104367}{doi:10.1016/j.ejc.2026.104367}; \href{https://arxiv.org/abs/2507.14327}{arXiv:2507.14327}.
+\end{thebibliography}
+\end{document}
