@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}[1]{(#1)_+}
+\title{The exact positive-stability threshold of the original Holtz family}
+\author{GKK research programme\\AI-assisted research under the supervision of Nathan Bellavia}
+\date{2 December 2026\\\small Research Preview --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted exact answer to Problem 3a(i) of Holtz and Schneider (2002). Every matrix in Holtz's original Toeplitz--Hessenberg family of order at most 27 is positive stable for every allowed parameter. Order 28 is the first order at which this universal property fails. More precisely, among the nontrivial integer parameters at order 28, precisely $k=11,12,13,14,15$ have a stability transition in $0<t<1$. Each transition is unique and simple, and exactly one conjugate pair of eigenvalues has negative real part below it. The proof reduces the continuous parameter to sign variations of integer polynomials, obtained by two exact methods: a Bezout determinant reconstructed by bounded modular interpolation, and a Hurwitz determinant computed by fraction-free elimination. We regenerate all 378 nontrivial cases through order 28 by both methods and compare every coefficient. We provide exact isolating intervals, reproducible code and coefficient data. The result concerns the original family only, not the class of all GKK $\tau$-matrices.
+\end{abstract}
+
+\section{Introduction and statement}
+A matrix is called positive stable if every eigenvalue has strictly positive real part. Holtz \cite{holtz99} constructed unstable GKK $\tau$-matrices, proving instability for $A_{2k+2,k,t}$ when $k>20$ and $t$ is sufficiently small. Her thesis \cite[Section 1.3.5, p.~12]{thesis} already reports numerical evidence for instability at $(n,k)=(28,13)$ for small $t$. Holtz and Schneider \cite[Problem 3a(i)]{hs} ask for the largest order bound such that every member of this family of order at most that bound is positive stable. The original observation of instability, the family and its structural properties are not new here. Our contribution is the exact universal threshold and the full order-28 parameter classification, subject to historical-priority verification.
+
+For integers $n\ge1$, $k\ge0$, and $0<t<1$, define $A_{n,k,t}$ as the upper Hessenberg Toeplitz matrix with subdiagonal 1 and consecutive principal determinants
+\begin{equation}\label{d}d_j=t^{\pos{j-k-1}},\quad 0\le j\le n,\qquad x_+=\max(x,0).\end{equation}
+Here $d_0=1$. The historical question uses $k\ge1$; our certificate also includes $k=0$.
+
+\begin{theorem}\label{main}
+All $A_{n,k,t}$ are positive stable when $1\le n\le27$, $k\ge0$ and $0<t<1$. For $n=28$, they are positive stable for every $t\in(0,1)$ unless $k\in K=\{11,12,13,14,15\}$. For each $k\in K$ there exists a unique $t_k\in(0,1)$ such that:
+\begin{itemize}
+\item for $0<t<t_k$, exactly two eigenvalues, counted with multiplicity, have negative real part, and all others have positive real part;
+\item for $t=t_k$, exactly one simple, nonzero conjugate pair lies on the imaginary axis and all other eigenvalues have positive real part;
+\item for $t_k<t<1$, all eigenvalues have positive real part.
+\end{itemize}
+Each $t_k$ is a simple root of the penultimate Hurwitz determinant and the crossing is transverse. The exact isolating intervals are given in Table~\ref{tab}. Consequently the answer to Problem 3a(i) is 27, both for the historical range $k\ge1$ and the enlarged range $k\ge0$.
+\end{theorem}
+
+\section{The family and its characteristic polynomials}
+Let $a_j$ be the $j$th superdiagonal entry, with $a_0=1$. Expansion along the first row yields
+\begin{equation}d_m=\sum_{r=0}^{m-1}(-1)^r a_r d_{m-1-r}.\end{equation}
+The coefficient of $a_{m-1}$ is $(-1)^{m-1}$, so the prescription is unique and determines the Toeplitz matrix over $\Z[t]$. In particular $a_1=\cdots=a_k=0$ whenever these entries exist. This is the original family in \cite{holtz99,thesis}; the prescription applies also beyond the range of the short explicit first-row formula in \cite{holtz99}.
+
+For a subset $S\subseteq\{1,\ldots,n\}$, let $C$ run over its maximal consecutive intervals. The principal submatrix is block upper triangular with diagonal blocks indexed by $C$, since gaps eliminate the lower off-diagonal blocks. Thus
+\begin{equation}\label{minor} A[S]=\prod_C d_{|C|}=t^{e(S)},\qquad e(S)=\sum_C\pos{|C|-k-1} .\end{equation}
+Equivalently, $e(S)$ counts the intervals of length $k+2$ contained in $S$. We write $A[\varnothing]=1$.
+
+\begin{lemma}For every allowed parameter the matrix is GKK and $\tau$.\end{lemma}
+\begin{proof}
+All principal minors are positive by \eqref{minor}. For each fixed interval $I$ of length $k+2$, the indicator of $I\subseteq S$ is supermodular: if both sets contain $I$ then so do their union and intersection, if just one contains $I$ their union does, and if neither contains $I$ the left-hand sum is zero. Summing gives $e(S)+e(T)\le e(S\cup T)+e(S\cap T)$. Since $0<t<1$, the generalized Hadamard--Fischer inequality follows. Alternatively, the Desnanot--Jacobi identity on $S\cup\{i,j\}$ expresses each product of reciprocal almost-principal minors as $A[S\cup\{i\}]A[S\cup\{j\}]-A[S]A[S\cup\{i,j\}]$, which is nonnegative. Hence the matrix is a weakly sign-symmetric $P$-matrix (GKK).
+
+For eigenvalue monotonicity, use the recurrence below with $D_m(x)=P_m(-x,t)$. All coefficients of $P_m$ are positive, so $D_m$ has no nonpositive real zero. For $1\le m\le k+1$ its least real zero is $\ell_m=1$; for $m=k+2$,
+\[D_m(x)=(1-x)^m-(1-t),\qquad \ell_m=1-(1-t)^{1/m}\in(0,1).\]
+Suppose $\ell_m$ is strictly less than all previous least real zeros, for $m\ge k+2$. Then every $D_j(\ell_m)>0$ for $0\le j<m$, by positivity at zero and the definition of the first real zero (with $D_0=1$). The recurrence gives
+\[D_{m+1}(\ell_m)=-\ell_m(1-t)\sum_{h=2}^{k+2}D_{m+1-h}(\ell_m)<0.\]
+Since $D_{m+1}(0)>0$, its first real zero lies in $(0,\ell_m)$. Induction proves the claim. This also repairs the reversed inequalities in the text preceding and in equation (1.14) of \cite{thesis}. For arbitrary principal submatrices the least real eigenvalue is the minimum of the $\ell_{|C|}$ over consecutive components, by block triangularity. If a nonempty subset is enlarged, each old component lies in a new component of at least its length, so this minimum cannot increase. This proves eigenvalue monotonicity and positivity of the least real eigenvalue, hence the $\tau$ property.
+\end{proof}
+
+Use the polynomial convention
+\begin{equation}\label{P}P_n(z,t)=\det(zI+A_{n,k,t})=\sum_{j=0}^n c_j(t)z^{n-j},\quad c_j(t)=\sum_{|S|=j}t^{e(S)}.\end{equation}
+In particular $c_0=1$ and $c_n=d_n>0$ for $t\in(0,1]$. The zeros of $P_n$ are the negatives of the eigenvalues of $A_{n,k,t}$: positive matrix stability means that $P_n$ has all zeros in the \emph{left} half-plane.
+
+A binary word of length $n$ encodes $S$. A run of ones of length $r$ carries weight $d_r$; each zero carries weight $z$. Decomposing a word into selected runs terminated by zeros and a final run yields, as formal power series in $u$,
+\begin{align*}
+R(u)&=\sum_{r\ge0}d_ru^r=\frac{1+(1-t)\sum_{h=1}^{k+1}u^h}{1-tu},\\
+\sum_{n\ge0}P_n(z,t)u^n&=\frac{R(u)}{1-zuR(u)}
+=\frac{1+(1-t)\sum_{h=1}^{k+1}u^h}{1-(z+t)u-z(1-t)\sum_{h=2}^{k+2}u^h}.
+\end{align*}
+Consequently $P_j=(1+z)^j$ for $0\le j\le k+1$, and
+\begin{equation}\label{rec}P_j=(z+t)P_{j-1}+z(1-t)\sum_{h=2}^{k+2}P_{j-h},\qquad j\ge k+2.\end{equation}
+The generating series agrees with \cite[Proposition 1, (1.5) and (1.9)]{thesis}. The direct run argument proves it without requiring any explicit high superdiagonal formula. At $t=1$ we have $P_j=(1+z)^j$ for every $k$, and the same is true identically in $t$ when $k\ge j-1$.
+
+\section{An exact test on the continuous parameter}
+Write $P_n(z,t)=E(z^2,t)+zO(z^2,t)$. Put $m=\lfloor n/2\rfloor$. For even $n$, $E$ is monic of degree $m$ in its first argument; for odd $n$, $O$ is monic of degree $m$. Let $B(t)$ be the $m\times m$ coefficient matrix of the polynomial kernel
+\[\frac{E(X,t)O(Y,t)-E(Y,t)O(X,t)}{X-Y}.\]
+Its determinant is, up to a fixed sign, the resultant of $E,O$. To see why no parameter-dependent leading factor is introduced, take the monic degree-$m$ polynomial $F$ among $E,O$, and call the other $G$. On distinct roots $\xi_i$ of $F$, the kernel, with $F$ in the first position, vanishes off the diagonal and equals $F'(\xi_i)G(\xi_i)$ on it. Taking determinants in the Vandermonde basis cancels the product of derivatives against the squared Vandermonde, leaving a fixed sign times $\prod_i G(\xi_i)$. Polynomial identity extends this to repeated roots and to specialization of $t$.
+
+Define the leading Hurwitz determinants $\Delta_j=\det H_j$, where
+\[H_j=(c_{2b-a})_{a,b=1}^j,\qquad c_i=0\text{ if }i<0\text{ or }i>n,\qquad \Delta_0=1.\]
+For roots $r_1,\ldots,r_n$ of the monic polynomial $P_n$, Orlando's identity \cite{gantmacher} is
+\begin{equation}\label{orlando}\Delta_{n-1}=\prod_{i<j}[-(r_i+r_j)].\end{equation}
+The Bezout determinant above equals $\pm\Delta_{n-1}$; equivalently the penultimate Hurwitz determinant is the even--odd Sylvester determinant up to sign, by rearranging its rows and columns (and deleting the monic-coefficient row and column when needed). One may also obtain the identity from the resultant in the root variables: a pair of opposite roots gives a common even--odd root, and the product over all pairs accounts for the weighted degree, with a constant sign. The monic normalization fixes the scale. Both routes use the same zero obstruction, but compute it by different integer-polynomial operations.
+
+If a nonzero imaginary root occurs for real $t$, its conjugate is an opposite root, so \eqref{orlando} vanishes. Zero cannot be a root of $P_n$ on $(0,1]$. The converse is not generally true: a resultant zero can also arise from a nonimaginary opposite pair. We do not assume that converse. At $t=1$, all roots equal $-1$ and $\Delta_{n-1}(1)=2^{\binom n2}>0$, hence neither determinant is identically zero. By continuous dependence of the roots of a fixed-degree monic polynomial, the number of roots in the open right half-plane is constant on every parameter interval without a determinant zero.
+
+For any nonzero integer polynomial $f$ of degree $d$, form
+\begin{equation}\label{mobius}Q(x)=(1+x)^d f\left(\frac{x}{1+x}\right).
+\end{equation}
+The substitution bijects $x>0$ with $0<t<1$ and preserves multiplicities there. The rule of Descartes implies that zero sign variations (omitting zero coefficients) excludes all roots in this interval, and one variation proves there is exactly one root, of multiplicity one. No endpoint zero is counted. The alternative substitution $t=1/(1+x)$ corresponds to replacing the positive variable by its reciprocal; stripping factors $t$, $t-1$ and nonzero integer content preserves the interior roots. The original C2 code uses this latter form. The independent computation uses \eqref{mobius} directly.
+
+\section{Exact computation and exhaustive range}
+We detail the finite computational part of the proof so that the test can be reproduced without eigenvalue approximation.
+
+\subsection{Method A: bounded CRT reconstruction (C2)}
+Equation \eqref{rec} gives each $c_i\in\Z[t]$ with exact coefficient arithmetic. Build $B$ by adding the terms of $(X^aY^b-X^bY^a)/(X-Y)$ for $a>b$ and multiplying by $E_aO_b-E_bO_a$. For a zero entry set its degree bound to zero. A valid bound for the degree of $\det B$ is
+\[D=\min\left(\sum_i\max_j\deg B_{ij},\ \sum_j\max_i\deg B_{ij}\right).\]
+Indeed each Leibniz term is bounded by both sums. By \eqref{P}, $\deg c_i\le n$, so $D\le2nm$ in this range. Let $L_{ij}$ be the sum of absolute coefficients of $B_{ij}$ and set
+\[M=1+\left\lfloor\sqrt{\prod_i\sum_j L_{ij}^2}\right\rfloor.\]
+On $|t|=1$, the triangle inequality and Hadamard's determinant bound give $|\det B(t)|<M$. The Cauchy coefficient formula (or Fourier integration on the unit circle) gives the same strict bound for each coefficient. For distinct primes $p>D$, evaluate $\det B$ at $0,1,\ldots,D$ by modular Gaussian elimination; interpolate using forward differences divided by factorials and the falling factorial basis. The points are distinct, and the factorials are invertible. C2 selects primes below $2^{60}$ using SymPy's deterministic primality decisions in this range. Once their product exceeds $2M$, centered CRT reconstructs every integer coefficient uniquely, since any two such representatives differing by the modulus cannot both lie in $(-M,M)$. All sign decisions use integers. The degree bound and the coefficient bound avoid relying on heuristic stabilization of CRT.
+
+We reran C2 in full mode, covering all 351 nontrivial pairs through order 27 and the positive control $(28,13)$. A separate replay of the same CRT routine covers the other 26 pairs at order 28. We recorded the integer coefficient vectors before endpoint stripping or removal of content. The supplementary overlap script also reconstructs the five exceptional polynomials and compares them with the archived Hurwitz vectors.
+
+\subsection{Method B: direct coefficient DP and polynomial Bareiss}
+The direct dynamic program uses states $(s,r)$, where $s$ is the number of selected indices and $r$ is the final selected-run length capped at $k+1$. The initial state is $(0,0)$ of weight 1. Appending a zero moves to $(s,0)$ with unchanged weight. Appending a one moves to $(s+1,\min(r+1,k+1))$, multiplying by $t$ exactly when $r=k+1$. Summing states with a given $s$ after $n$ steps gives $c_s$. This calculates \eqref{P} by definition, independently of \eqref{rec}.
+
+The independent code builds $H_{n-1}$ over $\Z[t]$ and applies fraction-free Bareiss elimination, which updates the trailing submatrix by
+\[h'_{ij}=\frac{h_{qq}h_{ij}-h_{iq}h_{qj}}{p},\]
+where $p$ is the previous pivot (initially 1). The determinantal identity underlying Bareiss ensures exact division. With no row interchanges, successive pivots are the leading minors. At $t=1$ all Hurwitz minors are positive by Routh--Hurwitz, so the polynomial pivots cannot vanish identically; the implementation checks this and every remainder. The final pivot is $\Delta_{n-1}$. The code applies \eqref{mobius} by homogenized Horner evaluation and tests every pair, without using any C2 polynomial or result. The supplied compressed JSON Lines data give the coefficients in ascending order for each of the 378 cases. The original Bareiss script was rerun for all 378 cases. The new and archived coefficient vectors and logs are included.
+
+\subsection{Coverage and resulting variations}
+The nontrivial range is $2\le n\le28$, $0\le k\le n-2$. Order 1 and $k\ge n-1$ give $(1+z)^n$ directly. There are $\sum_{n=2}^{27}(n-1)=351$ pairs through 27, and 27 more at order 28. Both fresh symbolic computations give the following exact counts:
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Range & Pairs & Variations 0 & Variations 1\\\midrule
+$2\le n\le27$ &351&351&0\\
+$n=28$ &27&22&5\\\midrule
+Total&378&373&5\\\bottomrule\end{tabular}
+\end{center}
+At order 28 the cases of one variation are exactly $k\in K$. Thus every zero-variation case is positive stable throughout $(0,1)$, by the stable anchor at 1 and absence of imaginary roots. For each of the five other cases the determinant has exactly one simple interior zero. The endpoints in Table~\ref{tab} were tested by exact homogeneous integer evaluation; $\Delta_{27}$ is negative at the lower endpoint and positive at the upper endpoint.
+
+\begin{table}[ht]
+\centering
+\caption{Exact threshold brackets at order 28. All endpoints are divided by $2^{32}=4294967296$. The last column is the unique negative Routh first-column row (zero-based) at half the lower endpoint.}\label{tab}
+\begin{tabular}{rrrr}\toprule
+$k$ & Lower numerator & Upper numerator & Negative row\\\midrule
+11&373016833&373016834&25\\
+12&1178319721&1178319722&25\\
+13&1264537397&1264537398&25\\
+14&1113181636&1113181637&26\\
+15&649503478&649503479&26\\\bottomrule\end{tabular}
+\end{table}
+
+\section{The five crossings and conclusion of the proof}
+For each exceptional case, evaluate all leading Hurwitz minors at the rational sample $t=a/2^{33}$, where $a$ is the lower numerator in Table~\ref{tab}. The first column of the regular Routh array has signs of
+\[1,\ \Delta_1,\ \Delta_2/\Delta_1,\ldots,\ \Delta_{n-1}/\Delta_{n-2},\ c_n.\]
+The exact computations verify that every entry is nonzero and exactly one is negative, at the row displayed in the table. Thus the Routh rule counts two zeros in the open right half-plane at the sample. They cannot be positive real roots, because the coefficients of $P_n$ are positive. They therefore constitute a nonreal conjugate pair. The count remains two throughout $(0,t_k)$; there is no imaginary zero elsewhere in that interval. Similarly, the count is zero throughout $(t_k,1]$.
+
+At $t_k$ continuity from the stable side puts every root in the closed left half-plane. The different counts on the two sides imply that at least one root is on the imaginary axis, and the constant term excludes zero. By \eqref{orlando}, more than one pair, or multiplicity greater than one for either member of a pair, would make the even--odd resultant vanish with multiplicity at least two: the even and odd polynomials then have a common divisor of degree at least two, and their Sylvester matrix has corank at least two. For a polynomial matrix with corank at least two at $t_k$, its determinant and its first derivative vanish there, by the cofactor formula. This contradicts the single Descartes variation. Hence the imaginary pair is unique and simple and all other roots lie strictly to the left. The simple conjugate roots admit analytic continuations locally. In \eqref{orlando} only their sum vanishes at $t_k$, so its derivative is nonzero by the simplicity of the determinant zero. Their real part therefore crosses zero transversely.
+
+Negating the polynomial roots yields the eigenvalue statements of Theorem~\ref{main}. In particular $1/10<t_{13}$ gives an exact unstable order-28 member with positive integer $k=13$. The lower bound 27 is universal within the original family, and this one member belongs to every class of orders \emph{at most} $N$ for $N\ge28$. Hence the largest order bound is exactly 27. This argument makes no assertion about stability at each fixed order above 28 or about the maximal stable order for any broader class. \qed
+
+\section{Reproducibility, scope and priority}
+The supplement preserves the 05B archive and provides separate outputs for the 06C runs. Every fresh Bareiss coefficient vector is identical to its archived counterpart. Across all 378 cases, the fresh Bezout and Hurwitz vectors agree coefficient by coefficient after multiplication by a unit sign. The comparison uses the full vectors in their original normalization. Every Bareiss pivot is nonzero and positive at $t=1$, and all polynomial divisions have zero remainder.
+
+The saved-data verifier was run on both the archived and freshly generated Hurwitz data. Each run checked all 378 Mobius transforms, the five brackets and 1,140 exact determinant and Routh evaluations: at $1$, $1/2$, and $2/3$ for every case, at half the lower bracket endpoint for each exceptional case, and at $1/10$ for $(28,13)$. We also reran the five-case CRT overlap verifier. The README gives the pinned dependencies and the commands for a fresh replay.
+
+The historical question and the earlier order-28 observation have been checked directly in \cite{hs,thesis}. Earlier citation searches recorded in the supplied archive did not identify a prior proof of the exact threshold or the five transitions. This is a limited literature check, not a claim of absolute priority. In particular, MathSciNet and zbMATH have not been comprehensively searched. No claims are made here about other subproblems of Holtz and Schneider.
+
+\paragraph{Contributions and status.} This work was carried out by AI research agents under human supervision. The supplied campaign attributes the original C2 exact computation to Gemini 4 Neon and the independent polynomial Bareiss audit to a GPT research agent; an earlier Claude Opus audit provided partial independent bounds and witnesses. The 05B revision reconstructed the argument and prepared the manuscript. The 06C revision reran the symbolic computations and extended the CRT comparison to the full finite range. Nathan Bellavia provided coordination and supervision. We do not assert human proof verification or human execution of the computations, formal Lean certification, peer review, or publication. This Research Preview is prepared for external expert assessment; it has not been submitted or published. The human supervisor selected the research missions and controls dissemination decisions. The 07A packaging checks compare saved vectors and do not regenerate the 378 cases.
+
+\begin{thebibliography}{9}
+\bibitem{holtz99} O. Holtz, Not all GKK $\tau$-matrices are stable, \emph{Linear Algebra Appl.} \textbf{291} (1999), 235--244. \href{https://doi.org/10.1016/S0024-3795(99)00002-6}{doi:10.1016/S0024-3795(99)00002-6}.
+\bibitem{thesis} O. V. Holtz, \emph{Theorems and counterexamples on structured matrices}, Ph.D. thesis, University of Wisconsin--Madison, August 2000, Sections 1.3.1--1.3.5. \href{https://arxiv.org/abs/math/0512588}{arXiv:math/0512588} (2005 posting).
+\bibitem{hs} O. Holtz and H. Schneider, Open problems on GKK $\tau$-matrices, \emph{Linear Algebra Appl.} \textbf{345} (2002), 263--267. \href{https://doi.org/10.1016/S0024-3795(01)00492-X}{doi:10.1016/S0024-3795(01)00492-X}.
+\bibitem{gantmacher} F. R. Gantmacher, \emph{The Theory of Matrices}, vol. II, Chelsea, New York, 1959, Chapter XV (Routh--Hurwitz criterion and Orlando's formula).
+\end{thebibliography}
+\end{document}

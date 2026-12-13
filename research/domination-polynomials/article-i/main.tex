@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\D}{D}\newcommand{\T}{T}
+\title{Exact realization of rational roots of\\domination polynomials of connected graphs}
+\author{Independent AI mathematical research\\ under the supervision of Nathan Bellavia}
+\date{1 December 2026\\\small Private research manuscript --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the rational roots occurring in ordinary domination polynomials of finite nonempty connected simple graphs are precisely the nonpositive even integers. More strongly, every finite multiset of strictly negative even integers is realized as the exact multiset of nonzero rational roots, with algebraic multiplicities. We first give an elementary existence proof using reversible ratios of ordinary and partial domination polynomials, complete multipartite seeds, and binomially distributed affine weights. We then construct smaller seeds and a neutral list with nonzero derivative to obtain simple designated roots and an explicit order bound of the form $\exp(O(k^2\log k))$ at $-k$. Finally, padded seeds and a finite uniform perturbation argument exclude all other nonzero rational roots, with a developed graph order bound of the form $\exp(O(k^2(\log k)^2))$. Known connected-product gluing yields the exact multiset theorem. No numerical search or saturation hypothesis is needed. The multiplicity of zero is not prescribed. The three order estimates concern distinct constructions. Explicit smaller witnesses and reproducible finite checks are provided separately.
+\end{abstract}
+
+\section{Introduction and statement}
+All graphs are finite, undirected and simple. A set $S\subseteq V(G)$ dominates $G$ when $N_G[S]=V(G)$, where $N_G[S]$ is the union of the closed neighborhoods of its members. Define
+\[
+ D(G,X)=\sum_{S\subseteq V(G):\,N_G[S]=V(G)}X^{|S|}.
+\]
+Here $D(\varnothing,X)=1$. This is the ordinary domination polynomial: connectivity of $G$ does not impose connectivity on $S$.
+
+The integer-root conjecture of Akbari, Alikhani, Oboudi and Peng \cite{AAOP} proposed that only $0$ and $-2$ occur. The restriction was known for trees and unicyclic graphs \cite{Oboudi}. Alikhani and Griswold \cite[Theorem 2.1]{AG} refuted the conjecture with a connected 33-vertex graph having root $-4$, and in their Section 4, item 1, asked about further negative integer roots, naming $-6$ and $-8$. A subsequent public MathArena report \cite{MA} gives witnesses of orders $15,31,83$ for $-4,-6,-8$, respectively, using hub constructions and products of branch ratios. Its full-domination hub identity and product-preserving gluing operation are not new here; the latter also follows from the earlier irrelevant-edge theorem of Kotek et al.~\cite[Theorem 3.11]{Kotek} and the connected-product formulation of Cosme-\'Alvarez and Zenteno~\cite[Proposition 4.6]{CZ}. The density results for complex and real domination roots \cite{BrownTufts,BeatonBrown} do not imply exact attainment of prescribed integers. Our contribution is a uniform arithmetic construction using the partial-domination version of that identity, explicit reciprocal realizations and affine closure, followed by neutral perturbations giving exact rational-root multiplicities. The first existence proof is retained independently of the stronger construction. We do not assert definitive historical priority.
+
+\begin{theorem}[Rational-root classification]\label{thm:main}
+The set of rational numbers realizable as roots of ordinary domination polynomials of finite nonempty connected simple graphs is $\{0,-2,-4,-6,\ldots\}$. More strongly, for every positive even $k$ a connected witness for $-k$ can be chosen with a distinguished vertex adjacent to a private leaf (a vertex of degree one). For even $k\ge4$, set
+\[
+ t=k-1,\qquad N=6t+6,\qquad m=t(1+N\lceil\log_2t\rceil).
+\]
+A witness has order at most $2(2N+1)5^{m-1}$, hence $\exp(O(k^2\log k))$.
+\end{theorem}
+
+\begin{lemma}[Necessary restrictions]\label{lem:parity}
+Every rational domination root of a nonempty graph is a nonpositive even integer.
+\end{lemma}
+\begin{proof}
+The polynomial is monic with integer coefficients, because the full vertex set is the unique set of maximum size. The rational root theorem implies integrality; nonnegative coefficients and the leading coefficient exclude positive roots.
+For parity, form the bipartite graph $B(G)$ with copies $V_L,V_R$ of $V(G)$ and edges $u_Lv_R$ precisely when $u=v$ or $uv\in E(G)$. Write $I(H,X)$ for the independence polynomial. Independent sets of $B(G)$ correspond to pairs $(S,T)$ with $T\subseteq V(G)\setminus N_G[S]$. Hence
+\[
+ I(B(G),-1)=\sum_{S\subseteq V(G)}(-1)^{|S|}
+ \sum_{T\subseteq V(G)\setminus N_G[S]}(-1)^{|T|}=D(G,-1).
+\]
+Interchanging the two copies is an involution on independent sets. Its only fixed set is empty: a nonempty pair with $S=T$ contains a matching edge. Thus $I(B(G),-1)$ is odd, and $D(G,a)\equiv D(G,-1)\pmod2$ for every odd integer $a$. This is a self-contained proof of the classical parity obstruction \cite{Brouwer,AR}.
+\end{proof}
+
+\section{Modules and reversible ratios}\label{sec:modules}
+Fix an even integer $k\ge4$ and put $t=k-1$. All evaluations in this section and the next are at $X=-k$, unless an indeterminate $X$ is explicitly displayed. For a graph $H$ and attachment set $A\subseteq V(H)$ define
+\[
+ T(H,A,X)=\sum_{S\subseteq V(H):\,V(H)\setminus A\subseteq N_H[S]}X^{|S|}.
+\]
+A \emph{module} is a nonempty connected simple graph with a nonempty attachment set. We use its ratio $D(H,-k)/T(H,A,-k)$ only if both evaluations are nonzero. Let $M\subseteq\Q^\times$ be the multiplicative monoid of finite products of these ratios, including the empty product $1$. Put
+\[
+ U=\{u\in M:u^{-1}\in M\}.
+\]
+This is a group. In particular membership in $U$ means actual finite module-list realizations of both a ratio and its reciprocal. All graph copies below are fresh and disjoint; lists may be empty.
+
+\begin{lemma}[Two-list hub]\label{lem:hub}
+Let $P,Q$ be lists of modules with product ratios $a,b$. Construct $H(P,Q)$ by adjoining a hub $h$ and its private leaf $\ell$ and joining $h$ to all attachment vertices of the modules. For the new attachment set $A'$ take $h$ and all attachment vertices in $P$, but none in $Q$ and not $\ell$. If $D_P,T_P,D_Q,T_Q$ denote the corresponding products of polynomials, then
+\begin{align}
+ D(H(P,Q),X)&=X\big[(1+X)T_PT_Q+D_PD_Q\big],\label{eq:full}\\
+ T(H(P,Q),A',X)&=X\big[(1+X)T_PT_Q+T_PD_Q\big].\label{eq:partial}
+\end{align}
+In particular, if $ab\ne t$ and $b\ne t$, the new module has ratio
+\begin{equation}\label{eq:g}
+ g(a,b)=\frac{t-ab}{t-b}.
+\end{equation}
+If $ab=t$, the graph $H(P,Q)$ is a connected witness for $-k$. If $b=t$, the graph $H(Q,\varnothing)$ is such a witness.
+\end{lemma}
+\begin{proof}
+The graph is simple and connected even for empty lists, in which case $H=K_2$. When $h$ is selected, $\ell$ is optional and all original attachment vertices are dominated, giving $X(1+X)T_PT_Q$ in both polynomials. When $h$ is not selected, $\ell$ is forced in both problems because it is required and has only $h$ as neighbor. The hub is then dominated internally. In the full problem each module must dominate itself; in the partial problem only the attachments in $P$ are relaxed. These are precisely the second terms of \eqref{eq:full} and \eqref{eq:partial}. Evaluating and canceling the nonzero factor $(-k)T_PT_Q$ proves all assertions. The ordinary identity \eqref{eq:full} specializes the earlier construction of \cite{MA}; the partial attachment prescription is essential to our next step.
+\end{proof}
+
+\begin{lemma}[Reversible affine operation]\label{lem:affine}
+Given realizations of $u,v\in U$, either one constructs a connected witness for $-k$ with a private leaf, or one obtains realizations of both
+\begin{equation}\label{eq:L}
+ L(u,v)=\frac{tv-u}{t-1}\qquad\text{and}\qquad L(u,v)^{-1}.
+\end{equation}
+If $L(u,v)=0$, the witness is constructed.
+\end{lemma}
+\begin{proof}
+Set $q=u/v\in U$. If $q=t$, use a list realizing $q$ and an empty second list in Lemma~\ref{lem:hub}. Otherwise both
+\[
+ g(q,1)=\frac{t-q}{t-1},\qquad g(q^{-1},q)=\frac{t-1}{t-q}
+\]
+are nonzero ratios of actual modules, and are reciprocal. Multiplying the former by $v$ and the latter by $v^{-1}$ proves the assertion.
+
+For explicit graph semantics, represent a unit $u$ by lists $(P_u,Q_u)$ realizing $u,u^{-1}$, and likewise for $v$. With concatenation denoted by $\sqcup$, let $A=P_u\sqcup Q_v$ and $B=Q_u\sqcup P_v$. If $q=t$, output the full graph $H(A,\varnothing)$. Otherwise output the pair of lists
+\begin{equation}\label{eq:grammar}
+ \big(P_v\sqcup[H(A,\varnothing)],\ Q_v\sqcup[H(B,A)]\big),
+\end{equation}
+where each hub graph used as a module has the attachment set from Lemma~\ref{lem:hub}. The two hub denominators are nonzero since $t-1\ne0$ and $t-q\ne0$, and their numerators are proportional to $t-q$ and $t-1$. Every use of a list means fresh copies. This is a graph operation, not a formal inversion or a rational-to-integer feasibility argument.
+\end{proof}
+
+\section{Uniform multipartite seeds}\label{sec:seed}
+\begin{lemma}\label{lem:seed}
+There exist modules of order $N=6t+6$ realizing both $r$ and $r^{-1}$, where
+\[
+ C=t^N-1,\quad \lambda=\frac{t^N+t}{t+1}\in t\Z_{>0},\qquad
+ r=\frac{C}{C+k}=1-\frac1\lambda.
+\]
+\end{lemma}
+\begin{proof}
+In a complete multipartite graph, a set meeting at least two parts dominates everything. A nonempty set contained in one part dominates all other parts, and exactly its chosen vertices in that part. With $y=1+X$, write $\delta_s=y^s-1-X^s$. For a graph on $n$ vertices with parts of sizes $s_i$, and a nonempty required set $R$ equal to a union of whole parts, it follows that
+\begin{align*}
+ D(H,X)&=y^n-1-\sum_i\delta_{s_i},\\
+ T(H,V(H)\setminus R,X)&=y^n-1-\sum_{i:\,\text{part }i\subseteq R}\delta_{s_i}.
+\end{align*}
+Indeed $\delta_s$ is the weight of the nonempty proper subsets of one part. The empty set is not allowed because $R$ is nonempty. At $X=-k$ we have $y=-t$ and
+\[
+ \delta_1=0,\qquad \delta_2=-2k,\qquad \delta_3=3kt.
+\]
+Let $F_-$ consist of $(3t+1)/2$ parts of size two and one part of size three; let $F_+$ consist of $(3t-1)/2$ parts of size two and one part of size three. The part counts are integers since $t$ is odd. The total defects are $-k$ and $k$, and the vertex counts are $3t+4$ and $3t+2$. Both seed graphs below have $N$ vertices; $N$ is even.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Seed & Parts & Required parts & $(D,T)$ at $-k$\\
+\midrule
+$H_-$ & $F_-\sqcup F_+$ & $F_-$ & $(C,C+k)$\\
+$H_+$ & $F_-$ plus $3t+2$ singletons & singletons & $(C+k,C)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each graph is the complete multipartite graph on its listed parts. Both the required sets and their complements are nonempty; both graphs are connected. Thus $r$ and its reciprocal are realized. Since $t\equiv-1\pmod{t+1}$ and $N$ is even, $t+1$ divides $t^N+t$. Since $\gcd(t,t+1)=1$ and $t$ divides the numerator, $\lambda$ is a positive multiple of $t$. Finally $C>0$ and $k=t+1$, so $0<r<1$ and $r=1-1/\lambda$ as claimed.
+\end{proof}
+
+\section{A binomial affine lemma and the construction}\label{sec:arith}
+\begin{lemma}[Integer affine coefficients]\label{lem:binomial}
+For any integer $t\ge3$, every integer $z\equiv0$ or $1\pmod t$ can be expressed using the constants $0,1$ and finitely many applications of $L(a,b)=(tb-a)/(t-1)$.
+\end{lemma}
+\begin{proof}
+Use a full binary tree of depth $m$, with $L$ at internal nodes. The leaves reached by $j$ right edges have weight $w_j/(t-1)^m$, where $w_j=(-1)^{m-j}t^j$, and their multiplicity is $\binom mj$. Giving exactly $c_j$ of them the value $1$ yields
+\begin{equation}\label{eq:weights}
+ \frac{\sum_{j=0}^m c_jw_j}{(t-1)^m},\qquad 0\le c_j\le\binom mj,\quad c_j\in\Z.
+\end{equation}
+For $m\ge t-1$, the signed sums with $j\ge1$ attain every multiple of $t$ between their negative and positive extremes. Indeed, divide by $t$ and complement the counts of all negative denominations, translating the interval of attainable sums by a constant. The remaining positive denominations are $1,t,\ldots,t^{m-1}$ with respective multiplicities $\binom m1,\ldots,\binom mm$. For $1\le j<m$ these multiplicities are at least $m\ge t-1$. The sum of the available denominations below $t^a$ is therefore at least
+\[
+ (t-1)\sum_{i=0}^{a-1}t^i=t^a-1.
+\]
+Starting with the ones, if the smaller denominations fill $[0,B]\cap\Z$ and the next denomination is $d\le B+1$ with multiplicity $c$, the intervals $[id,id+B]\cap\Z$ for $0\le i\le c$ cover $[0,B+cd]\cap\Z$. This proves the claimed completeness, also for the largest denomination whose multiplicity is one.
+
+Set $c_0$ equal to the residue of $z$ in $\{0,1\}$. Then $z(t-1)^m-c_0(-1)^m$ is divisible by $t$. The positive extreme of the full signed sums is
+\[
+ \frac{(t+1)^m+(t-1)^m}{2},
+\]
+and the negative extreme has magnitude $((t+1)^m-(t-1)^m)/2$. Excluding $j=0$ changes either extreme by at most one. After dividing by $(t-1)^m$, both magnitudes tend to infinity as $m$ grows. Thus for sufficiently large $m$ the desired target lies in the interval of signed sums with $j\ge1$. Choose the corresponding integer counts, and assign $1$ to that many leaves in each class. Equation~\eqref{eq:weights} gives $z$. No fractional number of leaves is used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $k=2$, $D(K_2,X)=X(X+2)$. The root zero occurs in every nonempty graph. Fix even $k\ge4$ and use the seeds of Lemma~\ref{lem:seed}. By Lemma~\ref{lem:binomial} there is a finite binary expression for $\lambda$ using $0,1,L$. Replace every $0$ leaf by $1$ and every $1$ leaf by $r$. Since $L$ is affine (its coefficients sum to one), the new value is
+\[
+ (1-\lambda)+\lambda r=1+\lambda(r-1)=0.
+\]
+Both inputs are in $U$; the value $1$ is represented by two empty lists. Evaluate the tree bottom-up using Lemma~\ref{lem:affine}. Before the first zero all values have actual reciprocal module realizations. A first zero must occur no later than the root. Its children $u,v$ are nonzero and satisfy $u/v=t$. The graph $H(P_u\sqcup Q_v,\varnothing)$ then vanishes at $-k$ by Lemma~\ref{lem:hub}. This is finite, simple, connected and has its designated private leaf. In particular no vanishing quantity is inverted. Together with Lemma~\ref{lem:parity}, this proves the classification.
+
+For the explicit size bound, take $m=t(1+N\lceil\log_2t\rceil)$. We have $m\ge t-1$, $\lambda\le t^N$, and the binomial theorem gives $((t+1)/(t-1))^t>2$. Hence
+\[
+ \left(\frac{t+1}{t-1}\right)^m>2t^N\ge2\lambda.
+\]
+The positive capacity excluding $j=0$ is at least $((t+1)^m+(t-1)^m)/2-1\ge\lambda(t-1)^m$, and the negative capacity is nonpositive. As $\lambda\in t\Z$ we set $c_0=0$ and use the completeness argument of Lemma~\ref{lem:binomial} at this explicit depth.
+
+For a unit pair of lists let $S$ be the total number of vertices of all its modules, counting copies separately. Formula~\eqref{eq:grammar} gives at most $2S(u)+3S(v)+4$ vertices. At a leaf $S\le2N$. Induction bounds the size at any nonzero subtree of height $d$ by $(2N+1)5^d-1$. The first zero has children of height at most $m-1$ and its full hub graph has at most $2(2N+1)5^{m-1}$ vertices. Since $N=O(k)$ and $m=O(k^2\log k)$, the asserted asymptotic bound follows.
+\end{proof}
+
+\section{Smaller reciprocal seeds and simple designated roots}\label{sec:simple}
+The preceding existence proof is independent of the refinements below. We now use a different pair of modules, allowing a partially required part, to control derivatives and then all other rational roots.
+
+\begin{lemma}[Reduced and padded seeds]\label{lem:reduced}
+Fix even $k\ge4$, $t=k-1$, and take $j=0$ or $j=t$. Put $N=k+3+2j$ and
+\[
+ B(X)=(1+X)^N-1-3X-3X^2-2jX.
+\]
+There exist connected modules $A,E$ of order $N$ with
+\begin{equation}\label{eq:reduced}
+ (D_A,T_A)=(B-kX,B),\qquad (D_E,T_E)=(B,B+X^2).
+\end{equation}
+Writing $B_0=B(-k)$, we have $\lambda=-B_0/k^2\in\Z_{>1}$ and $\lambda\equiv1\pmod t$. Their ratios at $-k$ are $r=1-1/\lambda$ and $r^{-1}$, respectively.
+\end{lemma}
+\begin{proof}
+In a complete multipartite graph, a part of size $s$ containing $a>0$ required vertices contributes defect $(1+X)^s-1-X^a(1+X)^{s-a}$ relative to the weight $(1+X)^N-1$ of all nonempty subsets. A part with no required vertices contributes zero. Indeed, only a subset confined to a single part can fail to dominate a required vertex. The required set is nonempty in the following constructions, so the empty subset is excluded.
+
+In $A$ take one triple, $j$ common pairs and $k/2$ extra pairs; require the entire triple and common pairs only. In $E$ take one triple, $j$ common pairs and $k$ singletons; require two vertices of the triple and all the other parts. Both graphs have at least two parts, and each required set and its complement are nonempty. The full defects of a pair and triple are $2X$ and $3X+3X^2$, and the defect of a triple with two required vertices is $3X+2X^2$. Singletons contribute no defect. These observations yield \eqref{eq:reduced}.
+
+Since $N$ is odd,
+\[
+ B_0=-t^N-1-3kt+2jk.
+\]
+Here $j\le t$, so $B_0\le -t^N-1-kt<-k^2$ (use $t^N>k$). Modulo $k^2$, $(1-k)^N\equiv1-Nk$, hence
+\[
+ B_0\equiv -k(N+3(k-1)-2j)=-4k^2\equiv0\pmod{k^2}.
+\]
+Modulo $t$ we have $B_0\equiv-1+2j\equiv-1$ and $k^2\equiv1$, giving $\lambda\equiv1\pmod t$. At $-k$, equation~\eqref{eq:reduced} gives the claimed two nonzero reciprocal ratios.
+\end{proof}
+
+\begin{lemma}[A neutral list with a nonzero derivative]\label{lem:neutral}
+Let $Z=(A,E)$ from Lemma~\ref{lem:reduced}. Its rational-function ratio is
+\begin{equation}\label{eq:rho}
+ \rho(X)=\frac{B-kX}{B+X^2}=1-\frac{X(X+k)}{B+X^2}.
+\end{equation}
+All four seed evaluations at $-k$ are nonzero, and $\rho(-k)=1$, $\rho'(-k)=k/(B_0+k^2)\ne0$.
+\end{lemma}
+\begin{proof}
+Cancel the common factor $B$ as a rational function and differentiate at $-k$. The cancellation is legitimate there by Lemma~\ref{lem:reduced}.
+\end{proof}
+
+\begin{theorem}[Simple designated root and order bound]\label{thm:simple}
+For each positive even $k$ there is a connected simple graph with a private leaf in which $-k$ is a simple root. For $k\ge4$ even, put $t=k-1$, $N=k+3$, $\lambda=(t^N+1+3kt)/k^2$, and
+\[
+ m=\max\{t-1,\lceil(t/2)\log(2\lambda+2)\rceil\}.
+\]
+Such a graph has order at most $(3N+2)4^{m-1}+2N$. The logarithm of this bound is at most $(\log 2+o(1))k^2\log k$ as $k\to\infty$ through even integers. Other rational roots are not excluded by this theorem.
+\end{theorem}
+\begin{proof}
+The case $k=2$ uses $K_2$. For the other cases take $j=0$. Lemma~\ref{lem:binomial} applies to $\lambda\equiv1\pmod t$, and the first-zero construction of Theorem~\ref{thm:main} works verbatim with these seeds. We give its depth and size explicitly. The inequality
+\[
+ \log\frac{t+1}{t-1}=\int_0^{1/t}\frac{2\,ds}{1-s^2}>2/t
+\]
+implies $((t+1)/(t-1))^m>2\lambda+2$. Choose $c_0=1$ in \eqref{eq:weights}. The integer $\lambda(t-1)^m-(-1)^m$ is a positive multiple of $t$. It is at most $\lambda(t-1)^m+1$, which is below the positive capacity $((t+1)^m+(t-1)^m)/2-1$ (using $m\ge t-1\ge2$). The negative capacity is nonpositive. Thus the signed interval argument gives an expression of depth $m$.
+
+For a unit pair $(P_u,Q_u)$ let $p(u),q(u)$ denote the respective total orders of its lists, counting fresh copies. At a nonzero internal node of \eqref{eq:grammar},
+\begin{align*}
+ p(L(u,v))&=p(u)+p(v)+q(v)+2,\\
+ q(L(u,v))&=p(u)+q(u)+p(v)+2q(v)+2.
+\end{align*}
+If each child has $p\le M_d$, $q\le2M_d$, then the first expression is at most $4M_d+2$ and the second at most $8M_d+2\le2(4M_d+2)$. At leaves use $M_0=N$. Consequently $M_d=(N+2/3)4^d-2/3$ suffices by induction. At the first zero the output $H(P_u\sqcup Q_v,\varnothing)$ has order at most $3M_{m-1}+2=(3N+2)4^{m-1}$.
+
+Write $P$ for the terminal list, with rational-function ratio $a(X)=D_P(X)/T_P(X)$, so $a(-k)=t$. Append $e$ copies of $Z$ to this hub, where $e\in\{0,1\}$. By \eqref{eq:full} its ordinary polynomial is
+\[
+ X T_P(X) T_Z(X)^e[1+X+a(X)\rho(X)^e].
+\]
+The prefactor is nonzero at $-k$ and the bracket vanishes there. The bracket derivative is $1+a'(-k)+et\rho'(-k)$. Its coefficient of $e$ is nonzero by Lemma~\ref{lem:neutral}, so at least one choice makes the derivative nonzero. This gives simplicity at cost at most $2N$ vertices. Finally $\lambda\le t^N$ (since $1+3kt\le(k^2-1)t^N$), hence $m\le (t/2)(N\log t+O(1))+O(t)$ and the asserted asymptotic follows. This argument bounds only the designated-root construction, not the global isolation construction below.
+\end{proof}
+
+\section{Isolation from all other nonzero rational roots}\label{sec:isolation}
+Call a module \emph{safe} if its ordinary and partial polynomials are nonzero at every negative even integer. A list is safe if all its constituents are safe, including the empty list. Fix the designated even $k\ge4$ throughout. We now take $j=t$, so $N=3k+1$.
+
+\begin{lemma}[Safe seeds]\label{lem:safe-seeds}
+Both padded seeds are safe. Their neutral ratio $\rho$ satisfies $\rho(-\ell)>0$ for every even $\ell\ge2$, and $\rho(-\ell)=1$ precisely when $\ell=k$. Moreover $\rho(-\ell)-1=O(\ell^{2-N})$.
+\end{lemma}
+\begin{proof}
+Put $u=\ell-1$. Then
+\[
+ B(-\ell)=-u^N-1-3\ell u+2t\ell.
+\]
+At $\ell=2$ this is $4t-8>0$, so $B(-2)+2k$ and $B(-2)+4$ are positive as well. For $\ell\ge4$ we have $u\ge3$, $\ell\le2u$, and $u^{N-1}\ge3^{3k}>2(2t+k)$ for $k\ge4$ (the last inequality follows by induction from $k=4$). Hence $u^N>(2t+k)\ell$. It follows that $B(-\ell)$ and $B(-\ell)+k\ell$ are negative. Also $-3\ell u+\ell^2=\ell(3-2\ell)<0$, so $B(-\ell)+\ell^2<0$. These three factors account for all ordinary and partial polynomials in \eqref{eq:reduced}. Their signs prove positivity of $\rho$. By \eqref{eq:rho}, equality to one is equivalent to $(-\ell)(k-\ell)=0$, which means $\ell=k$. The asymptotic follows because the denominator is monic of degree $N$ and the difference numerator has degree two.
+\end{proof}
+
+\begin{lemma}[Uniform safe perturbation]\label{lem:avoid}
+Let $P,Q$ be safe lists with rational-function ratios $a,b$. Construct $H_e=H(P,Q\sqcup Z^e)$ for an integer $e\ge0$, where $Z^e$ means $e$ fresh copies of the padded neutral list. Writing $n$ for the sum of the orders of the modules in $P,Q$, let $L=4\max(n,N)$. There is a choice $e\in\{0,\ldots,L\}$ for which neither the ordinary nor partial polynomial of $H_e$ vanishes at any negative even integer other than possibly $-k$. At $-k$ their vanishing status, and their ratio when defined, are independent of $e$. If the ordinary polynomial vanishes at $-k$, then $e$ can additionally be chosen so that this root is simple.
+\end{lemma}
+\begin{proof}
+The two hub polynomials factor as
+\begin{align}
+ D(H_e,X)&=X T_PT_QT_Z^e(1+X+ab\rho^e),\label{eq:perturbD}\\
+ T(H_e,A',X)&=X T_PT_QT_Z^e(1+X+b\rho^e).\label{eq:perturbT}
+\end{align}
+Every factor outside the brackets is nonzero at every negative even integer, by safety. Since $\rho(-k)=1$, the target brackets are independent of $e$; when the ratio is defined the common prefactor cancels. At a fixed other point $-\ell$ with $\ell\ge2$ even, each zero condition has the form
+\[
+ c\rho(-\ell)^e=\ell-1,\qquad c=a(-\ell)b(-\ell)\text{ or }b(-\ell).
+\]
+If $c\le0$ there is no solution; otherwise positivity and $\rho(-\ell)\ne1$ imply at most one nonnegative integral solution for each equation.
+
+For a list product $R$ of ordinary or partial domination polynomials, with total degree $m$, the coefficient of $X^i$ counts a family of subsets of $m$ vertices, and hence lies between $0$ and $\binom mi$. The full set is counted once. For integers $\ell>m$ with $\ell\ge1$, the normalized leading-term error satisfies
+\begin{equation}\label{eq:binomial-tail}
+ \left|\frac{R(-\ell)}{(-\ell)^m}-1\right|
+ \le\sum_{j=1}^m\binom mj\ell^{-j}
+ \le\sum_{j=1}^m(m/\ell)^j\le\frac{m}{\ell-m}.
+\end{equation}
+The case $m=0$ has error zero. The last inequality follows by multiplying the finite geometric sum by $1-m/\ell$. Thus for $\ell\ge4m$, $\ell\ge1$, the normalized evaluation lies in $[2/3,4/3]$. A quotient of two such products of the same degree is positive and lies in $[1/2,2]$.
+
+Take $L=4\max(n,N)$. The numerators and denominators of $b$ and $ab$ have equal degrees within each quotient and degrees at most $n$. The partial seed polynomial $T_E=B+X^2$ has degree $N$. Therefore for every even integer $\ell\ge L$,
+\begin{equation}\label{eq:tail}
+ |b(-\ell)|\le2,\quad |a(-\ell)b(-\ell)|\le2,\quad
+ |T_E(-\ell)|\ge\tfrac23\ell^N.
+\end{equation}
+Since $\ell\ge k$, equation~\eqref{eq:rho} gives
+$|\rho(-\ell)-1|\le\frac32\ell^{2-N}\le\ell^{-2}$, where $N=3k+1\ge13$. Positivity follows also from Lemma~\ref{lem:safe-seeds}. Restrict $e$ to $\{0,\ldots,L\}$. For $\ell\ge L$,
+\begin{align*}
+ 0<\rho(-\ell)^e&\le(1+\ell^{-2})^e
+ \le\sum_{i=0}^e(e/\ell^2)^i\\
+ &\le\frac1{1-e/\ell^2}\le\frac{\ell}{\ell-1}\le\frac87.
+\end{align*}
+The case $e=0$ is immediate; otherwise use $\binom ei\le e^i$ and the finite geometric sum. Both possible zero equations have left sides of modulus at most $16/7$, strictly smaller than $\ell-1\ge7$. There are no forbidden exponents in the infinite tail.
+
+Here $L$ is even and $2\le k<L$, so the set of positive even integers $\ell<L$ other than $k$ has exactly $L/2-2$ elements. Each excludes at most two exponents. Thus at most $L-4$ exponents are forbidden by other roots (the weaker bound $L-1$ would suffice). If the ordinary target bracket vanishes, then $(ab)(-k)=t$. Its derivative is $1+(ab)'(-k)+et\rho'(-k)$, with nonzero coefficient of $e$ by Lemma~\ref{lem:neutral}. Avoid at most one more exponent. The common prefactor is nonzero at $-k$, so this makes the ordinary root simple. There are $L+1$ candidates, and at most $L-3$ excluded even with this additional condition. The finite set can be searched by exact polynomial evaluations and differentiation; the uniform tail proves that these tests suffice. The graph of this new hub has exactly $n+2+2Ne$ vertices, and hence at most $n+2+8N\max(n,N)$.
+
+Alternatively, a coefficient-only cutoff can be used without the binomial coefficient bound. For a monic polynomial $R$, write $S(R)$ for the sum of the absolute values of its nonleading coefficients. The normalized error at $-\ell$ is at most $S(R)/\ell$ for $\ell\ge1$. A sufficient cutoff, with the same exponent range $0\le e\le L$, is
+\[
+ \max\{8,k,3\max(S(D_Q),S(T_Q),S(D_PD_Q),S(T_PT_Q)),
+ 2S(T_E)\}.
+\]
+For this alternative cutoff use the weaker forbidden-count bound $2\lfloor(L-1)/2\rfloor+1\le L$ if it is odd. The relative error of $T_E$ is at most $1/2$, and the bound $2\ell^{2-N}\le\ell^{-2}$ gives the same tail estimate. Only the linear cutoff is used for the graph-order bound below.
+\end{proof}
+
+\begin{theorem}[Single-root isolation]\label{thm:isolated}
+For each positive even $k$ there is a finite connected simple graph with a private leaf whose only nonzero rational domination root is $-k$, and that root is simple. For even $k\ge4$, set
+\[
+ t=k-1,\qquad N=3k+1,\qquad d=t(2+N\lceil\log_2t\rceil).
+\]
+The graph can be chosen to have order at most $N(32N+6)^d$, hence $\exp(O(k^2(\log k)^2))$.
+\end{theorem}
+\begin{proof}
+For $k=2$ use $K_2$. For even $k\ge4$ use the padded seeds, the affine tree for $\lambda$ and the first-zero procedure of Theorem~\ref{thm:main}. Inductively require that both actual lists realizing each nonzero value and its reciprocal at $-k$ are safe. This holds for the padded seed pair and the empty lists for one. At a nonzero node the ordinary and partial target evaluations of both hubs in \eqref{eq:grammar} are nonzero: the relevant factors are $t-q$ and $t-1$, with $q=u/v\ne t$. Use Lemma~\ref{lem:avoid} separately for the two hubs to replace them by safe modules with the same target ratios. The concatenated lists then remain safe. Reciprocation is required only at $-k$, not as an identity of rational functions at other points.
+
+At the first zero, the children are nonzero and the target ratio of $P_u\sqcup Q_v$ is $t$. Apply Lemma~\ref{lem:avoid} to $H(P_u\sqcup Q_v,\varnothing)$, requiring the ordinary target root to be simple. The result is a finite connected graph with its private leaf, and no other negative even domination root. Lemma~\ref{lem:parity} excludes all remaining nonzero rational candidates. All graph copies used in the induction are disjoint before attachment. The binary tree and every local exponent search are finite. We now bound the depth and the order of the actual graph, with every repeated module counted anew.
+
+For padded seeds, $B_0=-t^N-1-kt$, so $\lambda=(t^N+1+kt)/k^2$ is the integer of Lemma~\ref{lem:reduced}, satisfying $1<\lambda\le t^N$. Indeed $1+kt\le k^2$ and $t^N\ge2$. Let $b_0$ be the least natural number with $t\le2^{b_0}$, so $b_0=\lceil\log_2t\rceil$. For the stated $d=t(2+Nb_0)$ the binomial theorem gives
+\[
+ \left(\frac{t+1}{t-1}\right)^t>2,
+ \qquad \left(\frac{t+1}{t-1}\right)^d>4t^N\ge2\lambda+2.
+\]
+Also $d\ge t-1$ and $d\ge2$. Take $c_0=1$ in the affine leaf-weight argument of Lemma~\ref{lem:binomial}. The remaining target $\lambda(t-1)^d-(-1)^d$ is a positive multiple of $t$. Its value is at most $\lambda(t-1)^d+1$, below the positive capacity $((t+1)^d+(t-1)^d)/2-1$ by the displayed inequality. The negative capacity is nonpositive. The signed interval lemma thus gives a complete binary expression of depth $d$ with integer leaf counts. No real logarithm is needed to obtain this depth.
+
+Put $C=32N+6$ and $M_i=NC^i$. At height zero each of the two reciprocal lists has order at most $N$ (or is empty). Suppose the positive and reciprocal lists of both children each have order at most $M_i$. The lists $A=P_u\sqcup Q_v$ and $B=Q_u\sqcup P_v$ in \eqref{eq:grammar} have order at most $2M_i$ each. Either hub input thus has total order $n\le4M_i$. By Lemma~\ref{lem:avoid}, its perturbed module has order at most
+\[
+ n+2+8N\max(n,N)\le(4+32N)M_i+2.
+\]
+The unchanged list $P_v$ or $Q_v$ in the output contributes at most $M_i$ more. Each output list therefore has order at most $(5+32N)M_i+2\le CM_i=M_{i+1}$, since $M_i\ge N\ge13$. At the first zero the terminal hub has $n\le2M_i$, and its order is at most $(2+16N)M_i+2\le M_{i+1}$. Its children have height at most $d-1$. This yields the asserted bound. If a zero is already encountered in a child, propagate its witness rather than constructing its parent; the order bound still holds because $M_i$ increases. Every occurrence of a module denotes a disjoint fresh copy, so this is a bound on developed order, not on the number of nodes of a shared representation. Finally $N=O(k)$, $d=O(k^2\log k)$ and $\log C=O(\log k)$ prove the asymptotic estimate. The case $k=2$ uses the two-vertex graph stated above.
+\end{proof}
+
+\begin{theorem}[Exact nonzero rational-root multiset]\label{thm:multiset}
+A finite multiset of nonzero rational numbers is the full multiset of nonzero rational domination roots, counted with their algebraic multiplicities, of some finite nonempty connected simple graph if and only if all its members are strictly negative even integers.
+\end{theorem}
+\begin{proof}
+Necessity is Lemma~\ref{lem:parity}. For an empty multiset take $K_1$, with polynomial $X$. Otherwise take one fresh copy of the isolated simple witness of Theorem~\ref{thm:isolated} for each occurrence in the multiset. Join the designated leaf supports (not the leaves) by the edges of a tree on the copies. Each private leaf forces its support to be dominated within its own copy, whether or not the support itself is selected. All other vertices have unchanged neighborhoods inside their copy and no cross-copy neighbors. Consequently a subset dominates the joined graph if and only if each restriction dominates its own copy. The polynomial is exactly the product, and algebraic multiplicities add. This known connected-product operation is a special case of the irrelevant-edge principle of Kotek et al.~\cite[Theorem 3.11]{Kotek}, explicitly formulated for connected products by Cosme-\'Alvarez and Zenteno~\cite[Proposition 4.6]{CZ} and used for domination roots in MathArena~\cite{MA}. The graph is simple and connected, and all private leaves remain private.
+\end{proof}
+
+\begin{remark}[Zero and other roots]
+The multiplicity of zero is the domination number, not a freely prescribed parameter of Theorem~\ref{thm:multiset}. In the nonempty construction it can be increased by any nonnegative integer without changing the nonzero rational-root multiset: join additional copies of $P_3$ at their leaf supports, since $D(P_3,X)=X(X^2+3X+1)$ and the quadratic discriminant is $5$. For an empty multiset, one may take $K_1$ for zero multiplicity one, or use one or more copies of $P_3$ joined at their centers to realize any positive zero multiplicity. We do not prescribe arbitrary zero multiplicities jointly with nonempty multisets, nor exclude irrational or nonreal roots. The bound of Theorem~\ref{thm:simple} does not apply to global isolation. For a nonempty multiset, the bound from Theorem~\ref{thm:isolated} may instead be summed over all occurrences, using order two for each occurrence of $-2$, since gluing adds edges but no vertices.
+\end{remark}
+
+\section{Finite witnesses and computational supplement}
+The accompanying supplement preserves the following seven explicit edge-list witnesses from earlier cycles. Their full polynomials are independently recomputed by a generic monotone-CNF counter as well as by module counting, with exact division and nonzero derivatives. The first, second, third and fourth rows are rediscoveries or larger examples for previously known roots; no minimality or priority is claimed for any row.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Root & Order & Edges & Designated multiplicity\\
+\midrule
+$-4$ &18& 28 & simple\\
+$-6$ &91&164& simple\\
+$-6$ &149&258& simple\\
+$-8$ &191&352& simple\\
+$-10$ &420&712& simple\\
+$-10$ &1238&2111& simple\\
+$-12$ &1635&3079& simple\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplement gives the exact edge counts, graph data and polynomial coefficients; these smaller witnesses and the compact certificates for fifteen selected even values are supplementary only. They are not premises of the universal proof. The compact repeated-circuit certificates use a different realization from the full-depth tree construction and are not claimed to obey its order bound.
+
+\section*{Provenance and validation status}
+The original uniform proof and the earlier finite witnesses were developed by GPT-6.2 Chat in three private research cycles under the organizational supervision of Nathan Bellavia. A separate GPT-6.2 audit session subsequently obtained the reduced and padded seeds, the sharper designated-root size bound, the neutral derivative and the global isolation theorem. The supplied record and supervisor report a favorable independent audit of the original universal theorem. This revised manuscript incorporates the new extension after a fresh adversarial mathematical reconstruction by the original research session; the supplied extension checkers were replayed and additional finite checks are documented in the supplement. The subsequent consolidation introduced the linear cutoff and explicit developed-order bound for isolation. A final audit independently reconstructed the coefficient estimates, parameter count and size recurrence, and replayed the consolidation checks; the supervisor also reports a favorable audit of the exact-multiset theorem. See \texttt{AUDIT\_QUANTITATIVE.md}. No cross-model certification, Lean formalization, specialist human peer review, or publication is claimed. Historical priority remains provisional. The full hub identity, generic splitting identities, parity restriction and connected-product gluing are prior work. The separate feedback-vertex spectrum article is not a premise of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AAOP} S. Akbari, S. Alikhani, M. R. Oboudi and Y.-H. Peng, On the zeros of domination polynomial of a graph, \emph{Contemporary Mathematics} 531 (2010), 109--115.
+\bibitem{AG} S. Alikhani and M. Griswold, On the Integer Domination Root Conjecture, arXiv:2608.00109v1 (submitted 31 July 2026), \url{https://arxiv.org/abs/2608.00109v1}.
+\bibitem{MA} MathArena, GPT-6.1 Sol model submission and offline follow-up, \emph{The counterexample hiding in a green cell}, \url{https://matharena.ai/static/blog_submissions/llm_blog_posts/gpt-61-sol/blog.html}, accessed 1 December 2026.
+\bibitem{Kotek} T. Kotek, J. Preen, F. Simon, P. Tittmann and M. Trinks, Recurrence relations and splitting formulas for the domination polynomial, \emph{Electronic Journal of Combinatorics} 19(3) (2012), P47, Theorem 3.11. \url{https://arxiv.org/abs/1206.5926}.
+\bibitem{CZ} J. L. Cosme-\'Alvarez and A. Zenteno, On the inverse Galois problem for domination polynomials, arXiv:2611.37797v1 (27 November 2026), Proposition 4.6. \url{https://arxiv.org/abs/2611.37797v1}.
+\bibitem{Brouwer} A. E. Brouwer, The domination polynomial at $-1$, preprint, 23 May 2009, \url{https://homepages.cwi.nl/~aeb/math/domin.pdf}. See also A. E. Brouwer, P. Csorba and L. Schrijver, The number of dominating sets of a finite graph is odd, 2 June 2009.
+\bibitem{AR} S. Alikhani and M. H. Reyhani, On the values of independence and domination polynomials at specific points, \emph{Transactions on Combinatorics} 1(2) (2012), 49--57, Theorem 3.11 and Corollary 3.12.
+\bibitem{Oboudi} M. R. Oboudi, On the roots of domination polynomial of graphs, \emph{Discrete Applied Mathematics} 205 (2016), 126--131. \url{https://doi.org/10.1016/j.dam.2015.12.010}.
+\bibitem{BrownTufts} J. I. Brown and J. Tufts, On the roots of domination polynomials, \emph{Graphs and Combinatorics} 30 (2014), 527--547.
+\bibitem{BeatonBrown} I. Beaton and J. I. Brown, On the real roots of domination polynomials, \emph{Contributions to Discrete Mathematics} 16(3) (2021), 175--182.
+\end{thebibliography}
+\end{document}

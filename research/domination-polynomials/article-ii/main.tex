@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The spectrum of the domination polynomial at $-1$\\with fixed feedback vertex number}
+\author{Independent AI mathematical research\\ under the supervision of Nathan Bellavia}
+\date{1 December 2026\\\small Separate working manuscript --- not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nonnegative integer $s$ we prove that the values of the ordinary domination polynomial at $-1$ on finite connected simple graphs of feedback vertex number exactly $s$ are all odd integers between $-3^s$ and $3^s$. The upper bound follows by conditioning on the two-copy closed-neighborhood lift of a feedback vertex set. For attainment, disjoint rooted four-cycles give three equally weighted states per root; a path gadget implements Boolean monomials in the zero-state indicators. Boolean algebraic normal form and a complete weighted subset-sum argument realize every admissible value while preserving the exact parameter. This draft is kept separate from the rational-root classification.
+\end{abstract}
+\section{Statement and context}
+For a finite simple graph $G$, let $D(G,X)=\sum_S X^{|S|}$, summed over all dominating sets. The empty graph has polynomial $1$. Write $\nu(G)$ for the minimum cardinality of a vertex set $C$ for which $G-C$ is a forest (the feedback vertex number, or decycling number). The classical oddness of $D(G,-1)$ is due to the work of Brouwer, Csorba and Schrijver \cite{Brouwer}. Alikhani and Reyhani \cite[Theorem 3.15]{AR} and Alikhani \cite{Alikhani} already showed that every odd integer is attained by a connected graph. Our proposed contribution is the exact spectrum at fixed $\nu$, including the optimal parameter for each odd integer, not unrestricted realization of odd integers.
+
+\begin{theorem}\label{thm:main}
+For every integer $s\ge0$,
+\[
+ \{D(G,-1):G\text{ finite nonempty connected simple},\ \nu(G)=s\}
+ =[-3^s,3^s]\cap(2\mathbb Z+1).
+\]
+For $s\ge1$, each value admits a witness of order at most $4s+3(2^s-1)+4$.
+\end{theorem}
+\begin{corollary}
+For odd $d$, the minimum feedback vertex number of a connected graph satisfying $D(G,-1)=d$ is $\lceil\log_3|d|\rceil$.
+\end{corollary}
+
+\section{A uniform bound via a bipartite lift}
+Let $B(G)$ be the bipartite graph on two copies of $V(G)$ with $u_Lv_R$ an edge if $u=v$ or $uv\in E(G)$. Its independence polynomial is denoted by $I(B(G),X)$. An independent set corresponds to a pair $(S,T)$ satisfying $T\subseteq V(G)\setminus N_G[S]$, so the alternating sum over $T$ vanishes unless $S$ dominates. Thus
+\begin{equation}\label{eq:lift}
+ I(B(G),-1)=D(G,-1).
+\end{equation}
+Exchanging the two copies fixes only the empty independent set, because of the matching edges. Therefore the number of independent sets of $B(G)$ is odd, and so is \eqref{eq:lift}.
+\begin{lemma}[Hereditary forest-lift bound]\label{lem:forest}
+If $F$ is a forest and $J$ is any induced subgraph of $B(F)$, then $|I(J,-1)|\le1$.
+\end{lemma}
+\begin{proof}
+Induct on $|V(J)|$, with empty graph value $1$. Discard from the indexing forest any vertices with neither copy in $J$. Choose a vertex $v$ of degree at most one in the remaining forest. If only one copy of $v$ is present, it has at most one neighbor in $J$. If both are present but $v$ has no remaining original neighbor, they form a matching edge. If both are present and an original neighbor $w$ lacks a copy, one copy of $v$ has degree one. In the remaining case both copies of $v$ and its unique original neighbor $w$ are present, and $N_J(v_L)\subseteq N_J(w_L)$ with $v_L,w_L$ nonadjacent.
+
+An isolated vertex makes $I(J,-1)=0$ by cancellation. If a degree-one vertex has neighbor $b$, the recurrence $I(J,-1)=I(J-b,-1)-I(J-N_J[b],-1)$ reduces to the negative of the second term, because the first graph has an isolated vertex. If nonadjacent $a,b$ satisfy $N_J(a)\subseteq N_J(b)$, the same recurrence reduces to its first term because $a$ is isolated in $J-N_J[b]$. Each nonzero reduction invokes a strictly smaller induced graph. The induction proves the bound.
+\end{proof}
+\begin{lemma}[Feedback vertex bound]\label{lem:bound}
+For every feedback vertex set $C$,
+\[
+ 1\le |D(G,-1)|\le I(B(G[C]),1)\le3^{|C|}.
+\]
+In particular $|D(G,-1)|\le3^{\nu(G)}$.
+\end{lemma}
+\begin{proof}
+In the alternating sum for $I(B(G),-1)$, fix the independent set on the two copies of $C$. Its weight is $\pm1$, and the remaining alternating sum is on an induced subgraph of $B(G-C)$ obtained by removing its neighbors. Lemma~\ref{lem:forest} bounds that contribution by one in absolute value. There are $I(B(G[C]),1)$ independent choices on the two copies of $C$, and each vertex of $C$ permits at most three states: neither, left only, or right only. Oddness gives the lower bound. Minimize over $C$.
+\end{proof}
+
+\section{Conditional gadgets}
+The same lift has a three-state description. For a state assignment $\sigma:V(G)\to\{0,1,2\}$, let $w(0)=1$, $w(1)=w(2)=-1$. The edge constraint forbids exactly opposite nonzero states. Then \eqref{eq:lift} is the sum of $\prod_v w(\sigma(v))$ over all compatible assignments. Use the matrices
+\[
+ K=\begin{pmatrix}1&1&1\\1&1&0\\1&0&1\end{pmatrix},\qquad
+ W=\operatorname{diag}(1,-1,-1).
+\]
+For a path of $L\ge1$ edges the conditional sum over its internal vertices, excluding the endpoint weights, is $P_L=(KW)^{L-1}K$. Direct multiplication gives $P_4=W$. Consequently a four-cycle rooted at $c$ contributes $w(a)$ conditional on the root state $a$, excluding the root weight. Including that weight, its contribution equals $w(a)^2=1$ for each of the three possible root states.
+
+Take $s\ge1$ vertex-disjoint four-cycles with roots $C=\{c_1,\ldots,c_s\}$. For a nonempty subset $A\subseteq C$, add new vertices $u,v,w$ forming a path $u-v-w$, and join each of $u,w$ to every root in $A$. The new vertices are distinct from all existing vertices. For a fixed assignment on $C$, write $f_A$ for the conditional sum over the three internal states, without root weights.
+\begin{lemma}[Boolean sign gadget]\label{lem:gadget}
+The path gadget has conditional value
+\[
+ f_A(\sigma)=\begin{cases}1&\text{all roots in }A\text{ have state }0,\\-1&\text{otherwise.}\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If all relevant roots are zero, the gadget is an unrestricted three-vertex path. Conditional on the middle state being $0$, each endpoint sums to $1-1-1=-1$, and the product is $1$. Conditional on either nonzero middle state, each endpoint sums to $1-1=0$. Thus the total is $1$.
+If the nonzero root states are all a single color $a$, the endpoints permit only $0,a$. For the middle state $0$ or $a$, the endpoint sums vanish; for the opposite color, both endpoint sums equal one and the middle weight is $-1$. Finally, if both nonzero colors appear among the roots of $A$, both endpoints are forced to state $0$, and the middle weight sums to $-1$. These cases exhaust all assignments.
+\end{proof}
+The gadget may create cycles, but removing $C$ leaves only the original cycle interiors (three-vertex paths) and gadget interiors (also paths). Since the original $s$ cycles remain vertex-disjoint, every feedback vertex set contains at least $s$ vertices. Hence $\nu=s$ exactly, for every choice and number of gadgets.
+
+\section{All admissible signs and values}
+Define $z_i=1$ when $\sigma(c_i)=0$, and $z_i=0$ otherwise. Lemma~\ref{lem:gadget} gives $f_A=(-1)^{1+\prod_{i\in A}z_i}$. For every Boolean function $g:\{0,1\}^s\to\mathbb F_2$, its algebraic normal form is
+\[
+ g(z)=\sum_{A\subseteq[s]} b_A\prod_{i\in A}z_i,
+ \qquad b_A\in\mathbb F_2.
+\]
+For completeness, evaluating at the indicator of $B$ gives $g(1_B)=\sum_{A\subseteq B}b_A$, and recursively determines the unique coefficient for each $B$ in increasing cardinality. This supplies every truth table, not just some Boolean functions.
+
+For each nonempty $A$ with $b_A=1$ add one path gadget. Their conditional contributions multiply because the interiors are disjoint and no edges run between interiors. The initial cycles have total conditional weight one per root assignment, as above. The product realizes $(-1)^{g(z)}$ times the global sign $(-1)^{b_\varnothing+\sum_{A\ne\varnothing}b_A}$. Consequently, for any choice of signs $\epsilon_U\in\{-1,1\}$ indexed by the support $U=\{i:\sigma(c_i)\ne0\}$, the resulting value is, up to a global sign,
+\begin{equation}\label{eq:signed}
+ \sum_{U\subseteq[s]}\epsilon_U2^{|U|}.
+\end{equation}
+There are exactly $2^{|U|}$ assignments with support $U$, and their sign is the same.
+
+\begin{lemma}\label{lem:weights}
+Every integer from zero to $3^s$ is a subset sum of the indexed multiset $(2^{|U|})_{U\subseteq[s]}$.
+\end{lemma}
+\begin{proof}
+For $s=0$ the only weight is $1$. For the induction step the weights split into the previous multiset and its doubled copy. With $M=3^{s-1}$, every integer $0\le a\le3M$ is $b+2c$ with $b,c\in[0,M]\cap\mathbb Z$: take $c=\min(M,\lfloor a/2\rfloor)$ and $b=a-2c$. If $a\le 2M+1$, $b\le1\le M$; otherwise $b=a-2M\le M$. Apply induction to the two disjoint indexed multisets. Their total is $3^s$ by the binomial theorem.
+\end{proof}
+For any odd $d$ with $|d|\le3^s$, choose negative supports whose weights sum to $(3^s-d)/2$. The remaining supports are positive. Equation~\eqref{eq:signed} then gives $d$ up to the single global sign. The number of gadgets is at most $2^s-1$, giving at most $4s+3(2^s-1)$ vertices before making the graph connected and fixing its sign.
+
+\section{Connectivity and exact sign}\label{sec:conn}
+If a graph $H$ has a leaf $\ell$ with sole neighbor $h$, then
+\begin{equation}\label{eq:pendant}
+ D(H,-1)=-D(H-\{h,\ell\},-1).
+\end{equation}
+Indeed dominating sets containing $h$ cancel by toggling $\ell$. Those omitting $h$ must contain $\ell$ and dominate every other vertex without help from either $h$ or $\ell$, so they contribute the negative of the remaining polynomial evaluation. This also covers a graph consisting of a single edge.
+
+For the graph built above, adjoin a new hub $h$ with a private leaf $\ell$, and exactly one edge from $h$ to a chosen vertex of each old component. This makes the graph connected; all new edges are bridges, and every cycle is old, so $\nu$ does not change. By \eqref{eq:pendant} the evaluation changes sign. If the resulting sign is incorrect, apply the same operation once more. This adds at most four vertices. For $s=0$, a single vertex realizes $-1$ and the three-vertex path realizes $1$, both with feedback vertex number zero. Lemma~\ref{lem:bound} excludes every other value. This proves Theorem~\ref{thm:main}; the corollary follows by taking the smallest admissible $s$.
+
+\section*{Status, attribution and scope}
+The constructive spectrum proof is from \texttt{NEW\_RESULTS.md} of the separate GPT-6.2 Chat audit of the earlier domination-polynomial cycles. The feedback vertex bound is from the coordination dossier; the hereditary forest-lift argument originates in cycle 1. The present session reconstructed the proof independently of the supplied implementation, checking the four-cycle, all three cases of the path gadget, Boolean coefficients, weighted subset sums, exact feedback number and the connectivity correction. The proof uses no enumeration as a premise. The supplement includes the original construction/checker and an additional direct subset-counting verifier. See \texttt{AUDIT.md} and \texttt{VALIDATION.md} for the executed checks and their limitations. The result is not a claim that arbitrary odd values were previously unknown. We did not obtain the complete text of Alikhani's 2013 article, so priority of the parameterized spectrum remains particularly uncertain. No Lean certificate or specialist human review is claimed; no public release has been made.
+
+\begin{thebibliography}{9}
+\bibitem{Brouwer} A. E. Brouwer, P. Csorba and L. Schrijver, The number of dominating sets of a finite graph is odd, preprint, 2 June 2009. \url{https://aeb.win.tue.nl/preprints/domin2.pdf}.
+\bibitem{Alikhani} S. Alikhani, The domination polynomial of a graph at $-1$, \emph{Graphs and Combinatorics} 29 (2013), 1175--1181. \url{https://doi.org/10.1007/s00373-012-1211-x}.
+\bibitem{AR} S. Alikhani and M. H. Reyhani, On the values of independence and domination polynomials at specific points, \emph{Transactions on Combinatorics} 1(2) (2012), 49--57.
+\bibitem{KPT} T. Kotek, J. Preen and P. Tittmann, Subset-sum representations of domination polynomials, arXiv:1207.2430.
+\bibitem{Dod} M. Dod et al., Bipartition polynomials, the Ising model, and domination in graphs, \emph{Discussiones Mathematicae Graph Theory} 35 (2015), 335--353. \url{https://doi.org/10.7151/dmgt.1808}.
+\end{thebibliography}
+\end{document}

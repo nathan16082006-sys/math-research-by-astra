@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\SII}{\mathsf{S}_2}
+\newcommand{\PM}{\mathsf{PM}}
+\newcommand{\TN}{\mathsf{TN}}
+\newcommand{\TP}{\mathsf{TP}}
+\title{Graph-multiplicative principal-minor profiles\\\large Ordinary realizations and reciprocal minors of dispersion two}
+\author{GKK research programme\\\small AI-generated research under human supervision}
+\date{2 December 2026\\\small Research Preview --- not peer reviewed; historical priority unverified}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider prescribed principal minors that factor into positive singleton weights and strictly repulsive edge weights of a finite graph. We prove that every complex realization has a chordal profile graph, with additional obstructions given by the diamond in the uniform case, the uniform four-clique, and the three-sun. Ordinary realizability for triangle-free graphs and for uniform complex profiles is characterized. We then impose nonnegativity of reciprocal minor products of dispersion at most two, without conjugation. A graph supports such a realization for some strict edge weights if and only if each of its components is a chain of clique blocks; the same existential classification holds for real totally nonnegative realizations. We give an exact fixed-weight criterion for arbitrary clique sizes by reducing to local block realizability and triangle extremality at cut vertices. A mixed-minor criterion for one-vertex gluing works at arbitrary dispersion, with an exact refinement for degenerate cases. On multiblock components complex and real dispersion-two realizability coincide. Attached cliques have coherent triangle middles, but coherent triangles alone do not ensure realizability. Ordinary and dispersion-two realizability, and existential and fixed-weight statements, are kept distinct. No claim is made about the general principal minor assignment problem or historical priority.
+\end{abstract}
+
+\section{Definitions and statements}
+Let $G=(V,E)$ be finite and simple. For distinct $i,j$, let $0<e_{ij}<1$ on $E$ and $e_{ij}=1$ off $E$. Fix $t_i>0$ and prescribe
+\begin{equation}\label{profile}
+ p_S=\prod_{i\in S}t_i\prod_{\{i,j\}\subset S}e_{ij},\qquad p_\varnothing=1.
+\end{equation}
+Write $r_{ij}=1-e_{ij}$. A realization over $F=\R$ or $\C$ is an $F$-matrix $A$ with $\det A[S,S]=p_S$ for all $S\subseteq V$. Denote existence by $\PM(F)$. The graph in \eqref{profile} is the graph of prescribed interactions, not the directed support of $A$.
+
+For equal-cardinality sets $I,J$, call $|I\setminus J|$ the dispersion. Following the classical dispersion hierarchy of \cite[Definition 2.11]{HMS}, a matrix is in $\SII(F)$ if its principal minors are positive real numbers and
+\begin{equation}\label{s2}
+ \det A[I,J]\det A[J,I]\in[0,\infty)\quad\text{whenever } |I\setminus J|\leq 2.
+\end{equation}
+The product in \eqref{s2} is not a Hermitian product. A real matrix is totally nonnegative (TN) if every minor is nonnegative in the specified order; it is totally positive (TP) if every nonempty minor is positive. We write TN-P when all principal minors are also strictly positive. Existence of a TN-P realization permits a simultaneous reordering of the vertices.
+
+A block graph has clique blocks (bridges are blocks of size two and an isolated vertex is a block of size one). A \emph{chain of clique blocks} is a connected block graph whose incidence tree of blocks and cut vertices is a path, including a one-node path. Thus successive blocks intersect in one distinct cut vertex and all nonsuccessive blocks are disjoint. A hole is an induced cycle of length at least four; a diamond is $K_4$ with one edge deleted; a claw is $K_{1,3}$; a paw is a triangle with one private leaf; a net is a triangle with a private leaf at each vertex.
+
+\begin{theorem}[Ordinary realizability]\label{mainord}
+For profiles \eqref{profile} the following hold.
+\begin{enumerate}
+\item Any complex realization requires $G$ to have no hole and no induced three-sun.
+\item For triangle-free $G$ and any fixed weights, $\PM(\C)$ and $\PM(\R)$ are equivalent to $G$ being a forest. Every real realization is GKK (positive principal minors and nonnegative reciprocal products of dispersion one).
+\item For any fixed uniform edge weight $e\in(0,1)$, $\PM(\C)$ is equivalent to all blocks being cliques of size at most three. The same graph class is characterized by realizability for every choice of strict edge weights. Over $\R$, the uniform and every-weight classifications are forests.
+\item On any block graph with fixed weights, $\PM(F)$ is equivalent to ordinary realizability of each block over $F$. Every block graph supports some real realization for some choice of strict weights.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Existential dispersion-two classification]\label{maines}
+For a finite graph $G$, the following are equivalent:
+\begin{enumerate}
+\item There are strict edge weights admitting an $\SII(\C)$ realization.
+\item There are strict edge weights admitting an $\SII(\R)$ realization.
+\item There are strict edge weights admitting a real TN-P realization in some order.
+\item Every component of $G$ is a chain of clique blocks.
+\item $G$ has no induced hole, diamond, claw, or net.
+\end{enumerate}
+The singleton weights may be specified arbitrarily positive in advance. The edge weights in this theorem are existential, not prescribed.
+\end{theorem}
+\begin{theorem}[Uniform and every-weight dispersion two]\label{mainus}
+For each fixed uniform edge weight, $\SII(\C)$ is realizable precisely for disjoint unions of paths and triangles. The same graph class is characterized by existence for every choice of strict edge weights. Over $\R$ the corresponding class is disjoint unions of paths.
+\end{theorem}
+\begin{theorem}[Fixed weights, clique number at most three]\label{maint3}
+Suppose $G$ has clique number at most three, with the weights fixed. For a triangle on $i,j,k$, put
+\[
+ H=r_{ij}r_{ik}+r_{ij}r_{jk}+r_{ik}r_{jk}-r_{ij}r_{ik}r_{jk},\quad
+ D=H^2-4r_{ij}r_{ik}r_{jk}.
+\]
+When $D\geq0$, there is a unique vertex $j$ (after relabeling) with $r_{ik}<r_{ij}r_{jk}$; call it the middle. An $\SII(\C)$ realization exists if and only if every component is a chain of clique blocks and every triangle in a component with at least two blocks has $D\geq0$ and its middle is not a cut vertex. A real realization in $\SII(\R)$ exists if and only if, in addition, $D\geq0$ for every isolated triangle component. In the real case one may choose a TN-P realization in some order.
+\end{theorem}
+
+The general GKK principal minor assignment question was posed by Holtz and Schneider \cite{HS}. Our family has special multiplicative structure. The general principal minor map has a substantial literature, including \cite{GT,LS,AV,HO,CGGR,ACGG}. In particular, the black-box reconstruction results of \cite{ACGG} concern a different algorithmic task from the structural classification here. We use classical determinant identities and Cauchy matrices; the uniform clique argument is a specialization of the rigidity results of \cite{HO}. These connections must be taken into account in any assessment of priority.
+
+\section{Basic reductions and induced holes}
+Positive scaling of rows reduces to $t_i=1$ and preserves \eqref{s2}; inverse positive scaling restores the prescribed singletons. Principal restrictions preserve the profile and \eqref{s2}. Diagonal similarity, even complex, and simultaneous permutation preserve the principal minors and reciprocal products. In particular signs of reordering cancel in such products. Transposition also preserves them. These operations need not preserve total nonnegativity, except for positive diagonal scaling and compatible changes of order.
+
+For a normalized realization, $a_{ii}=1$ and $a_{ij}a_{ji}=r_{ij}$. If $S$ avoids distinct $i,j$, Desnanot--Jacobi gives
+\begin{equation}\label{hf}
+\det A[S\cup\{i\},S\cup\{j\}]\det A[S\cup\{j\},S\cup\{i\}]
+=p_{Si}p_{Sj}-p_Sp_{Sij}=(1-e_{ij})p_{Si}p_{Sj}.
+\end{equation}
+Thus every realization satisfies dispersion one, and every real realization is GKK. Products of dispersion zero are positive squares.
+
+\begin{lemma}[Cycle identities]\label{cycle}
+For a normalized realization and distinct $i,j,k$, the two directed three-cycle products $X=a_{ij}a_{jk}a_{ki}$ and $Y=a_{ik}a_{kj}a_{ji}$ satisfy
+\[
+X+Y=r_{ij}r_{ik}+r_{ij}r_{jk}+r_{ik}r_{jk}-r_{ij}r_{ik}r_{jk},\qquad XY=r_{ij}r_{ik}r_{jk}.
+\]
+In an induced two-edge path, the missing edge has exactly one nonzero directed entry. In a triple with at most one graph edge, both three-cycle products are zero.
+\end{lemma}
+\begin{proof}
+Expand the determinant of the three-by-three principal submatrix and compare with \eqref{profile}. For a two-edge path the prescribed cycle sum is nonzero and the product is zero. For zero or one edge both sum and product vanish. These statements hold over $\C$.
+\end{proof}
+\begin{lemma}[Rayleigh factorization]\label{ray}
+Let $f(x)=\sum_S p_S\prod_{i\in S}x_i$. If $p_S$ are principal minors of a matrix, then every Rayleigh difference $\Delta_{ij}(f)=\partial_i f\,\partial_j f-f\partial_{ij}f$ is a product of two multiaffine polynomials in the variables other than $i,j$.
+\end{lemma}
+\begin{proof}
+For $F(z)=\det(A+\operatorname{diag}(z))$, the difference is the product of the reciprocal cofactors with $i,j$ removed in opposite orders, by Desnanot--Jacobi. Each remaining variable occurs at most linearly in either factor. The relation $f(x)=(\prod_i x_i)F(1/x)$ reverses coefficients, multiplying each factor by the product of the remaining variables. The resulting factors are still multiaffine. This is the necessary factorization in \cite[Theorem 3.1]{AV}; its converse requires further compatibility and is not used.
+\end{proof}
+\begin{proposition}[Holes]\label{holes}
+No strict weighted induced hole has an ordinary complex realization.
+\end{proposition}
+\begin{proof}
+By restriction consider a cycle. Choose nonadjacent endpoints of a two-edge arc with weights $a,b$ and internal variable $x$. The other arc has $m\geq1$ internal variables $y_1,\ldots,y_m$. The $2\times2$ table $Q$ of contributions from its internal states, with endpoint states fixed to $0$ or $1$, is the product of edge matrices $\left(\begin{smallmatrix}1&1\\1&e\end{smallmatrix}\right)$ alternating with $\operatorname{diag}(1,y_j)$. Every square-free monomial of its entries has positive coefficient. Let $Y=\prod_j y_j$; $Q_{10}Q_{01}-Q_{00}Q_{11}=dY$ with $d=-\prod(e-1)\ne0$. The other arc has table $1+x,1+ax,1+bx,1+abx$. The two tables multiply entrywise because their interiors are disjoint. Consequently the endpoint Rayleigh difference is
+\[
+ -(1-a)(1-b)x Q_{10}Q_{01}+dY(1+x)(1+abx).
+\]
+If this factors as $(g_0+xg_1)(h_0+xh_1)$ into multiaffines, comparison of the extreme coefficients gives $g_0h_0=dY$, $g_1h_1=abdY$. Unique factorization implies each of $g_0,h_0,g_1,h_1$ is a nonzero monomial. The coefficient of $x$ has at most two monomials. But if $m\geq2$, its coefficients of $1,y_1,y_2$ are all strictly negative. If $m=1$, the coefficients of $1,y_1,y_1^2$ are strictly negative since $d<0$. This contradicts Lemma~\ref{ray}.
+\end{proof}
+
+\section{Ordinary realizations: local blocks and further obstructions}
+\begin{lemma}[Vertex gluing]\label{glue}
+Suppose two profiles have the single common vertex $v$, and no edges between their other vertices $U,W$. If both are ordinarily realizable over $F$, their glued profile is ordinarily realizable over $F$.
+\end{lemma}
+\begin{proof}
+Normalize singletons to one. In orders $(U,v)$ and $(v,W)$ write the respective realizations $A=\left(\begin{smallmatrix}C&b\\a&1\end{smallmatrix}\right)$ and $B=\left(\begin{smallmatrix}1&c\\d&E\end{smallmatrix}\right)$. Use
+\begin{equation}\label{gluemat}
+M=\begin{pmatrix} C&b&bc\\a&1&c\\0&d&E\end{pmatrix}.
+\end{equation}
+A principal submatrix not containing $v$ is block triangular with diagonal blocks from $C,E$. For a principal submatrix containing $v$, eliminate the pivot 1, obtaining a block lower triangular matrix with diagonal blocks from $C-ba,E-dc$. Both determinants are the product of the corresponding prescribed local principal minors, with the common singleton normalized to one. This includes empty index sets. Restore singleton scales afterwards.
+\end{proof}
+For a triangle labeled $0,1,2$ set $r=r_{01},s=r_{02},h=r_{12}$ and $H=rs+rh+sh-rsh$. Normalizing the first row to one by diagonal similarity gives
+\begin{equation}\label{triangle}
+T=\begin{pmatrix}1&1&1\\r&1&z\\s&w&1\end{pmatrix},\qquad zw=h,\quad sz+rw=H.
+\end{equation}
+Hence $z$ is a root of $sZ^2-HZ+rh=0$. All its roots are nonzero. This is sufficient and necessary for a triangle profile; complex realizability always holds, and real realizability is equivalent to $D=H^2-4rsh\geq0$. If real, the normalized entries are positive. In order three dispersion is at most one, so ordinary and $\SII$ realizability coincide. For uniform complement $r$, the discriminant of the cycle products is $r^3(r-1)^2(r-4)<0$, excluding real realizations.
+
+\begin{proposition}[Weighted diamond]\label{diamond}
+A strict weighted diamond has no $\SII(\C)$ realization. Its ordinary complex and real realizabilities are equivalent, but not every weighting is realizable. In particular, no uniform diamond is ordinarily realizable over $\C$.
+\end{proposition}
+\begin{proof}
+Let the missing edge be $01$, and write $r=r_{02},s=r_{12},u=r_{03},t=r_{13},h=r_{23}$. By Lemma~\ref{cycle}, transpose if necessary to arrange $a_{01}\ne0,a_{10}=0$, and normalize the first row to one. The two induced paths force the form
+\[
+A=\begin{pmatrix}1&1&1&1\\0&1&s&t\\r&1&1&z\\u&1&w&1\end{pmatrix},\qquad zw=h.
+\]
+Put $a=1-r,b=1-s,c=1-u,d=1-t,q=1-h$. For variables $x,y$ of vertices $2,3$ set $F(U,V)=1+Ux+Vy+qUVxy$. The Rayleigh difference in $0,1$ is $F(a,c)F(b,d)-F(1,1)F(ab,cd)$. The coefficient of $x^2y$ is $-abqut$. Its factorization as bordered determinants from $A$ has factors
+\begin{align*}
+g_{01}&=1-(1-z)(1-w)xy,\\
+g_{10}&=-rsx-tuy+(-rs-tu+rtw+suz)xy.
+\end{align*}
+They follow by taking the determinants of
+$\left(\begin{smallmatrix}1&1&1\\x&1+x&xz\\y&yw&1+y\end{smallmatrix}\right)$
+and $\left(\begin{smallmatrix}0&s&t\\rx&1+x&xz\\uy&yw&1+y\end{smallmatrix}\right)$,
+respectively. Comparison of $x^2y$ gives
+\begin{equation}\label{d1}
+ (1-z)(1-w)=-abqut/(rs)<0.
+\end{equation}
+This is a real strict inequality forced even for complex $z,w$. The reciprocal minor products of the complementary pairs $02,13$ and $03,12$ are $su(1-z)$ and $rt(1-w)$. In $\SII$ both $1-z$ and $1-w$ would be nonnegative real, a contradiction.
+
+Equation \eqref{d1} and $zw=h$ imply that $z,w$ are the roots of $Z^2-LZ+h$ with $L=1+h+abqut/(rs)>1+h$. These roots are distinct positive real numbers on opposite sides of one. Thus any complex realization has a real normalized form. This gives a complete two-assignment test: for each allocation of the two roots to $z,w$ test
+\begin{align*}
+ uz+rw&=ru+rh+uh-ruh,\\ sz+tw&=st+sh+th-sth,\\
+ \det A&=(1-r)(1-s)(1-u)(1-t)(1-h).
+\end{align*}
+These are exactly the remaining two triples and the full principal minor; the other principals are forced already. The test is exact for algebraic weights.
+
+For a second necessary condition, the Rayleigh coefficients in $x$ of degrees zero and two are $-(1-c)(1-d)y$ and $-abq(1-c)(1-d)y$. The middle coefficient is
+\[
+ -(1-a)(1-b)+M y-qcd(1-a)(1-b)y^2,
+\quad M=-(a-c)(b-d)-q(1-ac)(1-bd).
+\]
+As in the hole proof, all four coefficients in a putative product of two linear-in-$x$ multiaffines must be monomials in $y$. The nonzero constant and quadratic terms of the middle coefficient must be the two crossed products, so $M=0$. Multiplying their coefficients and comparing with the product of the two extreme coefficients also gives
+\[ cd(1-a)^2(1-b)^2=ab(1-c)^2(1-d)^2. \]
+These are necessary only. In particular $a=b=c=d$ forces $M<0$ and is impossible, regardless of the chord weight.
+\end{proof}
+A rational diamond witness is
+\[
+\begin{pmatrix}
+1&1&1&1\\0&1&4/5&1/5\\1/5&1&1&3/7\\4/5&1&8/7&1
+\end{pmatrix}.
+\]
+Its edge weights are $e_{02}=e_{13}=4/5$, $e_{12}=e_{03}=1/5$, $e_{23}=25/49$. The triples $012,013$ have minors $4/25$ and the other two triples $4/49$; the full principal is $16/1225$. The reciprocal product for $03,12$ is $-1/175$. This exhibits ordinary realizability outside the dispersion-two class.
+
+\begin{proposition}[Uniform and nonuniform cliques]\label{cliques}
+No uniform $K_4$ profile is realizable over $\C$. Every clique admits some strict profile with a TP real realization.
+\end{proposition}
+\begin{proof}
+For uniform complement $r$, normalize the first row of a putative four-clique realization to one. Each pair among the three remaining vertices has product $r$ and sum $h=3r-r^2$, hence consists of roots $z,w$ of $Z^2-hZ+r$. Their discriminant is $r(r-1)^2(r-4)<0$. Orient each pair according to the entry $z$. A cyclic orientation would give a cycle sum $z^3+w^3=h^3-3rh$, whereas the prescribed cycle sum is $rh$. Their difference $h(h^2-4r)$ is nonzero. Thus the tournament is transitive, and reordering and diagonal similarity yield all upper entries $z$ and all lower entries $w$. The determinant is $1-6r+4rh+r^2-rh^2$, whose difference from $(1-r)^6$ is $-r^2(r-2)(r-1)^3<0$. Contradiction. The underlying symmetrized cycle-sum rigidity also follows from \cite[Theorem 3.9]{HO}.
+
+For existence with other weights, take strictly increasing positive $x_i$ and $A_{ij}=2x_i/(x_i+x_j)$. The classical Cauchy determinant (see also \cite{FJ} for total positivity) gives principal minors
+\[\det A[S,S]=\prod_{i<j\text{ in }S}\left(\frac{x_j-x_i}{x_j+x_i}\right)^2.\]
+All weights are strict. For arbitrary ordered row and column subsets of the same size, the Cauchy determinant is the product of two positive Vandermonde factors, divided by the product of the positive denominators and multiplied by positive row scales. Hence $A$ is TP.
+\end{proof}
+\begin{proposition}[Three-sun]\label{sun}
+The three-sun, consisting of a central triangle $a,b,c$ and independent vertices $x,y,z$ with respective neighborhoods $\{a,b\},\{b,c\},\{c,a\}$, admits no strict ordinary complex profile.
+\end{proposition}
+\begin{proof}
+All six missing edges are endpoints of induced two-edge paths, hence each has exactly one nonzero directed entry. The tournament on $x,y,z$ must be transitive by Lemma~\ref{cycle}. For an exterior vertex $u$, let $c_u$ be its unique nonneighbor in the central triangle. If $u\to w$ is an arc in the exterior tournament, the triple $\{c_u,u,w\}$ has exactly one graph edge. Were $c_u\to u$, it would have a nonzero directed three-cycle, forbidden by Lemma~\ref{cycle}. Hence $u\to c_u$. Similarly the triple $\{u,w,c_w\}$ forces $c_w\to w$. The middle vertex of the transitive tournament both receives and emits an arc, forcing opposite orientations of its unique private nonedge. Contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{mainord}]
+Propositions~\ref{holes} and \ref{sun} give the first assertion. A triangle-free graph containing a cycle has an induced shortest cycle of length at least four. Thus triangle-free realizable graphs are forests. Every edge has the real realization $\left(\begin{smallmatrix}1&1\\r&1\end{smallmatrix}\right)$, and leaf gluing proves the converse. Equation~\eqref{hf} gives GKK.
+
+A chordal diamond-free graph is a block graph: in a clique tree of a connected chordal graph, distinct maximal cliques cannot intersect in two vertices, since two nonadjacent vertices from their differences and two common vertices would induce a diamond (if there are no such nonadjacent vertices their union is a clique). The running-intersection property then gives gluing along single vertices. The reverse implication is immediate from the block decomposition. The uniform diamond and $K_4$ exclusions now force clique blocks of size at most three. Conversely every such block is ordinarily realizable over $\C$ for every weighting, by \eqref{triangle} and the edge construction. Lemma~\ref{glue} and direct sums prove sufficiency. Necessity for the every-weight quantifier follows by taking uniform weights. Over $\R$, the uniform triangle is also excluded, giving forests. Finally, for an arbitrary block graph, local ordinary realizability is necessary by restriction and sufficient by gluing. The Cauchy construction on each block proves existence for at least one choice of weights.
+\end{proof}
+
+\section{Dispersion two: claw, paw, and net}
+\begin{proposition}[Claw]\label{claw}
+A strict weighted claw has no $\SII(\C)$ realization.
+\end{proposition}
+\begin{proof}
+Normalize its center row to one; write $r_i$ for the three complements incident to it. Missing edges on the leaves form a tournament, transitive by Lemma~\ref{cycle}. The same lemma forces $a_{ij}=r_i$ if $i\to j$. With transitive order of leaves the normalized matrix is
+\[
+\begin{pmatrix}1&1&1&1\\r_1&1&r_1&r_1\\r_2&0&1&r_2\\r_3&0&0&1\end{pmatrix}.
+\]
+The reciprocal product for $02,13$ equals $-r_1r_2r_3<0$.
+\end{proof}
+\begin{proposition}[Paw]\label{paw}
+Let a triangle on $0,1,2$ have complements $r=r_{01},s=r_{02},h=r_{12}$, and attach a private leaf at $0$ with arbitrary strict complement $t$. Then $\SII(\C)$ and $\SII(\R)$ realizability are equivalent, and hold exactly if
+\[ H^2-4rsh\geq0,\qquad h>rs,\quad H=rs+rh+sh-rsh. \]
+\end{proposition}
+\begin{proof}
+The two missing edges involving the leaf have unique nonzero orientations. They must be both toward or both away from the leaf, since a mixed orientation gives a forbidden cycle in the triple containing the leaf and the two other triangle vertices. Transpose if necessary, normalize the center row, and apply Lemma~\ref{cycle} to obtain
+\[
+ A=\begin{pmatrix}1&1&1&1\\r&1&z&r\\s&w&1&s\\t&0&0&1\end{pmatrix},\quad zw=h,\quad sz+rw=H.
+\]
+Conversely this is the vertex gluing of a triangle and an edge, in one of the two transpose conventions, and gives the prescribed principals. The three reciprocal products of dispersion two are $t(h-rw),t(h-sz),0$. Their reality forces $z,w$ real; their product and sum equations force $z,w>0$. Nonnegativity is equivalent to $z\geq r,w\geq s$. But $(z-r)(w-s)=h(1-r)(1-s)>0$, so both differences have the same strict sign. Both are positive if and only if $h>rs$. The real triangle exists exactly for the stated discriminant condition. Conversely under the two conditions all three products pass and all other reciprocal products follow from \eqref{hf}. The leaf complement imposes no additional condition.
+\end{proof}
+\begin{proposition}[Net]\label{net}
+No strict weighted net is realizable in $\SII(\C)$.
+\end{proposition}
+\begin{proof}
+Its three induced paws imply $h>rs,s>rh,r>sh$ and $H^2\geq4rsh$. Let $X=\sqrt{rs/h},Y=\sqrt{rh/s},Z=\sqrt{sh/r}$. All belong to $(0,1)$ and $H/\sqrt{rsh}=X+Y+Z-XYZ$. This expression is strictly increasing in $X$ and at $X=1$ equals $2-(1-Y)(1-Z)<2$. Contradiction.
+\end{proof}
+\begin{lemma}[Ordered TN gluing]\label{tnglue}
+If the matrices of Lemma~\ref{glue} are TN-P in the orders $(U,v)$ and $(v,W)$, their glued profile has a TN-P realization in the order $(U,v,W)$.
+\end{lemma}
+\begin{proof}
+Normalize the singleton at $v$ to one by positive row scaling. The matrix in \eqref{gluemat} equals $\operatorname{diag}(A,I_W)\operatorname{diag}(I_U,B)$. Contiguous direct sums of TN matrices are TN, and their product is TN by Cauchy--Binet. The principal calculation in Lemma~\ref{glue} proves P and the correct profile. Restore scales if necessary.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{maines}]
+An $\SII(\C)$ realization excludes holes, diamonds, claws and nets by Propositions~\ref{holes}, \ref{diamond}, \ref{claw}, \ref{net}. Thus $G$ is a block graph. If a cut vertex belongs to three or more blocks, choose a neighbor in each; the neighbors are independent, yielding an induced claw. If a clique block has three distinct cut vertices, choose an external neighbor of each in another incident block. The block-cut tree ensures these neighbors are distinct, have no cross edges, and each meets only its chosen vertex in the clique; otherwise there would be a cycle in that tree or a larger block. They induce a net with the three cut vertices. Hence every node of the block-cut tree has degree at most two, making it a path. Conversely, a chain of clique blocks has none of the four forbidden graphs, by the same block structure.
+
+For such a chain order the vertices of each clique so that the entering cut vertex is first and the departing cut vertex last whenever present. They are distinct. Choose the Cauchy TP realization of Proposition~\ref{cliques} in this order on every block. Apply Lemma~\ref{tnglue} successively and take direct sums of components. The resulting real TN-P matrix realizes some strict edge weights of $G$. TN-P implies $\SII(\R)$, which implies $\SII(\C)$. Positive scales can be fixed in advance.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{mainus}]
+A uniform paw is excluded by Proposition~\ref{paw} and the negative uniform triangle discriminant. Uniform diamonds and four-cliques are excluded by Propositions~\ref{diamond} and \ref{cliques}. If a connected component contains a triangle and any further vertex, choose an external neighbor of the triangle. On these four vertices the graph is a paw, diamond or $K_4$, according to the number of its triangle neighbors. This is impossible. A triangle-free component is a forest by Proposition~\ref{holes}, and must be a path by Proposition~\ref{claw}. Conversely each path has a TN-P realization for every weighting by successive TN gluing of edges. A triangle has an $\SII(\C)$ realization for every weighting. Direct sums preserve $\SII$: if the row and column counts differ in a block the reciprocal product vanishes, and otherwise products factor into local ones with compensating signs. Each local dispersion is at most the global dispersion. Necessity for the every-weight quantifier follows from uniform weights; over $\R$ the uniform triangle is not realizable. This also proves the fixed-weight triangle-free dispersion-two classification by paths.
+\end{proof}
+
+\section{Fixed weights: forced order on triangles}
+\begin{lemma}[Triangle order]\label{triorder}
+A real realizable strict triangle, with complements $r=r_{01},s=r_{02},h=r_{12}$, satisfies exactly one strict inequality among $r<sh,s<rh,h<rs$, and no equality with the corresponding product. If $s<rh$, the order $0,1,2$ and its reverse are precisely the orders admitting a TN realization, and a TP realization exists in each of these orders.
+\end{lemma}
+\begin{proof}
+Two weak inequalities of this form would imply the square of a strict complement is at least one. If all three are strict in the reverse direction, let $X=\sqrt{rs/h},Y=\sqrt{rh/s},Z=\sqrt{sh/r}$. As in Proposition~\ref{net}, $H/\sqrt{rsh}=X+Y+Z-XYZ<2$, contrary to $D\geq0$. If equality occurs, say $s=rh$, then $Y=1,X=r,Z=h$ and the same expression is $1+r+h-rh<2$. Permute to cover the other equalities. This proves the unique strict inequality.
+
+Assume $s<rh$. In \eqref{triangle}, the two roots of $sZ^2-HZ+rh$ are positive, possibly equal. Their product is $rh/s>1$, and the polynomial value at one is $s(1-r)(1-h)>0$. Thus both roots are strictly greater than one, and either root $z$ satisfies $1<z<rh/s$. Consequently $0<w=h/z<1$, $rw>s$, $r>sz$, $w>s$, and $z>r$. In the order $0,1,2$ the six nonprincipal minors of order two are
+\[z-r,\ z-1,\ w-s,\ 1-w,\ rw-s,\ r-sz.\]
+They are all strictly positive. The entries and principals are strictly positive too, proving TP. This argument includes a double root. Conversely if a triangle realization is TN in order $0,1,2$, all its entries are positive because reciprocal pair products are positive. The row normalization can be accomplished by positive diagonal similarity and hence preserves TN. The minors $z-1$ and $rw-s$ force $s\leq rh$, and equality has been excluded. Permuting labels proves the characterization of the middle. Simultaneous reversal preserves the sign of all minors because both row and column orders reverse.
+\end{proof}
+For example $r=h=3/4,s=9/25,z=5/4,w=3/5$ has $D=0$ and the corresponding triangle is TP. A distinct-root example is $r=h=3/4,s=9/34,z=2,w=3/8$.
+\begin{proof}[Proof of Theorem~\ref{maint3}]
+Theorem~\ref{maines} supplies the necessary graph structure. In any triangle block of a component with at least two blocks, a cut vertex has an external neighbor not adjacent to the other two triangle vertices, producing an induced paw. Proposition~\ref{paw} therefore requires a nonnegative discriminant and that the complement of the opposite pair exceed the product of the complements incident to the cut vertex. By Lemma~\ref{triorder} the latter condition says exactly that the cut vertex is not the middle. For an isolated triangle, \eqref{triangle} gives unrestricted complex realizability and real realizability exactly when $D\geq0$.
+
+For sufficiency, order the blocks along each chain. By Lemma~\ref{triorder}, the middle of a triangle is unique and the one or two cut vertices are among its extremes. Choose the order or its reverse so that the entering and departing cut vertices, when present, are at the respective ends. Every triangle then has a TP realization in the required order, and every edge has one in either order. Ordered TN gluing yields a TN-P realization for the multiblock component. Isolated triangles have the prescribed complex or real realization, the latter TP when possible. Direct sums preserve $\SII$, and in the real case the contiguous block sum is TN-P. This proves both assertions for the weights as given, not by choosing new weights.
+\end{proof}
+
+\section{General one-vertex gluing by mixed minors}\label{sec:general}
+The following section extends the preceding, previously audited core. For an integer $d\geq 1$, let $\mathsf S_d(F)$ be the matrices with positive real principal minors and nonnegative real reciprocal minor products of dispersion at most $d$. This is precisely the positive-principal-minor subclass of the $d$-sign symmetric matrices of Hershkowitz, Mehrmann and Schneider \cite[Definition 2.11]{HMS}. In particular the dispersion hierarchy is classical. Write $L/v$ for the Schur complement of a singleton $v$.
+
+\begin{definition}[Mixed condition]
+For a matrix $L$ with positive principal minors and $j\geq0$, $\mathrm{MC}_j(L,v)$ means that for \emph{every ordered pair} $X,Y$ of equal size avoiding $v$, with $|X\setminus Y|\leq j$,
+\[
+ \det L[X,Y]\det(L/v)[Y,X]\in[0,\infty).
+\]
+The empty determinant is one. The condition $\mathrm{MC}_0$ is automatic, because the principal minors of a Schur complement are positive.
+\end{definition}
+\begin{theorem}[Mixed-minor gluing]\label{thm:mc}
+Let $A=\left(\begin{smallmatrix}C&b\\a&1\end{smallmatrix}\right)$ and $B=\left(\begin{smallmatrix}1&c\\d'&E\end{smallmatrix}\right)$ be matrices on $(U,v)$ and $(v,W)$, where $U,W$ are disjoint, with positive real principal minors. Put
+\[
+ M=\begin{pmatrix} C&b&bc\\a&1&c\\0&d'&E\end{pmatrix},\qquad
+ H_A=C-ba,\quad H_B=E-d'c.
+\]
+For an integer $d\geq1$, if $A,B\in\mathsf S_d(F)$ and both satisfy $\mathrm{MC}_{d-1}$ at $v$, then $M\in\mathsf S_d(F)$. Conversely $M\in\mathsf S_d(F)$ implies the two local $\mathsf S_d$ conditions; it implies $\mathrm{MC}_{d-1}(A,v)$ if there exists $k\in W$ with $B_{vk}B_{kv}>0$, and symmetrically for $B$ if some $k\in U$ has $A_{vk}A_{kv}>0$. Thus under the two incident-pair hypotheses this is an equivalence. No graph-multiplicative hypothesis is needed.
+\end{theorem}
+\begin{proof}
+The principal minors are positive by the block-triangular principal factorization of Lemma~\ref{glue}, which did not require a prescribed profile. Schur complementation preserves $\mathsf S_d$: for a common pivot set $S$, the minors of $L/S$ equal the bordered minors of $L$ divided by $\det L[S,S]$, up to the two ordering signs. In a reciprocal product the signs cancel, the denominator is a positive square, and adjoining $S$ does not change dispersion.
+
+If $v$ belongs to neither index set, the relevant matrix has the upper triangular block form with diagonal blocks $C,E$. If it belongs to both, pivot at $v$ to obtain the lower triangular matrix with diagonal blocks $H_A,H_B$ and lower-left block $-d'a$. For both cases the product vanishes when the two block counts are unbalanced, and otherwise is a product of local reciprocal products of no greater dispersion. This triangular-block property is also \cite[Theorem 6.1]{HMS}.
+
+The remaining case, after exchanging the two index sets if needed, is $v\in I\setminus J$. Set $X=I\cap U$, $Y=J\cap U$, $Z=I\cap W$, $T=J\cap W$. Write $p=|X|,r=|Y|,q=|Z|,s=|T|$, so $p+q+1=r+s$. All orders below are inherited from $(U,v,W)$. If $q>s$, the $W$ rows have support in only $s$ columns. If $s>q+1$, the transverse block from $U\cup\{v\}$ to $W$ has rank at most one (it is $\binom{b}{1}c$), so the $s$ columns from $W$ have rank at most $q+1$. In either case $\det M[I,J]=0$. Otherwise there are exactly two possibilities.
+
+If $s=q$ and $r=p+1$, block triangularity and then, in the reciprocal minor, subtracting $c_j$ times column $v$ from each column $j\in Z$, give
+\begin{align*}
+ \det M[I,J]&=\det A[X\cup\{v\},Y]\det B[Z,T],\\
+ \det M[J,I]&=\det A[Y,X\cup\{v\}]\det H_B[T,Z].
+\end{align*}
+Indeed the subtraction zeros the $U$-to-$W$ block in the reciprocal minor, leaving the indicated Schur block. If $s=q+1$ and $r=p$, subtract $b_i$ times row $v$ from each row $i\in X$ in the first minor. The resulting block triangular factorizations are
+\begin{align*}
+ \det M[I,J]&=\det H_A[X,Y]\det B[\{v\}\cup Z,T],\\
+ \det M[J,I]&=\det A[Y,X]\det B[T,\{v\}\cup Z].
+\end{align*}
+There are no row or column swaps in these two operations. The two diagonal square blocks occur in their displayed orders, including any empty block. The ordinary local product has dispersion at least one because $v$ occurs in only one of its index sets. The total dispersion is the sum of that dispersion and the dispersion of the other (mixed) product, even with arbitrary common indices. Thus the mixed product has dispersion at most $d-1$, and both factors are nonnegative real. This proves sufficiency.
+
+The two local matrices are principal restrictions of $M$. For necessity of the mixed condition on $A$, choose any ordered $X,Y\subset U$ of equal size and dispersion at most $d-1$. Take $I=Y\cup\{v\}$ and $J=X\cup\{k\}$, with $B_{vk}B_{kv}>0$. The second factorization gives the desired mixed product of $A$ multiplied by $B_{vk}B_{kv}$. Its nonnegativity proves the claim. For $B$ take $I=\{v\}\cup Z$, $J=\{k\}\cup T$ with $Z,T\subset W$ of equal size, and use the first factorization. The argument includes both directions of every mixed pair.
+\end{proof}
+
+\begin{corollary}[Exact degenerate version]\label{thm:activation}
+Assume $A,B\in\mathsf S_d(F)$. For $L=A$ or $B$, let $\nu_L$ be the least dispersion of an ordinary reciprocal product of $L$ that is strictly positive and whose two index sets contain $v$ in exactly one of them, considering only dispersions at most $d$. Set $\nu_L=\infty$ when no such product exists. Then $M\in\mathsf S_d(F)$ if and only if
+\[
+ \mathrm{MC}_{d-\nu_B}(A,v),\qquad \mathrm{MC}_{d-\nu_A}(B,v),
+\]
+where a condition with an infinite threshold $\nu_L$ is omitted.
+\end{corollary}
+\begin{proof}
+In either exclusive-$v$ factorization of Theorem~\ref{thm:mc}, an ordinary local product within the dispersion budget is zero or strictly positive. In the first case the total product vanishes, and in the second its dispersion is at least the indicated $\nu_L$. This proves sufficiency. Conversely fix a positive ordinary product attaining $\nu_B$ (or $\nu_A$), orient its two sets so that the row set contains $v$, and combine it with any ordered mixed pair on the opposite side of dispersion at most $d-\nu_B$ (or $d-\nu_A$). The union sets have equal size, the dispersions add and the same factorization yields that mixed product times a positive constant. The ordering of the mixed pair is arbitrary and can be reversed independently. This proves necessity. The case $\nu_L=\infty$ imposes no mixed condition on the opposite side. In particular a positive incident singleton pair gives $\nu_L=1$, but is not the only way to activate that value.
+\end{proof}
+
+\begin{remark}[An exact separation of dispersion levels]
+The following example is not a multiplicative-profile example. Use the symmetric matrices
+\[
+ A=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ 1&4/5&4/5&3/5&2/5\\
+ 4/5&10&1&1&1\\
+ 4/5&1&10&2&2\\
+ 3/5&1&2&10&3\\
+ 2/5&1&2&3&10
+ \end{pmatrix},
+\]
+with $v$ last in $A$, first in $B$. Both are positive definite: the Schur complement of $B$ at its first vertex is symmetric with positive diagonal strictly dominating the sums of absolute off-diagonal entries. Both therefore belong to every $\mathsf S_d$. Using zero-based indices for $B$, the mixed product for $X=(1,3),Y=(2,4)$ is $-1/25$. Exact enumeration (in the accompanying verifier) shows $\mathrm{MC}_1(B,v)$ holds. In $M$ with zero-based order $(U,v,W)$ there are 63 nonempty positive principal minors and 420 unordered reciprocal products of dispersions one or two, all nonnegative; of the ten dispersion-three products, two are negative. In particular the product for $I=(1,2,4),J=(0,3,5)$ equals $-1/100$. Thus $M$ is in $\mathsf S_2$ but not $\mathsf S_3$, although both factors are symmetric positive definite. If instead $A=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, then $\nu_A=\infty$ and all reciprocal products of the glued matrix are nonnegative despite the same failed $\mathrm{MC}_2$ on $B$. The latter example also follows from triangular block closure. Neither example asserts historical priority for separation of the classical $k$-sign symmetric classes or gives a stability counterexample.
+\end{remark}
+
+
+\begin{corollary}[Positive real spectrum for Hermitian gluing]\label{cor:hpd-spectrum}
+In Theorem~\ref{thm:mc}, suppose that $A$ and $B$ are Hermitian positive definite. For every positive diagonal matrix $D$, the matrix $DM$ is diagonalizable with strictly positive real eigenvalues. No mixed-minor condition is needed for this spectral assertion.
+\end{corollary}
+\begin{proof}
+In the order $(U,v,W)$ put $\widehat A=\operatorname{diag}(A,I_W)$ and $\widehat B=\operatorname{diag}(I_U,B)$. Multiplication gives $M=\widehat A\widehat B$. Write $D=\operatorname{diag}(D_U,\delta,D_W)=D_A D_B$, where $D_A=\operatorname{diag}(D_U,\delta,I_W)$ and $D_B=\operatorname{diag}(I_U,1,D_W)$. Since $D_B$ commutes with $\widehat A$, $DM=(D_A\widehat A)(D_B\widehat B)$. Let
+\[
+ S=\operatorname{diag}(D_U^{-1/2},\delta^{-1/2},\delta^{-1/2}D_W^{-1/2}).
+\]
+The matrix $X=S D_A\widehat A S^{-1}$ is the direct sum of $I_W$ on the $W$ block and the positive congruence of $A$ by $\operatorname{diag}(D_U^{1/2},\delta^{1/2})$ on $(U,v)$. Similarly $Y=S D_B\widehat B S^{-1}$ is the direct sum of $I_U$ and the positive congruence of $B$ by $\operatorname{diag}(1,D_W^{1/2})$; the common scalar on $(v,W)$ cancels. Both are Hermitian positive definite. Thus $SDMS^{-1}=XY$ is similar to the Hermitian positive definite matrix $X^{1/2}YX^{1/2}$. The conclusion follows.
+\end{proof}
+This elementary product argument was proposed in Coordination 07, strengthening the D-stability result of cycle 06D, Section 5, and checked locally in 07A. Historical priority is not established. In particular the Hermitian-factor $\mathsf S_2\setminus\mathsf S_3$ example above is D-stable; the mixed conditions control dispersion, not this spectral assertion.
+
+\section{Fixed weights with arbitrary clique sizes}\label{sec:tk}
+\begin{lemma}[Dispersion-two profile gluing]\label{gls2}
+In the setting of Lemma~\ref{glue}, suppose the two profile realizations belong to $\mathsf S_2(F)$ and $v$ is simplicial in both local profile graphs (all its neighbors in each side form a clique). For each local triangle $\{v,i,j\}$ assume
+\begin{equation}\label{extreme}
+ D_{vij}\geq0,\qquad r_{ij}>r_{vi}r_{vj}.
+\end{equation}
+Then the normalized vertex gluing \eqref{gluemat} belongs to $\mathsf S_2(F)$. If each side contains a graph neighbor of $v$, the local conditions, including simpliciality, are necessary for the glued profile to have any $\mathsf S_2(F)$ realization.
+\end{lemma}
+\begin{proof}
+Positive row normalization is harmless. For any principal set $S$, Schur complementation preserves the multiplicative form: the new singleton at $i$ is $t_i\prod_{s\in S}e_{is}$, and the pair weights on the remaining vertices are unchanged. In particular, if $v$ survives, its simpliciality and the hypotheses \eqref{extreme} survive. Schur complementation also preserves $\mathsf S_2$, as shown above.
+
+We establish $\mathrm{MC}_1(L,v)$ on either side. Its principal cases are automatic. For dispersion one put $X=S\cup\{i\}$ and $Y=S\cup\{j\}$, where $i,j,v$ are distinct and avoid $S$. Schur bordering expresses the first minor as an entry of $L/S$ times $p_S$, and the second as the reciprocal entry of $(L/v)/S$ times the principal minor $(L/v)[S]$. The ordering signs are the same in these two determinants, so cancel. The two positive factors can be discarded for the sign test. Successive Schur complements commute on the disjoint pivot sets $S$ and $\{v\}$, since their joint principal submatrix is invertible. Normalize the surviving singletons of $L/S$ to one by positive row scaling. Such scaling commutes with Schur complementation on the remaining rows and changes the mixed product by a positive factor. In this normalized matrix, the test in one direction is exactly
+\[
+ a_{ij}(a_{ji}-a_{jv}a_{vi})=r_{ij}-a_{ij}a_{jv}a_{vi},
+\]
+and the reverse direction subtracts the other directed three-cycle product.
+
+For a complete triangle through $v$, write $r=r_{vi},s=r_{vj},h=r_{ij}$. By the normalized triangle equations, $z,w>0$ (real even over $\C$) with $zw=h$, and $(z-r)(w-s)=h(1-r)(1-s)>0$. Since $h>rs$, the two differences are positive. Thus both cycles $sz,rw$ lie strictly between zero and $h$. For a noncomplete triple the cycles are $0$ and $H$ from Lemma~\ref{cycle}. Simpliciality excludes two incident edges at $v$ with the opposite edge absent; hence either $H=0$, or $H=r_{ij}r_{vi}$, or $H=r_{ij}r_{vj}$. All satisfy $0\leq H\leq r_{ij}$. This includes unilateral nonzero entries on graph nonedges, without any phase assumption. Both ordered mixed products are therefore nonnegative real. Apply Theorem~\ref{thm:mc} with $d=2$.
+
+Conversely, when both sides contain a neighbor of $v$, two nonadjacent local neighbors and a neighbor on the opposite side would induce a claw. Any local triangle through $v$ and a neighbor on the opposite side induce a paw. Propositions~\ref{claw} and \ref{paw} force exactly the conditions stated, and principal restriction forces local $\mathsf S_2$ realizability. Without neighbors on both sides no such necessity of extremality is asserted.
+\end{proof}
+
+\begin{theorem}[General fixed-weight classification]\label{tk}
+For any graph with the strict profile weights fixed and $F=\R$ or $\C$, an $\mathsf S_2(F)$ realization exists if and only if all three conditions hold:
+\begin{enumerate}
+ \item every component is a chain of clique blocks;
+ \item the prescribed profile of each block has an $\mathsf S_2(F)$ realization;
+ \item for each cut vertex $v$ in each incident block, every triangle $\{v,i,j\}$ in that block satisfies \eqref{extreme}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Necessity follows from Theorem~\ref{maines}, restriction and the induced paws in the block graph. For sufficiency, traverse each chain of blocks in order and glue consecutively. At each step the shared vertex is simplicial in the partial chain because it belongs to just the terminal block, and is simplicial in the next clique. All triangles through it on either side are in the corresponding incident block. Apply Lemma~\ref{gls2}; induction, direct sums and positive row rescaling give the required profile. This is valid for isolated cliques and bridges as well. In particular no common TN order is assumed in the gluing proof.
+\end{proof}
+
+The block test in condition 2 is finite and exact. In a clique of size $m$, normalize all singletons and fix an anchor 0, making $a_{0i}=1$ by diagonal similarity. For each pair $i,j\ne0$, equation \eqref{triangle} gives precisely the two possible nonzero roots of $sZ^2-HZ+rh=0$, with $r=r_{0i},s=r_{0j},h=r_{ij}$ and $a_{ji}=h/a_{ij}$. The choices give at most $2^{\binom{m-1}{2}}$ branches (a repeated root counts once). Retain exactly those branches for which all prescribed principals and all reciprocal products through dispersion two are correct. Negative discriminants preclude real branches but not complex branches. After the principal tests, dispersion one is automatic by \eqref{hf}. The tests are exact over algebraic weights using algebraic arithmetic; for arbitrary real weights this is a finite mathematical criterion, not a bit-complexity claim. The number of products for a fixed branch is $O(m^4 2^m)$, by choosing the at most four exclusive indices and then their common set. This reduction is structural in the maximum block size, not an improvement to general PMAP algorithms \cite{GT,ACGG}.
+
+\begin{corollary}[Real and complex fields]\label{field}
+For a connected component having at least two blocks, fixed-weight $\mathsf S_2(\C)$ and $\mathsf S_2(\R)$ realizability are equivalent. Thus any difference between the two fields for a disconnected profile can arise only in isolated clique components.
+\end{corollary}
+\begin{proof}
+Every nontrivial block of a multiblock component has a cut vertex $v$. Normalize the row of that vertex to one within the clique. For every other pair the discriminant of the triangle with $v$ is nonnegative by Theorem~\ref{tk}; its two roots are real positive. The resulting whole local matrix is simultaneously real positive and still in $\mathsf S_2$, because diagonal similarity preserves reciprocal products even if the similarity is complex. Bridges have real realizations as well. Theorem~\ref{tk} now constructs a real realization; the reverse direction is immediate.
+\end{proof}
+
+\begin{proposition}[Coherent order in an attached clique]\label{coherence}
+In a realizable $\mathsf S_2$ profile, consider a clique block attached at a cut vertex $v$. In its positive normalized local gauge with $a_{vi}=1$, order the vertices as $v=0,i_1,\ldots,i_{m-1}$ by strictly decreasing $r_{vi}$. Every triangle has its unique middle in this order, and all almost-principal minors of the local matrix in this order are strictly positive. In particular the order is uniquely determined up to reversal by the triangle middles. If there is a second cut vertex, it is the other extreme.
+\end{proposition}
+\begin{proof}
+The triangle order lemma and \eqref{extreme} imply the middle of $\{v,i,j\}$ is the one of $i,j$ with larger $r_{v\cdot}$, which also proves distinctness. Indeed if $i$ is middle, $r_{vj}<r_{vi}r_{ij}<r_{vi}$. The normalized triangle in this order has $a_{ij}>1$, $a_{ji}<1$ for $v<i<j$. All local entries are positive by the argument of Corollary~\ref{field}.
+
+For $v<i<j<k$, eliminate $i$. The residual entries from $v$ to $j,k$ are $1-a_{ij},1-a_{ik}<0$. After positive row normalization and diagonal similarity fixing the row of $v$ to one, the entire residual clique is positive: its triangle discriminants with $v$ are unchanged and nonnegative. The sign of its original $jk$ entry is consequently the product of the original signs of the $vj,vk$ entries, so it is positive. Thus $a_{jk}-a_{ji}a_{ik}>0$. For a positive realizable triangle, the residual entry between the other vertices after eliminating its middle is negative, and after eliminating an extreme it is positive. This follows directly by writing the residual as a signed almost-principal minor of its TP triangle (Lemma~\ref{triorder}). Hence $i$ is not the middle of $i,j,k$. Eliminating $k$ instead gives $1-a_{ki},1-a_{kj}>0$, and by the same argument $k$ is not the middle. It follows that $j$ is the middle. The remaining triangle discriminants are nonnegative because the local matrix is real. A second cut vertex must be extreme in every triangle containing it, hence it must be last.
+
+For any principal elimination set $S$, induction on its cardinality gives the sign of a surviving off-diagonal residual entry $(i,j)$ as $(-1)^{|S\cap(i,j)|}$, where $(i,j)$ denotes the open interval between the two vertices in either direction. At each step, the current real residual clique is sign-diagonally similar, after positive row scaling, to a positive matrix: normalize any anchor row and use the unchanged nonnegative triangle discriminants (for size two use the positive pair product, and for size one nothing is needed). Every entry in question is nonzero by the strict pair products. Eliminating a vertex $k$ in that gauge changes the residual sign precisely when $k$ is between $i,j$, by the triangle middle rule. Diagonal similarity and positive row scaling commute with the Schur complement on retained indices, so returning to the original gauge gives the stated induction. Finally, the ordering sign in expressing $\det A[S\cup\{i\},S\cup\{j\}]$ by Schur bordering is exactly $(-1)^{|S\cap(i,j)|}$ (moving the two extra indices past $S$). Since $p_S>0$, all these minors are strictly positive.
+\end{proof}
+This does not prove that disjoint minors or higher-dispersion minors are individually positive; in particular no TP conclusion for a general attached clique follows from the proposition alone.
+
+\begin{proposition}[Coherent triangles are not sufficient]\label{k4ob}
+The weights on a four-clique with complements
+\[
+ r_{01}=3/4,\quad r_{02}=1/4,\quad r_{03}=1/20,\quad
+ r_{12}=3/5,\quad r_{13}=9/55,\quad r_{23}=3/5
+\]
+have strictly positive triangle discriminants and coherent middles in the order $0,1,2,3$, yet have no ordinary complex realization.
+\end{proposition}
+\begin{proof}
+For each triple $i<j<k$ direct substitution gives $r_{ik}<r_{ij}r_{jk}$. In the anchor-row normalization at 0, the roots for $a_{12},a_{13},a_{23}$ are respectively $\{6/5,3/2\}$, $\{6/5,45/22\}$ and $\{6/5,5/2\}$, and all pairs of roots are distinct. For the triple 123 the cycle sum is $684/1375$ and the discriminant is $22356/1890625>0$. Thus each triangle has its stated strict middle. The eight choices exhaust any complex realization, because all reverse entries are fixed by their reciprocal products. Write $a=a_{12},b=a_{13},c=a_{23}$. The required cycle-sum residual of 123 is
+\[
+ ac\,r_{13}/b+b\,r_{23}r_{12}/(ca)
+ -(r_{12}r_{13}+r_{12}r_{23}+r_{13}r_{23}-r_{12}r_{13}r_{23}).
+\]
+In the lexicographic branch order the eight residuals are
+\[
+ -3/2750,\quad153/2750,\quad7101/55000,\quad-3/250,
+\]
+\[
+ -3/250,\quad7101/55000,\quad153/2750,\quad-3/2750.
+\]
+None vanishes. No fourth-order determinant test is even needed in this example. In particular all extremality tests on vertices 0 and 3 pass, but the full block test of Theorem~\ref{tk} fails.
+\end{proof}
+
+\section{Scope and further questions}
+Sections 1--5 preserve the previously audited 05A core. Sections \ref{sec:general}--\ref{sec:tk} give the subsequently audited extensions; Corollary~\ref{thm:activation} is a further refinement developed in 06A. For ordinary assignment with at least one admissible weighting the general graph classification remains open here: block graphs are possible, some diamonds are possible, and holes and three-suns are forbidden. For $\mathsf S_2$, Theorem~\ref{maines} is a complete existential graph classification and Theorem~\ref{tk} is a general fixed-weight classification in terms of local clique tests. The latter does not give a closed intrinsic description of all admissible clique weights; Proposition~\ref{k4ob} rules out replacing the local test by triangle checks alone. The field reduction applies only to multiblock components. A TN-P realization at fixed weights is known in the setting of Theorem~\ref{maint3}; its equivalence with real $\mathsf S_2$ realizability for arbitrary clique sizes is not established. The general mixed criterion does not imply automatic propagation of mixed conditions along chains at higher dispersion. Neither the dispersion hierarchy nor its triangular block closure is claimed as new; see \cite{HMS}.
+
+There is a probabilistic interpretation over the reals: \eqref{profile} specifies the unnormalized masses of a binary pairwise Gibbs law. A real realization is a positive-principal-minor $L$-ensemble matrix, with exact-set masses $p_S/\det(I+A)$ and inclusion kernel $A(I+A)^{-1}$. These are standard nonsymmetric DPP constructions \cite{Poinas,Gartrell}; they do not imply an Hermitian kernel. The interaction graph of the mass function must not be identified with the support of an inclusion kernel. Complex algebraic realizations need not give real DPP kernels. Our arguments concern the finite multiplicative profiles and reciprocal minor products, not general determinantal processes, general eigenvalue stability, or all GKK matrices. The restricted two-factor spectral assertion is Corollary~\ref{cor:hpd-spectrum}.
+
+\paragraph{Validation and contribution disclosure.}
+This Research Preview is assembled from AI-generated proofs and separate AI audits, under human supervision. The human role is supervision, selection of research missions and dissemination decisions, not claimed proof authorship or human verification. Exact arithmetic regression programs accompany the audit; the universal statements in this manuscript rely on the written arguments, not on finite searches. No formal certification, human mathematical peer review, or established historical priority is claimed. The 06A extensions were checked in a separate AI audit, with fresh exact regressions; the degenerate-threshold refinement was derived in 06A and locally audited in 07A, as was the spectral strengthening proposed by Coordination 07. No intrinsic clique classification or general TN equivalence is asserted. Nothing has been submitted or published by this session.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{HMS} D. Hershkowitz, V. Mehrmann and H. Schneider, Matrices with sign symmetric diagonal shifts or scalar shifts, \emph{SIAM J. Algebraic Discrete Methods} 8 (1987), 108--122. \href{https://doi.org/10.1137/0608010}{doi:10.1137/0608010}. Definition 2.11, Theorem 6.1.
+\bibitem{HS} O. Holtz and H. Schneider, Open problems on GKK $\tau$-matrices, \emph{Linear Algebra Appl.} 345 (2002), 263--267. \href{https://arxiv.org/abs/math/0109030}{arXiv:math/0109030}.
+\bibitem{GT} K. Griffin and M. J. Tsatsomeros, Principal minors, Part II: The principal minor assignment problem, \emph{Linear Algebra Appl.} 419 (2006), 125--171.
+\bibitem{LS} S. Lin and B. Sturmfels, Polynomial relations among principal minors of a $4\times4$-matrix, \emph{J. Algebra} 322 (2009), 4121--4132. \href{https://arxiv.org/abs/0812.0601}{arXiv:0812.0601}.
+\bibitem{AV} A. Al Ahmadieh and C. Vinzant, Determinantal representations and the image of the principal minor map, \emph{Int. Math. Res. Not.} 2024(10), 8930--8958. \href{https://arxiv.org/abs/2205.05267}{arXiv:2205.05267} (theorem numbering as in v1).
+\bibitem{HO} H. Huang and L. Oeding, Symmetrization of principal minors and cycle-sums, \emph{Linear Multilinear Algebra} 65 (2017), 1194--1219. \href{https://arxiv.org/abs/1510.02515}{arXiv:1510.02515}.
+\bibitem{CGGR} A. Chatterjee, S. Ghosh, R. Gurjar and R. Raj, Characterizing and testing principal minor equivalence of matrices, \href{https://arxiv.org/abs/2410.01961}{arXiv:2410.01961} (2024).
+\bibitem{ACGG} A. Aravind, A. Chatterjee, S. Ghosh, R. Gurjar, R. Raj and C. Saha, Learning read-once determinants and the principal minor assignment problem, \href{https://arxiv.org/abs/2603.04255}{arXiv:2603.04255} (2026).
+\bibitem{FJ} S. M. Fallat and C. R. Johnson, \emph{Totally Nonnegative Matrices}, Princeton University Press, 2011.
+\bibitem{Poinas} A. Poinas, On determinantal point processes with nonsymmetric kernels, \href{https://arxiv.org/abs/2406.03360}{arXiv:2406.03360}, v4 (2026).
+\bibitem{Gartrell} M. Gartrell, V.-E. Brunel, E. Dohmatob and S. Krichene, Learning nonsymmetric determinantal point processes, \emph{Advances in Neural Information Processing Systems} 32 (2019), \href{https://arxiv.org/abs/1905.12962}{arXiv:1905.12962}.
+\end{thebibliography}
+\end{document}
