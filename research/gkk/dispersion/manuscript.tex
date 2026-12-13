@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\title{The dispersal threshold for positive stability in order six\\\large A Hessian-rank criterion for diagonal stability}
+\author{Independent AI-assisted mathematical research\\Human supervision: Nathan Bellavia}
+\date{Research Preview --- 13 December 2026\\Not peer reviewed; priority provisional}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that a complex $P$-matrix of order $2m\ge4$ with nonnegative reciprocal minor products of dispersal at most $m-1$ is positively $D$-stable. A normalized determinant is simultaneously a sum of exponentials and the squared modulus of a complex-valued function. All uncontrolled products contribute only to its constant term. At a hypothetical zero its Hessian would have rank at most two, whereas the principal-minor terms force full rank. In order six an explicit rational counterexample at dispersal one makes the threshold exactly two over both the real and complex fields. Neither eigenvalue monotonicity nor strict positivity of the constrained off-diagonal products is required.
+\end{abstract}
+\section{Setting and historical question}
+For index sets $I,J$ of equal cardinality let $A[I,J]$ denote the submatrix with increasing row and column indices, $a_I=\det A[I,I]$, $a_\varnothing=1$, and $p_{IJ}=\det A[I,J]\det A[J,I]$. Let $S_d(n,\mathbb C)$ consist of matrices $A$ for which every $a_I>0$ is real and $p_{IJ}\in\mathbb R_{\ge0}$ whenever $|I\setminus J|\le d$. Write $S_d(n,\mathbb R)$ for the real subclass. Positive stability means that all eigenvalues have strictly positive real part; positive $D$-stability means this for $DA$ for every positive real diagonal $D$.
+Holtz and Schneider \cite{HS} ask how much dispersal suffices for stability of a $P$-matrix. Complete sign symmetry is sufficient by Carlson \cite{Carlson}. The hierarchy by dispersal predates this work \cite{HMS}. The maximal dispersal in order $n$ is $\lfloor n/2\rfloor$.
+\begin{theorem}\label{main} For every integer $m\ge2$, every $A\in S_{m-1}(2m,\mathbb C)$ is positively $D$-stable.\end{theorem}
+\begin{corollary}\label{sharp} In order six, the least nonnegative integer $d$ for which every matrix in $S_d$ is positively stable, or equivalently positively $D$-stable, is two, over both $\mathbb R$ and $\mathbb C$.\end{corollary}
+\section{A determinant with a full-rank Hessian}
+Set $n=2m$, $x\in\R^n$, $D=\operatorname{diag}(e^{x_1},\ldots,e^{x_n})$, $B=DA$, and $d_I=\prod_{j\in I}e^{x_j}$. Define
+\[
+g(x)=e^{-\sum_j x_j/2}\det(I_n+iB),\qquad \Phi(x)=|g(x)|^2.
+\]
+The expansion $\det(I_n+zB)=\sum_I z^{|I|}d_Ia_I$ has real coefficients, even for complex $A$. Thus $\overline{\det(I_n+iB)}=\det(I_n-iB)$. Multiplication of these factors and Cauchy--Binet on the principal minors of $B^2$ give
+\begin{equation}\label{exp}
+\Phi(x)=\frac{\det(I_n+B^2)}{\det D}=\sum_{|I|=|J|}p_{IJ}e^{v_{IJ}\cdot x},\quad v_{IJ}=\mathbf1_I+\mathbf1_J-\mathbf1.
+\end{equation}
+Here the sum runs over ordered pairs, including the empty pair. The vector $v_{IJ}$ has $2|I\setminus J|$ zero entries. Consequently all products not constrained by membership in $S_{m-1}$ occur at $J=I^c$, $|I|=m$, and their total is a constant. It is real by \eqref{exp}; the individual uncontrolled products need not be real. Every nonconstant term has a real nonnegative coefficient.
+
+For $h\in\R^n$, the diagonal pairs $I=J$ give
+\begin{equation}\label{hess}
+h^T\nabla^2\Phi(x)h\ge \sum_I a_I^2 e^{\varepsilon_I\cdot x}(\varepsilon_I\cdot h)^2,\qquad \varepsilon_I=2\mathbf1_I-\mathbf1.
+\end{equation}
+Opposite cube vertices correspond to $I,I^c$. By the arithmetic--geometric mean inequality, and with $\mu=\min_I a_Ia_{I^c}>0$, the right side is at least
+\[
+\mu\sum_I(\varepsilon_I\cdot h)^2=2^n\mu\|h\|^2.
+\]
+The identity follows by summing signs over the cube: the off-diagonal entries cancel. In particular the real Hessian has rank $n$ everywhere. On the other hand, writing $g=u+iv$ with $u,v$ real, at any zero of $\Phi$ both $u$ and $v$ vanish and
+\[
+\nabla^2\Phi=2\nabla u\nabla u^T+2\nabla v\nabla v^T.
+\]
+This matrix has rank at most two, contrary to $n\ge4$. Hence $\det(I_n+(DA)^2)>0$ for every positive diagonal $D$.
+\section{Excluding crossings of the imaginary axis}
+If $DA$ has an eigenvalue $i\omega$, with $\omega\ne0$, replace $D$ by $D/|\omega|$. Its square then has eigenvalue $-1$, a contradiction. Zero is also excluded by $\det(DA)>0$.
+
+For completeness any complex $P$-matrix admits a positive diagonal scaling with stable spectrum. Induct on its order. In order one the assertion holds. In the induction step scale the leading principal block of order $n-1$ by $D'$ to a stable block $B'$. At $t=0$, the matrix $\operatorname{diag}(D',t)A$ has characteristic polynomial $z\det(zI-B')$, with a simple root at zero. For small positive $t$, continuity of polynomial roots leaves $n-1$ roots in the open right half-plane and a unique root near zero. Real characteristic coefficients force this last root to be real. The other roots have positive product, because the real roots among them are positive and nonreal ones occur in conjugate pairs. The determinant is positive, so the remaining root is positive too. This proves the induction.
+
+The cone of positive diagonals is connected by line segments. Along any such segment the number of roots in the open right half-plane is locally constant, since no root lies on the imaginary axis. Starting at the stable scaling proves Theorem~\ref{main}. Row scaling multiplies $a_I$ by $d_I$ and $p_{IJ}$ by $d_Id_J$, so universal stability and universal $D$-stability of the class are equivalent. No $\tau$ assumption was used; zeros in constrained products were retained throughout.
+\section{Sharpness in order six}
+Let $b=47/48$ and use the real matrix from the earlier Schur investigation (the order-five block, augmented by $[1]$):
+\[
+L=\begin{pmatrix}1&b&b&b&1&0\\0&1&b&b&1&0\\0&0&1&b&1&0\\0&0&0&1&1&0\\47&47&47&47&48&0\\0&0&0&0&0&1\end{pmatrix}.
+\]
+For $S\subseteq[6]$ put $r=|S\cap[4]|$. If $5\notin S$, then $a_S=1$; otherwise $a_S=48^{1-r}$. This follows by eliminating the pivot 48, which leaves a lower triangular block with diagonal $1/48$; index 6 is independent. For distinct $i,j\notin T$, Desnanot--Jacobi gives
+\[
+p_{T+i,T+j}=a_{T+i}a_{T+j}-a_Ta_{T+i+j}.
+\]
+The displayed formulas make this zero unless one of $i,j$ is 5 and the other belongs to $[4]$, in which case it is positive. Thus $L\in S_1(6,\R)$. In contrast $p_{\{1,3\},\{2,5\}}=-103823/2304$.
+
+The principal-minor expansion gives
+\[
+q(z)=\det(zI+L)=(z+1)\{z(z+1)^4+48(z+1/48)^4\}.
+\]
+Its coefficients in descending order are $(1,53,62,113/8,2953/576,110785/110592,1/110592)$. The first column of its Routh array is
+\[
+\begin{gathered}1,\quad53,\quad\frac{26175}{424},\quad\frac{3524271221}{361843200},\\
+-\frac{483868369256449}{389756202872832},\quad
+\frac{53608738010563550401}{53511970692809207808},\quad\frac1{110592}.\end{gathered}
+\]
+All entries are nonzero and there are two sign changes. The Routh criterion gives two roots with positive real part, hence two eigenvalues of $L$ with negative real part. This proves Corollary~\ref{sharp}. This lower example concerns the non-strict hierarchy, not the subclass imposing strict off-diagonal products.
+\section{A principal-minor criterion}
+For disjoint $T,U\subseteq[n]$ with $|U|=2r$, group the terms of \eqref{exp} by $T=I\cap J$, $U=I\triangle J$. The coefficient is
+\begin{align}\label{group}
+b(T,U)&=\sum_{K\subseteq U,\ |K|=r}p_{T\cup K,T\cup(U\setminus K)}\\
+&=(-1)^r\sum_{K\subseteq U}(-1)^{|K|}a_{T\cup K}a_{T\cup(U\setminus K)}.\nonumber
+\end{align}
+Indeed, expanding $\det(I+iB)\det(I-iB)$ directly, the two selected principal sets share $T$ and partition $U$. Their complex multiplier is $(-1)^{r+|K|}$. In odd symmetric-difference size the terms cancel by swapping the factors. Comparing monomials in the diagonal entries gives \eqref{group}.
+\begin{proposition} In even order $n=2m\ge4$, positivity of the principal minors together with $b(T,U)\ge0$ for $0<|U|<n$ even is sufficient for positive $D$-stability.\end{proposition}
+\begin{proof} Use the grouped version of \eqref{exp}; all nonconstant terms have nonnegative coefficients and the cube corners retain their positive principal squares. The same Hessian and homotopy proof applies.\end{proof}
+In order six this gives 240 inequalities with $|U|=2$ and 60 with $|U|=4$, besides principal positivity. The 60 latter inequalities group three unordered reciprocal products each. The sole untested coefficient is
+\[
+C=2\sum_{\{I,I^c\},\ |I|=3}p_{I,I^c}=-\sum_{K\subseteq[6]}(-1)^{|K|}a_Ka_{K^c}.
+\]
+It determines a sum, not individual complementary products. In particular its sign need not be prescribed. The sufficient condition does not assert that every coefficient of $\det(sI+(DA)^2)$ is nonnegative.
+\section{Scope, provenance and validation}
+Johnson and Tesi \cite{JT} already use a related determinant and grouped minor conditions for real matrices. The new step in cycle 07B is the rank contradiction removing the condition on the central coefficient; the general determinant expansion itself is classical. Carlson's theorem applies to complete sign symmetry. The earlier GKK Schur cycle supplies the unstable rational block. Holtz's unstable GKK $\tau$ examples \cite{Holtz} address a related but distinct question. The even-order statement gives a sufficient bound $d=m-1$; it does not establish exactness for every even order. In odd order the highest-dispersal directions are not constant, so the argument does not settle order seven or arbitrary odd orders. The threshold for strict weak sign symmetry is not claimed. A historical and a new exact computational check accompany this manuscript; neither is the proof of the universal theorem. No Lean certificate is claimed. This is a reconstruction of cycle 07B under human supervision, not a claim that all results originated with a single AI model. The bibliographic search is targeted, not a worldwide priority certification.
+\begin{thebibliography}{9}
+\bibitem{HS} O. Holtz and H. Schneider, Open problems on GKK $\tau$-matrices, Linear Algebra Appl. 345 (2002), 263--267, Problem 2. \url{https://arxiv.org/abs/math/0109030}.
+\bibitem{Carlson} D. Carlson, A class of positive stable matrices, J. Res. Natl. Bur. Stand. B 78B (1974), 1--2.
+\bibitem{HMS} D. Hershkowitz, V. Mehrmann and H. Schneider, Matrices with sign symmetric diagonal shifts or scalar shifts, SIAM J. Algebraic Discrete Methods 8 (1987), 108--122.
+\bibitem{JT} R. Johnson and A. Tesi, On the D-stability problem for real matrices, Boll. Unione Mat. Ital. (8) 2-B (1999), 299--310, Section 2 (especially Proposition 2.3 and Theorem 2.9).
+\bibitem{Holtz} O. Holtz, Not all GKK $\tau$-matrices are stable, Linear Algebra Appl. 291 (1999), 235--244.
+\end{thebibliography}
+\end{document}

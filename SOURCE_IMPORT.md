@@ -17,3 +17,7 @@ The Git blob SHA of each listed original text was compared with the materialized
 | research/merino-welsh/audit_MerinoWelsh.cpp | 31c20a10d5d0e27c2038661e630f84d04f7e16ea |
 
 This is exact source identity, not proof validation. The separate binary archives have not been imported. 
+
+## December 13 integration update
+
+The Q44 source listed above is a historical record only: its active-tree file has been removed. Older commits may still contain it. The seven added scientific payloads are listed in SHA256SUMS; their original Git blob identities were independently matched before integration. No binary manuscript is represented as transferred.

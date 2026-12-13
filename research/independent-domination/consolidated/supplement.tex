@@ -1,0 +1,260 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Independent domination: supplementary family proofs and reproduction notes},
+  pdfauthor={Independent AI-assisted mathematical research; human supervision: Nathan Bellavia},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Independent domination: supplementary family proofs and
+reproduction notes}
+\author{Independent AI-assisted mathematical research; human
+supervision: Nathan Bellavia}
+\date{Research Preview --- 13 December 2026}
+
+\begin{document}
+\maketitle
+
+The notation is that of the companion manuscript. AU is Theorem 7; LM is
+the matching construction in Section 4; BR is Lemma 6. RP denotes a
+fixed independent reservoir whose subsets reproduce every desired
+exterior neighborhood exactly. The degree penalty of a perfect matching
+is the sum over its boundary-boundary edges of the smaller exterior
+degree minus one, truncated below at zero. The following complete family
+arguments are adapted from the cycle-5 proof record; they do not prove a
+global quadratic lower bound. References to historical logs denote
+earlier experiments, not additional fresh runs.
+
+\subsection{1. AU-family: a linear construction without any fixed
+reservoir}\label{au-family-a-linear-construction-without-any-fixed-reservoir}
+
+For integers h,t\textgreater=1, let W contain a core path v-u-w-z, and h
+sets of three matching pairs (a\_\{j,i\},b\_\{j,i\}), i=1,2,3. Add all
+matching edges a\_\{j,i\}b\_\{j,i\}, all va\_\{j,i\}, and all
+zb\_\{j,i\}, no further edges in W. u,z,a are on one bipartition side,
+v,w,b on the other. The exterior for gadget j comprises four disjoint
+groups P\_j,Q\_j,R\_j,S\_j of t vertices each. Every vertex of P\_j is
+adjacent to a\_\{j,1\},a\_\{j,2\},a\_\{j,3\}; every vertex of Q\_j to
+a\_\{j,3\}; every vertex of R\_j to b\_\{j,1\},b\_\{j,3\}; every vertex
+of S\_j to b\_\{j,2\},b\_\{j,3\}. Add complete bipartite edges
+P\_j--R\_j and Q\_j--S\_j, no other exterior edges. These ensure no leaf
+and degeneracy at least t. G is connected and bipartite. W has 6h+4
+vertices; all four core vertices are interior. The perfect matching M
+consists of uv,wz and the 3h boundary pairs. Define F as M union the
+stars of u,v,z. In fact F=E(H), so \textbar F\textbar=9h+3.
+
+Suppress gadget index. Exterior neighborhoods of a1,a2 are P, a3 is P
+union Q; of b1,b2,b3 are R,S,R union S respectively. Thus any union on
+the a-side is empty, P, or P union Q; on the b-side it is empty, R, S,
+or R union S. The following table gives independent representatives for
+every pair of unions. Rows and columns label desired unions, not
+selected vertex sets.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+& empty & R & S & R union S \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+empty & empty & b1 & b2 & b3 \\
+P & a1 & a2,b1 & a1,b2 & a1,b3 \\
+P union Q & a3 & a3,b1 & a3,b2 & a3,b1,b2 \\
+\end{longtable}
+
+Every entry is independent since the boundary graph is just three
+matching edges. Across gadgets these representatives are independent;
+core vertices are omitted and have no exterior neighbors. Hence AU holds
+for every T, even arbitrary (not just H-F independent) T. LM gives
+strict increase of i under F. The proof works for all h,t, regardless of
+the exterior graph provided crossing neighborhoods are preserved and the
+indicated W is unchanged.
+
+There is no fixed independent exterior reservoir R0. To represent the
+exact neighborhood R\_j of b\_\{j,1\}, R0 must contain b\_\{j,1\}; no
+other nonempty exterior neighborhood is a subset of R\_j. Similarly R0
+must contain b\_\{j,2\}. To represent P\_j, R0 must contain at least one
+of a\_\{j,1\},a\_\{j,2\}. Either conflicts with the corresponding b in
+R0. Empty-neighborhood core vertices cannot help and other gadgets'
+groups are disjoint. This proves nonexistence, not just failure of one
+reservoir candidate.
+
+For this M the old degree penalty is
+p=h{[}(t-1)+(t-1)+(2t-1){]}=h(4t-3). For any perfect matching of H, at
+most one boundary pair can be replaced by matches to v and z: every a
+has only its paired b and v as internal neighbors, every b only its a
+and z. Thus at least 3h-1 boundary pairs remain and every perfect
+matching has p\textgreater=(3h-1)(t-1). In contrast eta=0 for every S by
+AU. For t=h, Delta=3h+1 (the two high-degree core vertices attain it;
+all other degrees are \textless=3h+1), n=4+6h+4h\^{}2, degeneracy
+\textgreater=h, and \textbar F\textbar=3Delta. Therefore
+
+\begin{verbatim}
+sd_i(G_{h,h}) <= 3 Delta,    
+p(W,M')=Omega(Delta^2) for every perfect matching M',
+\end{verbatim}
+
+while no RP reservoir exists. This is a new separation between adaptive
+repair and RP, not merely between BR and the degree bound. These graphs
+have twins and quadrilaterals, and are not regular. No claim is made
+that AU solves the large-girth case. Small exact tests and structural
+checks through h=t=16 are in logs/adaptive.json.
+
+\subsection{2. HB --- a quadratic obstruction to keeping the exterior
+fixed, even with exact local
+optimization}\label{hb-a-quadratic-obstruction-to-keeping-the-exterior-fixed-even-with-exact-local-optimization}
+
+\textbf{Theorem HB.} Let d\textgreater=3, G be a d-regular graph with
+girth \textgreater=16, and choose a path v-u-w-z. There is a region W of
+size 6d-4, an LM construction using 6d-5 subdivisions, and an
+independent exterior selection U from an IDS of G\_F for which
+
+\begin{verbatim}
+s=3d-4, b=s, eta=s(d-2),
+j_F^=(U)-|U|=2s+3,
+j_G(U)-|U|=s(d-1)+2.
+\end{verbatim}
+
+Thus j\_G(U)-j\_F\^{}=(U)=s(d-3)-1\textgreater0 for d\textgreater=4. The
+difference is quadratic in d.~In particular even exact reoptimization
+cannot always repair an IDS that is minimum for its fixed exterior,
+while retaining that exterior. This is NOT a counterexample to the
+universal linear bound, nor a proof that a globally minimum IDS of G\_F
+ever has this trace.
+
+Construction. Take C=\{u,v,z\}. For every neighbor a of a center outside
+the path choose one further neighbor b\_a of a distinct from its center.
+Put these s=(d-2)+(d-1)+(d-1)=3d-4 pairs (a,b\_a) into W, along with the
+four path vertices. A ball of radius 7 about u induces a tree because
+girth\textgreater=16 (any extra edge in a BFS tree would give a cycle of
+length \textless=15). All described vertices are distinct, W is an
+induced tree contained in radius 4, every center is interior. The only
+other core vertex w has internal degree 2. Each a has internal degree 2,
+each b\_a internal degree 1. M is uv,wz plus the s branch-pair edges.
+F=M union stars(C)=E(H), so
+\textbar F\textbar=\textbar W\textbar-1=2s+3=6d-5. The LM estimate
+m+3(d-1)=6d-5 also gives the same number here.
+
+Select all a,b\_a,w,z and x\_uv, leaving u,v unselected. This set is
+independent in H\_F and dominates all of H\_F. For every q in D0=N\_G(W)
+minus W, let its unique parent t be in W. Every such parent belongs to
+the selected set (u,v,z are interior, so only branch vertices and w have
+demands). For every p in N(q)\{t\}, select one neighbor r of p distinct
+from q. The radius-7 tree property ensures all chosen r vertices are
+distinct and mutually nonadjacent, at distance 3 from W, and do not
+touch the initial local selections. In particular none is a q or
+p.~Extend the combined independent set to a maximal independent set S of
+G\_F. No q can be selected because its parent t is selected. No p can be
+selected because its designated r is selected. No additional local
+vertex can be selected because all were dominated by the initial local
+set. Set U=S intersect O. Each q has no neighbor in U, hence D0 subset
+D. Conversely any exterior vertex not dominated by U has a selected
+original neighbor in W, hence D subset D0. So D=D0, B=W intersect N(U)
+is empty. This construction works in every graph with the stated girth,
+irrespective of how the remaining exterior is completed.
+
+Loads are ell(a)=d-2, ell(b\_a)=d-1, ell(w)=d-2, all other core loads
+zero. Thus P consists of all branch pairs and w. H{[}P{]} consists of
+the s disjoint branch-pair edges and isolated w. Theorem 8 gives
+eta=s(d-2); b=s (w,z is not a boundary-conflict edge since z is
+interior). For fixed exterior U, Theorem 9 (second formula) forces every
+branch vertex and w. These give 2s+1 selections; the vertex z, which is
+full, must be selected because w is selected and its other incident
+subdivision vertices meet selected branch a's. The pair u,v requires at
+least one more selection in their closed neighborhoods: no subdivision
+on a branch at either can be selected since the branch endpoint is
+selected, x\_uw is forbidden by w, and x\_uv or the original endpoints
+must supply domination. The initial local set attains 2s+3. This proves
+fixed-exterior optimality, not global optimality.
+
+For Theorem 9 (first formula), each branch contributes at least d-1 to
+\textbar A\textbar+sum loads of unselected vertices: choose b\_a (cost
+1+d-2=d-1), or a (cost d), or neither (cost 2d-3). Both impossible by
+independence. For d\textgreater=3 equality for a branch forces b\_a
+selected. w contributes at least 1 (selected costs 1, unselected costs
+d-2\textgreater=1). If these are all contributions, all b\_a are
+selected and no u,v,z is selected. If w is selected, v is not dominated;
+if w unselected, core vertices are not dominated. Hence at least one
+additional unit is necessary. It is attainable by taking every b\_a, w
+and v as A; all unselected demand vertices are then added. This gives
+s(d-1)+2 and proves HB. All statements apply to bipartite regular G as a
+special case. For any d there exist finite bipartite d-regular graphs of
+arbitrarily large girth; to avoid relying on any external existence
+theorem, one elementary construction is included below.
+
+\textbf{Existence note.} Label edges of the infinite d-regular tree by d
+involutive generator labels, one incident edge of each label at every
+vertex, using reduced words in d involutions. In a finite rooted ball of
+radius L, each label induces disjoint transpositions along edges of that
+label; extend to a permutation fixing any unmatched boundary vertices. A
+nonempty reduced word of length \textless=L moves the root to its
+corresponding nonempty reduced word, hence is not the identity
+permutation. In the finite group generated by these permutations
+together with their common parity bit 1 in the product with Z/2, the
+Cayley graph is connected, simple, bipartite, d-regular, and has no
+cycle of length \textless=L (a simple cycle gives a nonempty reduced
+word equal to identity). This establishes nonvacuity for all d, with no
+claim of efficient order. The finite computations in logs/tree.json
+instead use explicitly truncated tree neighborhoods whose farthest
+vertices are leaves; they verify the local trace and DP exactly, not
+global regularity. The regular extension is proved above, not simulated.
+
+\end{document}

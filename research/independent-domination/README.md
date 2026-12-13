@@ -1,9 +1,5 @@
-# Independent domination subdivision — work in progress
+# Independent domination
 
-**Research candidate — 1 Dec 2026; not peer reviewed.**
+[Consolidated Research Preview](consolidated/README.md) — manuscript and supplementary proof sources available, 13 December 2026. Existing cycle-5 notes remain historical; the consolidated source supersedes them for the current editorial presentation.
 
-Separate from domination polynomials. Quadratic upper bounds, local equality certificates, adaptive repair and simultaneous exchanges. Universal linear bound sd_i(G)<=C Delta remains open. Advanced written proofs without standalone final PDF. No Lean.
-
-Original research materials located: domination_cycle5(2).zip; independent_domination_cycle5_local_audit(1).zip.
-
-This is a catalogue entry. Original binary import is pending; only files actually present in this folder are available here. Historical verification records are not fresh runs. No priority claim or new licence is asserted.
+The universal linear subdivision bound remains open. Adaptive repair obstructions are not unconditional quadratic lower bounds. Not peer reviewed.

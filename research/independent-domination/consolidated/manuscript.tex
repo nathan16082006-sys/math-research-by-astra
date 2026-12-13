@@ -1,0 +1,440 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=27mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{amsmath,amssymb,microtype}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Independent domination under edge subdivision: quadratic bounds and adaptive boundary repair},
+  pdfauthor={Independent AI-assisted mathematical research; human supervision: Nathan Bellavia},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Independent domination under edge subdivision: quadratic bounds
+and adaptive boundary repair}
+\author{Independent AI-assisted mathematical research; human
+supervision: Nathan Bellavia}
+\date{Research Preview --- 13 December 2026; not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+We consolidate a sequence of candidate advances on the independent
+domination subdivision number. For connected graphs of order at least
+three and maximum degree \(\Delta\), we prove the order-independent
+bound \(2\Delta^2-4\Delta+3\) and a linear bound in \(\Delta\) for
+bounded degeneracy. A separate local repair method expresses the
+exterior repair cost in terms of actual boundary demands, and in
+sufficiently large girth reduces it to weighted vertex cover. Explicit
+constructions distinguish adaptive repair from fixed reservoirs, and
+show that fixing the exterior can incur a quadratic loss. The universal
+linear bound remains open. All general proofs are written mathematical
+arguments; the finite checks are not formal certification.
+
+\section{1. Definitions and
+background}\label{definitions-and-background}
+
+All graphs are finite, simple and undirected. An independent dominating
+set (IDS) is an independent set whose closed neighborhood is the whole
+graph. Let \(i(G)\) denote its minimum size, with \(i(\varnothing)=0\).
+For \(F\subseteq E(G)\), let \(G_F\) subdivide each edge of \(F\) once,
+with new vertex \(x_e\). For connected \(G\) of order at least three,
+\(sd_i(G)\) is the least \(|F|\) such that \(i(G_F)>i(G)\). The maximum
+degree is \(\Delta\ge2\). A support is a nonleaf with a leaf neighbor; a
+bare vertex is a nonleaf without one. Babikir et al.~{[}1, Problem 1{]}
+ask for a universal linear bound in maximum degree. Their bound
+\(sd_i(G)\le\Delta i(G)\) is complementary to the order-independent
+bound below. Their lower examples show that any universal linear
+constant must be at least three, and their tree bound is
+\(sd_i(T)\le3\).
+
+For arbitrary \(F\), put \(R=E(G)\setminus F\) and
+\(A_F(T)=\{uv\in F:u,v\notin T\}\). Then \(i(G_F)\) equals the minimum
+of \(|T|+|A_F(T)|\) over \(T\) independent in \((V,R)\) satisfying
+\(N_{(V,R)}[T]\cup\bigcup_{e\in A_F(T)}e=V\). Indeed
+\(T\cup\{x_e:e\in A_F(T)\}\) is exactly the IDS of \(G_F\) with original
+selection \(T\), whenever these conditions hold. This reformulation
+underlies the finite checks.
+
+\section{2. Equality in full-star
+repair}\label{equality-in-full-star-repair}
+
+\textbf{Lemma 1.} Suppose \(F\) is a union of complete stars, and \(C\)
+is the set of all fully subdivided vertices. For an IDS \(S\) of \(G_F\)
+with \(|S|\le i(G)\) write \(T=S\cap V(G)\), \(A=\{e\in F:x_e\in S\}\)
+and \(U=V(G)\setminus N_G[T]\). Then \(|S|=i(G)\), \(T\) is independent
+in \(G\), every edge of \(A\) meets \(U\), and no vertex of \(U\) is
+incident with two edges of \(A\). In particular every vertex of
+\(F\)-degree at least two belongs to \(N_G[T]\); every \(F\)-edge with
+both endpoints of \(F\)-degree at least two has exactly one endpoint in
+\(T\). A support with a subdivided pendant edge is not in \(T\).
+
+\emph{Proof.} The subdivision vertex is selected exactly when neither
+endpoint is in \(T\). Moreover \(T\setminus C\) is independent in \(G\).
+Extend it to a maximal independent subset \(R\) of \(T\) in \(G\). Every
+removed vertex is in \(C\) and cannot have dominated an original vertex
+along an unmodified edge. All vertices of \(T\) are dominated by
+maximality, and the original vertices not yet dominated by \(R\) must be
+incident to edges of \(A\). Process \(A\) in any order, adding an
+undominated endpoint when one exists. Each addition is independent of
+the current selection and dominates both endpoints. The resulting IDS
+has size at most \(|R|+|A|\le|S|\), strictly less if \(T\) was not
+independent. Hence equality holds and repair may start from \(T\). If an
+edge of \(A\) has both endpoints dominated, process it first to save one
+selection. If two edges meet in an undominated vertex, process them
+first and add that vertex to save one. Both savings contradict
+minimality. A vertex of \(U\) has all its incident \(F\)-edges in \(A\),
+so its \(F\)-degree is at most one. For a subdivided edge with both
+endpoints of \(F\)-degree at least two, neither both in \(T\) nor both
+out of \(T\) is possible. Finally if the support of a subdivided pendant
+edge is selected, domination forces the original leaf to be selected
+too, contrary to independence in \(G\). \(\square\)
+
+A useful joint refinement is that for every repaired minimum IDS
+\(I=T\cup P\), where \(P\) consists of added endpoints, every vertex
+outside \(I\) has a neighbor in \(I\setminus(T\cap C)\). In fact it was
+dominated in \(G_F\) either by a selected original along an unmodified
+edge (not a full center), or by a selected subdivision whose added
+endpoint belongs to \(P\). This is a simultaneous statement, not an
+inference from individual absence of private neighbors.
+
+\textbf{Lemma 2.} In the equality situation, a full bare vertex \(v\)
+with at most one non-full neighbor belongs to \(T\).
+
+\emph{Proof.} Otherwise some selected subdivision \(x_{vw}\) dominates
+\(v\) in \(G_F\). Since \(v\) has \(F\)-degree at least two,
+\(v\notin U\), so \(w\in U\) and \(d_F(w)=1\). As \(w\) is not a leaf,
+it is the only non-full neighbor of \(v\). Every other neighbor is a
+full nonleaf and thus is in \(T\) by Lemma 1. Process \(vw\) first;
+repair adds \(w\). The resulting minimum IDS \(I\) contains all of
+\(N(v)\), with precisely \(w\) added during repair. Replace \(N(v)\) by
+\(v\). Outside \(N[v]\) no unmodified-edge dominator is lost (all
+removed original selections are full), and no added endpoint is lost
+except \(w\), assigned to \(vw\). Hence domination and independence
+remain and the size decreases by \(d(v)-1>0\), impossible. \(\square\)
+
+\section{3. Universal and structural
+bounds}\label{universal-and-structural-bounds}
+
+\textbf{Theorem 3.} For every connected graph \(G\) of order at least
+three,
+
+\[
+ sd_i(G)\le 2\Delta^2-4\Delta+3.
+\]
+
+If \(G\) contains an odd cycle of length \(g\), then
+\(sd_i(G)\le g(\Delta-1)\). For a triangle-free graph with a bare-bare
+edge \(uv\), the more precise bound is \((\Delta-1)(d(u)+d(v)-2)+1\).
+
+\emph{Proof.} For the odd cycle take the union of the full stars of its
+vertices. Under the equality assumptions of Lemma 1, each cycle edge has
+exactly one selected endpoint, impossible on an odd cycle. The star
+union costs at most \(g\Delta-g\). For the triangle-free bare-bare edge
+choose \(a\in N(u)\setminus\{v\}\) and \(b\in N(v)\setminus\{u\}\). They
+are distinct by triangle-freeness. Take the union of stars at
+\(C_0=(N(u)\cup N(v))\setminus\{a,b\}\). Both \(u,v\) are full and have
+at most one non-full neighbor. Lemma 2 forces both into \(T\),
+impossible. The union has at most \((\Delta-1)(d(u)+d(v)-2)+1\) edges,
+since at least \(d(u)+d(v)-3\) edges are internal to the centers.
+
+If \(\Delta=2\), paths and cycles have \(i(G)=\lceil |V(G)|/3\rceil\):
+the lower bound is the closed-neighborhood size bound and the upper
+bound follows by selecting vertices with gaps two or three on cycles and
+gaps three with appropriate terminal choices on paths. Subdividing at
+most three distinct edges reaches the next value (for the three-vertex
+path only one is required). Assume now \(\Delta\ge3\). A triangle is
+covered by the odd-cycle argument. Otherwise the induced graph on
+nonleaves is connected. If it has just one vertex, \(G\) is a star and
+one subdivision destroys its universal vertex. If two supports are
+adjacent, subdivide all edges at one and a pendant edge at the other;
+both supports are outside \(T\) and have \(F\)-degree at least two,
+contradicting Lemma 1. Cost at most \(\Delta+1\). A bare-bare edge is
+covered above.
+
+In the remaining case every nonleaf edge joins a support and a bare
+vertex. Choose a bare vertex \(b\); subdivide its star and one pendant
+edge at each neighbor. Those supports are outside \(T\), and Lemma 1
+forces \(b\in T\). Every selected subdivision vertex is consequently on
+a pendant edge. Replace each by its original leaf, yielding a minimum
+IDS \(I\) of \(G\) (the replacements dominate both endpoints, and do not
+conflict). Choose a neighbor \(a\) of \(b\). Replace \(I\cap N(a)\) by
+\(a\). The removed vertices include \(b\) and a leaf of \(a\). Every
+removed nonleaf is bare, so its other neighbors are supports; each of
+those was outside \(I\) and retains its own selected leaf. All removed
+leaves are dominated by \(a\). Thus the new set is an IDS of smaller
+size, contradiction. Cost at most \(2\Delta\). For \(\Delta\ge3\) each
+of the listed costs is bounded by the stated quadratic. \(\square\)
+
+\textbf{Lemma 4.} For a support \(a\),
+\(sd_i(G)\le1+\sum_{w\in N(a),\,d(w)\ge2}d(w)\).
+
+\emph{Proof.} The star case was handled above. Otherwise subdivide the
+stars of all nonleaf neighbors \(W\) and one pendant edge at \(a\). The
+support is not in \(T\) and every \(w\in W\) is in \(T\) by Lemma 1. In
+a repaired minimum IDS \(I\), all leaves of \(a\) are selected and
+\(N(a)\subseteq I\). Replace \(N(a)\) by \(a\). The joint refinement of
+Lemma 1 ensures every outside vertex has a dominator not among the
+removed full centers \(W\); removed leaves cannot dominate vertices
+outside \(N[a]\). The replacement is an IDS of smaller size. \(\square\)
+
+\textbf{Theorem 5.} If \(k\) is the degeneracy of \(G\), then
+
+\[
+ sd_i(G)\le (3k-1)\Delta-k^2-k+1.
+\]
+
+In particular for triangle-free planar graphs of maximum degree at least
+three this gives \(8\Delta-11\).
+
+\emph{Proof.} If \(k=\Delta\) use Theorem 3. Otherwise in the induced
+subgraph of vertices of degree greater than \(k\), choose \(v\) with at
+most \(k\) neighbors there. Let \(h\) count these neighbors; some
+neighbor \(u\) has degree at most \(k\). If \(v\) is a support, Lemma 4
+gives at most \(1+h\Delta+(d(v)-1-h)k\le2k\Delta-k^2-k+1\). If \(u\) is
+a support the cost is at most \(1+(k-1)\Delta\). Otherwise both are bare
+(if \(u\) is a leaf then \(v\) is a support). Subdivide stars at
+\(N(u)\cup N(v)\). Lemma 2 forces both selected, a contradiction.
+Subtracting at least \(d(u)+d(v)-1\) internal edges from the sum of
+degrees bounds the cost by
+
+\[
+ h(\Delta-k)+(k-1)d(v)+(\Delta-1)d(u)+1
+ \le (3k-1)\Delta-k^2-k+1.
+\]
+
+Triangle-free planar graphs are 3-degenerate, and the displayed bound is
+increasing in \(k\le\Delta\). \(\square\)
+
+\section{4. Adaptive repair and a local matching
+construction}\label{adaptive-repair-and-a-local-matching-construction}
+
+Let \(W\subseteq V(G)\), \(H=G[W]\), \(O=V(G)\setminus W\), and
+\(F\subseteq E(H)\). For any IDS \(S\) of \(G_F\), put \(U=S\cap O\),
+\(T=S\cap W\), and \(D=O\setminus N_G[U]\). All members of \(D\) have a
+neighbor in \(T\), since crossing edges are unchanged. For independent
+\(A\subseteq W\) avoiding neighbors of \(U\), define
+\(Q_A=O\setminus N_G[U\cup A]\) and \(\eta(W,U)=\min_A i(G[Q_A])\).
+
+\textbf{Lemma 6 (boundary repair).} \(i(G)\le |U|+\alpha(H)+\eta(W,U)\).
+
+\emph{Proof.} Choose an optimizing \(A\) and an IDS \(B\) of \(G[Q_A]\)
+of minimum size. Extend \(A\) maximally within \(W\) while avoiding
+neighbors of \(U\cup B\). The resulting selection together with
+\(U\cup B\) is independent and dominates both \(O\) and \(W\). Its part
+in \(W\) has at most \(\alpha(H)\) vertices. \(\square\)
+
+Suppose \(H\) has a perfect matching \(M\) containing distinct edges
+\(uv,wz\), with \(uw\in E(H)\) and \(u,v,z\) interior (all their
+neighbors lie in \(W\)). Subdivide
+\(F=M\cup\bigcup_{c\in\{u,v,z\}}E(c)\), where \(E(c)\) denotes the full
+star. Put \(m=|M|\). Let \(b\) count matching edges with two selected
+original endpoints, both on the boundary of \(W\). The \(m\) disjoint
+matching triples in \(G_F\) require at least \(m+b\) selections: each
+subdivision vertex must be dominated and every counted boundary-conflict
+triple has two selections. If equality holds, the triples \(uv\) and
+\(wz\) each have precisely one selection and no other subdivision vertex
+is selected. The two full endpoints \(u,v\) force \(x_{uv}\) selected,
+so \(x_{uw}\) requires \(w\) selected. Then \(z\) is undominated, a
+contradiction. Thus
+
+\[
+|S|-|U|\ge m+b+1,\qquad |S|-i(G)\ge 1+b-\eta(W,U),
+\]
+
+since \(\alpha(H)\le m\). The subdivision costs at most
+\(m+3(\Delta-1)\). In particular \(\eta\le b\) on the relevant traces
+suffices for strict increase. This condition is not necessary.
+
+\textbf{Theorem 7 (adaptive representation).} If for every independent
+\(T\subseteq W\) in \(H-F\) there exists independent \(A\subseteq W\) in
+\(H\) with \(N_G(T)\cap O=N_G(A)\cap O\), then \(\eta=0\) on every
+feasible exterior trace. Indeed such an \(A\) avoids neighbors of \(U\)
+and dominates \(D\). This is weaker than requiring all representatives
+to lie in a single fixed independent reservoir.
+
+\section{5. Exact boundary trace in large
+girth}\label{exact-boundary-trace-in-large-girth}
+
+\textbf{Theorem 8.} Assume \(D\) is independent and every \(q\in D\) has
+precisely one neighbor \(\pi(q)\) in \(W\). Write
+\(\ell(v)=|\pi^{-1}(v)|\) and \(P=\{v:\ell(v)>0\}\). Then
+
+\[
+\eta(W,U)=\min_{K\text{ vertex cover of }H[P]}\sum_{v\in K}\ell(v).
+\]
+
+\emph{Proof.} \(P\subseteq T\) and it avoids neighbors of \(U\). For any
+admissible \(A\), \(Q_A\) is independent and has size
+\(\sum_{v\notin A}\ell(v)\). Every independent subset of \(P\) is
+admissible and every admissible \(A\) intersects \(P\) independently.
+Complements of independent subsets of \(P\) are exactly the vertex
+covers of \(H[P]\). \(\square\)
+
+If \(H\) is connected of diameter \(h_0\) and \(G\) has girth greater
+than \(h_0+3\), the assumptions hold: two parents of a demand would
+create a cycle of length at most \(h_0+2\), and adjacent demands a cycle
+of length at most \(h_0+3\). In the matching construction, positive-load
+vertices are never interior centers and \(P\subseteq T\). Consequently
+\(H[P]\) is a subgraph of \(M\), and
+\(\eta=\sum_{uv\in M}\min(\ell(u),\ell(v))\). These are actual loads,
+not the total number of neighbors outside \(W\).
+
+\textbf{Theorem 9 (conditional optima).} Under Theorem 8, write
+\(B=W\cap N_G(U)\). Let \(j_G(U)\) minimize the size of an IDS of \(G\)
+containing \(U\), and \(j_F^=(U)\) minimize the size of an IDS of
+\(G_F\) having exterior exactly \(U\). Then
+
+\[
+ j_G(U)=|U|+\min_A\left(|A|+\sum_{v\notin A}\ell(v)\right),
+\]
+
+where \(A\subseteq W\setminus B\) is independent and
+\(W\setminus(B\cup P)\subseteq N_H[A]\). Also
+
+\[
+ j_F^=(U)=|U|+\min_Z|Z|,
+\]
+
+where \(Z\subseteq V(H_F)\) is independent, contains \(P\), avoids
+\(B\), and dominates \(V(H_F)\setminus B\) internally.
+
+\emph{Proof.} For the first optimum, fix \(A=I\cap W\). The additional
+exterior selections of an IDS containing \(U\) must be exactly \(Q_A\):
+every extra selection lies there by independence, and all its vertices
+must be selected because it is independent and cannot be dominated by
+\(U\cup A\). Vertices of \(B\) are dominated by \(U\), and unselected
+positive-load vertices by their demands in \(Q_A\). The other vertices
+of \(W\) must be dominated by \(A\). Conversely these conditions
+suffice. For the second optimum, no additional exterior selections are
+permitted, so every demand must be covered by its unique parent, forcing
+\(P\); the remaining conditions are exactly independence and domination.
+\(\square\)
+
+For a tree \(H\) the two minima can be calculated by a two-bit dynamic
+program: for each rooted vertex, record whether its parent and itself
+are selected, forbid adjacent selections and prescribed forbidden
+vertices, require a selected parent, self or child for vertices
+requiring domination, and minimize the sum of child costs. For the first
+formula weights are \(1-\ell(v)\) plus the constant total load; for the
+second they are one on \(H_F\). Tracking whether any child is selected
+suffices, so the recurrence is linear in tree size. A strict comparison
+\(j_G(U)<j_F^=(U)\) for a trace of a globally minimum IDS of \(G_F\)
+proves an increase; a trace of an arbitrary IDS does not suffice.
+
+\section{6. Limits of repair}\label{limits-of-repair}
+
+The supplementary proofs specify two families separating the methods.
+The first is a bipartite graph with parameter \(h\ge1\), maximum degree
+\(3h+1\) and degeneracy at least \(h\), where the adaptive
+representation gives at most \(3\Delta\) subdivisions, no fixed
+independent exterior reservoir exists, and the degree-based matching
+penalty is quadratic for every perfect matching of the chosen region.
+The second uses a \(d\)-regular graph of girth at least 16, \(d\ge3\).
+Its region contains a core path \(v-u-w-z\) and \(s=3d-4\) pendant
+two-vertex branches attached to the centers \(u,v,z\); each such center
+is interior. All internal edges are subdivided. There is a feasible
+exterior selection \(U\) with \(b=s\) and \(\eta=s(d-2)\), with exact
+conditional optima
+
+\[
+ j_F^=(U)-|U|=2s+3,\qquad j_G(U)-|U|=s(d-1)+2.
+\]
+
+For \(d\ge4\) their difference is positive of quadratic size. The
+complete construction, its exterior extension and the optimization
+argument are given in the supplement (Sections 1 and 2). Neither this
+obstruction nor the absence of a fixed reservoir proves a lower bound of
+quadratic order on \(sd_i(G)\). In particular, these traces are not
+asserted to occur in globally minimum IDSs of the subdivided graph.
+
+\section{7. Simultaneous exchanges}\label{simultaneous-exchanges}
+
+For a minimum IDS \(I\) and independent \(Y\subseteq V(G)\setminus I\),
+put \(T=N(Y)\cap I\), \(Q=V(G)\setminus N[(I\setminus T)\cup Y]\). The
+union \((I\setminus T)\cup Y\) is independent; adding a minimum IDS of
+\(G[Q]\) completes it. Minimality therefore implies
+\(i(G[Q])\ge |T|-|Y|\), and in particular \(|Q|\ge |T|-|Y|\). This is a
+joint budget rather than an assumption that individual exchanges can be
+combined.
+
+If \(G\) is bipartite with sides \(L,R\) and \(T\subseteq I\cap R\), let
+\(C_I(T)=\{z\in L\setminus I:N(z)\cap I\subseteq T\}\). All unselected
+left vertices retain a selected neighbor or enter the set; a removed
+right vertex must have a neighbor in \(C_I(T)\) unless it is
+undominated, in which case retain that right vertex. Thus for
+\((I\setminus T)\cup C_I(T)\) to be an IDS it suffices to require
+\(T\subseteq N(C_I(T))\). Under this condition minimality yields
+\(|C_I(T)|\ge|T|\). In general the exact exchange may retain the
+undominated members of \(T\), giving the weaker inequality
+\(|C_I(T)|\ge |T\cap N(C_I(T))|\). We explicitly state this condition
+rather than presuppose compatibility of distinct minimum sets.
+
+\section{8. Status}\label{status}
+
+The quadratic bound, odd-cycle bound, degeneracy bound and adaptive
+formulas above have been reconstructed from the successive cycles. The
+accompanying supplement supplies the family proofs and finite trace
+checks. Prior audit cycles also studied local oriented trace blockers
+and fixed-reservoir obstructions; these are not necessary for the stated
+theorems and their full A1--A5/B1--B3 chain has not been independently
+reconstructed here. No Lean certificate is claimed. The main question, a
+universal \(C\Delta\) bound, remains open. Priority of the specific
+improvements is provisional; the bound of Babikir et al.~is prior work.
+
+\section{Reference}\label{reference}
+
+{[}1{]} A. Babikir, M. Dettlaff, M. A. Henning and M. Lemańska,
+\emph{Independent Domination Subdivision in Graphs}, Graphs and
+Combinatorics 37 (2021), 691--709, Theorem 2.1 and Problem 1. DOI:
+10.1007/s00373-020-02269-3. See the accompanying priority register for
+the source and scope of comparison.
+
+\end{document}
