@@ -1,0 +1,2866 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.88in,a4paper]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{booktabs,longtable,array}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{182638}
+\definecolor{rulegray}{HTML}{B6BEC7}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Four-generated semigroups with canonical reduction}
+\fancyhead[R]{\small Private candidate proof}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.3em plus 0.1em minus 0.05em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}}
+\setcounter{tocdepth}{1}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={ink},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={ink},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{On the type of four-generated numerical semigroups with canonical reduction}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Private manuscript for first human expert review}
+\author{Research working manuscript --- authorship not assigned}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a candidate affirmative answer to Question 4.4 of Moscariello--Strazzanti: a numerical semigroup of embedding dimension four with a canonical reduction has type at most four, and the bound is sharp. The argument reduces the problem to the boundary of the maximal Apéry fiber. Two remaining rank-two configurations are excluded by a residue-separation argument in the integral group ring of the cyclic residue group. Finite exact affine certificates, independent of the multiplicity, supply the final comparisons. A reproducible supplement contains all certificate data. The manuscript has received favorable independent AI audits and is submitted here only for private human expert review; it has not received human or full formal verification.
+\end{abstract}
+
+\section{Introduction and main
+theorem}\label{introduction-and-main-theorem}
+
+A numerical semigroup is a cofinite additive submonoid of the
+nonnegative integers. Its multiplicity is its least positive element,
+its embedding dimension is the size of its minimal generating set, and
+its type is the number of its pseudo-Frobenius numbers (gaps \(f\) such
+that \(f+s\) belongs to the semigroup for every nonzero semigroup
+element \(s\)). The type is also the Cohen--Macaulay type of the
+associated complete local semigroup ring. A canonical reduction is a
+canonical ideal which is a reduction of the maximal ideal. Rahimi's
+published criterion {[}1, Theorem 3.13{]} is stated for an infinite base
+field. We give the field-independent argument below, so that no
+assumption on the cardinality or characteristic of the field enters our
+theorem.
+
+Moscariello and Strazzanti {[}2, Question 4.4{]} asked whether type is
+at most four for a numerical semigroup of embedding dimension four with
+a canonical reduction. Moscariello and Sammartano {[}5, Problem 21{]}
+included the question in their survey; it remains listed in version 3
+(28 September 2026). The hypothesis is weaker than being nearly
+Gorenstein, for which a different, stronger type bound in embedding
+dimension four is known {[}2{]}. The sharp example of {[}2{]} shows that
+the desired upper bound cannot be decreased.
+
+\textbf{Theorem 1 (main theorem; proof submitted here for scrutiny).}
+Let \(S\) be a numerical semigroup of embedding dimension four, with
+multiplicity \(m\) and Frobenius number \(F\), and let \(k\) be any field.
+Assume that \(k[[S]]\) has a canonical reduction. Then
+
+\[t(S)\leq 4.\]
+
+Equivalently, every positioned numerical semigroup of embedding
+dimension four has type at most four. The bound is attained.
+
+\subsection*{Canonical reduction over an arbitrary field}
+We record the precise translation between the two formulations. Put
+\(R=k[[\xi^s:s\in S]]\subset k[[\xi]]\), with maximal ideal
+\(\mathfrak m\), and let \(w_0,\ldots,w_{m-1}\) be the Apéry weights,
+indexed by residue modulo \(m\). Set \(W=F+m\). The standard normalized
+canonical fractional ideal is
+\[
+ \mathcal K=\sum_{r=0}^{m-1}\xi^{W-w_r}k[[\xi^m]],\qquad
+ v(\mathcal K)=\{n\in\mathbb Z:F-n\notin S\},
+\]
+where \(v\) is the lowest-exponent valuation of a nonzero Laurent series.
+For completeness, write \(B=k[[\xi^m]]\). The ring \(R\) is a finite
+free \(B\)-module with basis \(\xi^{w_r}\). Since \(B\) is a regular
+local ring of dimension one, its finite Cohen--Macaulay extension has
+canonical module \(\operatorname{Hom}_B(R,B)\). Projection of Laurent
+series onto exponents divisible by \(m\) identifies this dual with the
+fractional \(R\)-module having \(B\)-basis \(\xi^{-w_r}\): the projected
+products \(\xi^{-w_r}\xi^{w_s}\) are \(1\) for \(r=s\) and zero otherwise.
+Multiplication by \(\xi^W\) yields \(\mathcal K\). Its exponent set has
+the claimed description because \(F-n\equiv w_r\pmod m\) is outside
+\(S\) exactly when \(F-n\le w_r-m\). In particular \(1\in\mathcal K\)
+and its least valuation is zero. This also agrees with the canonical
+module formula in {[}4{]}, generated after normalization by
+\(\xi^{F-f}\) for \(f\in\operatorname{PF}(S)\).
+
+If a canonical ideal \(J\subseteq\mathfrak m\) is a reduction of
+\(\mathfrak m\), then \(J\mathfrak m^N=\mathfrak m^{N+1}\) for some
+\(N\ge0\). Taking least valuations gives \(\min v(J)=m\). Any
+isomorphism between the rank-one fractional ideals \(\mathcal K\) and
+\(J\) is multiplication by a nonzero element \(b\) of \(k((\xi))\):
+this follows by extending scalars to the fraction field. Thus
+\(J=b\mathcal K\) with \(v(b)=m\). For each \(n\) with \(F-n\notin S\),
+the lowest exponent of \(b\xi^n\in R\) is \(m+n\), which must lie in
+\(S\). This proves positioning.
+
+Conversely suppose \(W-g\in S\) for all nonnegative gaps \(g\). The
+same condition holds for negative integers \(g\) because \(W-g>F\).
+Hence \(J=\xi^m\mathcal K\subseteq R\) is a canonical ideal contained
+in \(\mathfrak m\) and containing \(\xi^m\). The principal ideal
+\((\xi^m)\) reduces \(\mathfrak m\) over any field: for every minimal
+generator \(g\) of \(S\), \((\xi^g)^m=(\xi^m)^g\in(\xi^m)^m\), so
+\(\xi^g\) is integral over \((\xi^m)\). Alternatively, in a product of
+sufficiently many minimal monomial generators of \(\mathfrak m\), either
+one factor is \(\xi^m\) or some generator \(\xi^g\) occurs at least \(m\)
+times; those \(m\) factors can be replaced by \(g\ge m\) copies of
+\(\xi^m\). This directly gives \(\mathfrak m^{N+1}=\xi^m\mathfrak m^N\)
+for sufficiently large \(N\). The intermediate ideal \(J\) is therefore
+also a reduction. This proves the equivalence for arbitrary \(k\).
+Only the standard canonical-module duality for a finite free extension
+of a regular local ring is used in this translation; the subsequent
+semigroup proof is entirely independent of the field.
+
+\textbf{Strategy.} The proof is organized by the affine dimension of the
+factorization fiber of \(W=F+m\). The boundary of the downset of its
+factorizations bounds the type. The rank-zero and rank-one fibers, and
+the rank-two fibers over symmetric three-generator semigroups, are
+handled directly. For a primitive nonsymmetric three-generator
+semigroup, Herzog's presentation forces the rank-two fiber to be either
+a two-arm star or a triangle with possible straight tails. First we
+obtain the bound five. The remaining configurations of type five are
+eliminated: the triangle and the last star by residue polynomials, and
+the two other star omissions by elementary pseudo-Frobenius arithmetic.
+
+The two residue arguments share a single principle: multiply the Apéry
+residue sum by three first differences, express the resulting zero
+polynomial using disjoint canonical boxes, and isolate a negative
+contribution that cannot be canceled because every possible
+opposite-sign difference would give two distinct Apéry weights of the
+same residue. The triangle requires a ten-row comparison; the star
+requires a finite case table whose affine implications are supplied in
+exact rational form in the accompanying supplement. The case table is
+symbolic and universal, not an enumeration of semigroups of bounded
+multiplicity. Related work on shifted families {[}8{]}, geometry of
+Apéry sets and presentation bounds {[}9,10{]}, and semigroup polynomials
+{[}11{]} gives useful context. Chomicz {[}12{]} describes Apéry sets in
+embedding dimension four through lattice regions and removed
+orthants; Eto and Watanabe {[}13{]} associate inverse polynomials to
+factorization fibers and divisor ideals. Zhang {[}14{]} treats the
+Betti sequences of four-generated nearly Gorenstein, non-almost-symmetric
+semigroups, under a different and stronger hypothesis. The latter
+addresses the relation-count question adjacent to Question 4.4, not the
+positioned type bound. These approaches are related in geometry or
+algebra, but none is used to infer the bound proved here.
+
+\textbf{Notation.} Throughout, \(S=\langle m,x,y,z\rangle\) is minimally
+generated, \(T=\langle x,y,z\rangle\), \(F=F(S)\), \(W=F+m\), and
+\(\mathcal A=\operatorname{Ap}(S,m)\). For a vector \(u\in\mathbb N^3\)
+its weight is \(\operatorname{wt}(u)=u_1x+u_2y+u_3z\). A divisor of a
+weight \(w\) in \(T\) is an element \(n\in T\) with \(w-n\in T\). We use
+\(D=\operatorname{Div}_T(W)\), \(E=\operatorname{Div}_T(W+m)\) and
+\(I=D\cap E\). In Part I and Part III the letter \(A\) is also used for
+\(\mathcal A\) when it denotes a set; Parts IV and \(V\) use
+\(\operatorname{Ap}\) for that set and \(A\) for a coordinate. The
+letters \(p,t,v\) in the three-generator presentation denote critical
+exponents, never the type \(t(S)\). In the rank-one argument the
+direction coefficients have their own local meaning; the triangle shift
+is \((A_0,B_0,C_0)\) and the star centre is \((A,B,C)\). Monomial labels
+are local to the two polynomial computations, with their exponent
+dictionaries explicitly specified. A factorization vector and its weight
+are distinguished by \(\operatorname{wt}\); when a label denotes both,
+comparisons of vectors are coordinatewise and comparisons of weights are
+explicitly in \(T\) or numerical. All intervals in divisor boxes are
+inclusive.
+
+\textbf{Validation status (30 November 2026).} This revision is intended
+for a first human expert review. Separate GPT audits were favorable;
+a subsequent independent inter-model audit by Claude Opus was favorable
+to the full mathematical chain and found no blocking defect. The latter
+reconstructed the proof, independently expanded the group-ring identities,
+and re-established all 178 separation comparisons using integer linear
+arithmetic. The audit's clarifications are incorporated here. These are
+AI-assisted checks, not human peer review or a proof-assistant
+certification. A separate Lean formalization is in progress; no full
+Lean verification is claimed. No authorship or priority is assigned.
+The exact symbolic checkers certify the displayed polynomial and affine
+calculations, not the entire structural proof. No finite multiplicity
+result or R2-strong is used.
+
+\section{Part I. Boundary geometry and structural
+classification}\label{part-i.-boundary-geometry-and-structural-classification}
+
+\subsection{1. Notation and boundary
+reduction}\label{notation-and-boundary-reduction}
+
+Let \(S\) be minimally generated by \(m,x,y,z\), with \(m<\min(x,y,z)\),
+and let \(F=F(S)\), \(W=F+m\), \(A=\operatorname{Ap}(S,m)\),
+\(T=\langle x,y,z\rangle\). Use \(\mathbb N=\{0,1,\ldots\}\). Write
+\(\operatorname{wt}(a,b,c)=ax+by+cz\) and
+\(Z(w)=\{v\in\mathbb N^3:\operatorname{wt}(v)=w\}\). The order on \(T\)
+is \(h\leq_T k\) if and only if \(k-h\in T\). A numerical semigroup is
+positioned if \(W-f\) is in \(S\) for every pseudo-Frobenius number
+\(f\). This criterion is equivalent to \(W-g\) in \(S\) for every
+nonnegative gap \(g\): extend \(g\) by elements of \(S\) to a maximal
+gap \(f\). The ring-theoretic equivalence over every field was proved
+in the introduction; Rahimi {[}1, Theorem 3.13{]} is the earlier
+infinite-field formulation.
+
+All pseudo-Frobenius numbers are positive in this setting: a negative
+one would have to be -m by addition of \(m\), then adding a different
+minimal generator contradicts its minimality. The Apéry set A contains
+exactly one element of each residue modulo \(m\), all in \(T\); \(W\) is
+its largest element. If \(w\) in A and \(h,w-h\) in \(S\) then both
+summands are in A. In particular all S-divisors of \(W\) lie in \(T\),
+and \(D=\{h\in T:W-h\in T\}\) is precisely the set of S-divisors of
+\(W\).
+
+\textbf{Lemma 1 (boundary injection).} Put \(J=T\setminus D\) (only in
+this lemma). For \(f\) in \(\operatorname{PF}(S)\setminus\{F\}\), the
+element \(W-f\) is in A and is minimal in \(J\) under \(\leq_T\). In
+particular \(t(S)\leq 1+|\{h\in\operatorname{Min}_T(J):h\leq W\}|\),
+where the final comparison is numerical.
+
+Proof. Set \(h=W-f\). Positioning gives \(h\) in \(S\); \(h-m=F-f\)
+cannot be in \(S\) since \(F-f>0\) and \(f\) is pseudo-Frobenius. Thus
+\(h\) is in A. Since \(W-h=f\) is a gap, \(h\) is outside \(D\). If
+\(q\) is a proper T-divisor of \(h\), then \(W-q=f+(h-q)\) is in \(S\).
+Because \(W\) is in A, \(W-q\) and \(q\) lie in \(T\), so \(q\) is in
+\(D\). The map is injective. QED.
+
+Write L(W) for the union of the coordinate boxes {[}0,v{]} for \(v\) in
+\(Z(W)\). For every \(u\) in \(N^3\), \(\operatorname{wt}(u)\) belongs
+to \(D\) iff \(u\) lies in L(W): in one direction complete the
+factorization of \(\operatorname{wt}(u)\) by a factorization of
+\(W-\operatorname{wt}(u)\); the reverse direction is immediate. Thus
+every factorization of a minimal nondivisor is a coordinate-minimal
+point outside L(W). Any rewriting of such a point which strictly
+dominates an outside point contradicts weight-minimality; nonstrict
+domination permits identifying its weight with the dominated weight.
+This distinction handles coincidences among corner weights.
+
+If \(\gcd(x,y,z)>1\), a non-F pseudo-Frobenius \(f\) would give \(W-f\)
+and \(f+m\) in A (the latter since \(f\) is a gap). Their sum \(W+m\)
+and \(W\) are both divisible by \(\gcd(x,y,z)\), contradicting
+\(\gcd(m,x,y,z)=1\). Hence \(t(S)=1\) in this case. Assume henceforth
+\(\gcd(x,y,z)=1\), so \(T\) is numerical and has three minimal
+generators.
+
+\subsection{Exact boundary count}\label{exact-boundary-count}
+
+Write \(D=\operatorname{Div}_T(W)\), \(E=\operatorname{Div}_T(W+m)\) and
+\(I=D\cap E\). For a finite set of weights, reflection is \(w↦W+m-w\).
+For w∈E, w∉Ap iff its reflection is in \(D\): if w-m∈S, adding the
+complementary T-divisor gives \(W\), so w-m∈T; conversely a reflected
+divisor of \(W\) yields w-m∈T. Thus I and its reflection are disjoint.
+Let \(H=E\setminus(I\cup\overline I)\). Positioning implies
+\(\mathcal A=D\sqcup H\): the complementary residue representative w' of
+w∈Ap satisfies \(W\le w+w'\le W+m\), by applying positioning to \(w-m\)
+for \(w>0\) (\(w=0\) is immediate). If the sum is \(W\) then w∈D, and if
+\(W+m\) then w∈H. Conversely \(H\) is in \(\operatorname{Ap}\) by the
+criterion for \(E\). Reflection on \(H\) reverses the order. The orders
+of \(S\) and \(T\) on \(\operatorname{Ap}\) agree, \(W\) is the sole
+maximal \(\operatorname{Ap}\) element in \(D\), and no \(H\) element
+lies below \(D\). The usual Apéry-maximal-element correspondence gives
+\(t(S)=1+|\operatorname{Min}_T(H)|\). Moreover
+\(\operatorname{Min}_T(H)=\operatorname{Min}_T(T\setminus D)\cap\mathcal A\),
+by downward closure of \(\operatorname{Ap}\). In particular an effective
+minimal nondivisor corresponds precisely to a non-Frobenius
+pseudo-Frobenius number \(W\) minus that nondivisor.
+
+\subsection{Common residue separation
+principle}\label{common-residue-separation-principle}
+
+Let \(\mathcal R=\mathbb Z[\mathbb Z/m\mathbb Z]\) with generator
+\(\tau\). For a finite set of weights \(L\), put
+\(P_L=\sum_{n\in L}\tau^n\). The exact boundary decomposition just
+proved gives
+
+\[P_{\mathcal A}=P_D+P_E-P_I-\tau^{W+m}P_I(\tau^{-1}).\]
+
+Set \(X_g=\tau^x\), \(Y_g=\tau^y\), \(Z_g=\tau^z\), and
+\(B_g=(1-X_g)(1-Y_g)(1-Z_g)\). Because the Apéry weights represent every
+residue exactly once, \(B_gP_{\mathcal A}=0\). For any disjoint
+canonical factorization box
+\(B=[l_1,h_1]\times[l_2,h_2]\times[l_3,h_3]\), the numerator \(B_gP_B\)
+is the product of the three differences \(X_g^{l_1}-X_g^{h_1+1}\),
+\(Y_g^{l_2}-Y_g^{h_2+1}\) and \(Z_g^{l_3}-Z_g^{h_3+1}\). An empty
+interval contributes zero. If \(N_D,N_E,N_I\) are the respective
+numerators, then
+
+\[N_D+N_E-N_I+\tau^{W+m+x+y+z}N_I(\tau^{-1})=0.\tag{RG}\]
+
+The plus sign is due to the three inverted differences. This identity
+does not divide by \(B_g\), so it is valid even in the presence of zero
+divisors.
+
+\textbf{Residue-separation lemma.} In the nonsymmetric Herzog
+presentation below, let \(b\in\mathbb Z^3\) be a nonzero signed exponent
+difference. Suppose the weights of its positive and negative parts
+belong to \(\mathcal A\). If either all its coordinates have the same
+weak sign or their absolute values are strictly below the corresponding
+critical exponents \((p,t,v)\), then its weight is nonzero modulo \(m\).
+Indeed equality of residues would force equality of those two Apéry
+weights. In the same-sign case this contradicts positivity. Otherwise
+the two disjoint supports in three coordinates have a singleton on at
+least one side; equality would express a positive strictly subcritical
+pure power using the other generators, contradicting criticality. Adding
+a weight-zero or weight-\(m\) relation to an exponent difference
+preserves the residue being tested. Thus if a negative Laurent monomial
+in (RG) has a separating difference from every positive monomial, its
+residue has strictly negative coefficient in (RG), a contradiction. This
+is the common argument used in the two finite comparison tables.
+
+\subsection{2. Fibers of rank at most
+one}\label{fibers-of-rank-at-most-one}
+
+The affine dimension of \(Z(W)\) is at most two because it lies in a
+plane perpendicular to \((x,y,z)\). In dimension zero L(W) is a single
+box and its outside boundary has at most three coordinate-minimal
+points. Thus \(t(S)\le 4\).
+
+If the affine dimension is one, permute the coordinates and choose the
+primitive integral direction to write all factorizations as
+
+\[
+\begin{gathered}
+(a+ip,b-iq,c-ir),  i=0,\ldots ,n, \\
+n\ge 1, p,q>0, r\ge 0, px=qy+rz.
+\end{gathered}
+\]
+
+Every intermediate integral point of the line in the nonnegative orthant
+is a factorization. Maximality of the interval implies \(a<p\), and
+either \(b-nq<q\) or \(r>0\) and \(c-nr<r\). The coordinate-minimal
+outside points are
+
+\[
+\begin{gathered}
+X=(a+np+1,0,0), Y=(0,b+1,0), Z=(0,0,c+1), \\
+P_i=(a+ip+1,b-(i+1)q+1,0) (0\le i<n), \\
+Q_i=(a+ip+1,0,c-(i+1)r+1) (0\le i<n, r>0).
+\end{gathered}
+\]
+
+Indeed, for a given first coordinate not exceeding \(a+np\), choose the
+first box whose first coordinate covers it. That box has the largest
+remaining coordinates among all covering boxes. Exclusion requires
+crossing a \(y\) or \(z\) threshold, so a coordinate-minimal point
+occurs either at the initial pure thresholds or the first
+first-coordinate of a later box with exactly one other positive
+coordinate. Above the last box only \(X\) is minimal. The formula
+includes all degenerate endpoint coordinates.
+
+The weights of \(P_i\) equal \(\operatorname{wt}(P_0)+irz\), and those
+of \(Q_i\) equal \(\operatorname{wt}(Q_0)+iqy\). Only the first weight
+of each family can be minimal. Replace \(p\) copies of \(x\) in \(X\) by
+\(q\) copies of \(y\) and \(r\) of \(z\). By the terminal condition,
+the resulting vector dominates \(P_{n-1}\) or \(Q_{n-1}\), so \(X\) adds no
+new minimal weight. When \(r=0\), replace \(q\) copies of \(y\) in \(Y\)
+by \(p\) copies of \(x\); since \(a<p\) it dominates \(P_0\). Thus at
+most four weights (at most two if \(r=0\)) are needed, giving
+\(t(S)\le 5\). The sharper bound in rank one is established in Part II
+below.
+
+\subsection{3. The symmetric three-generator case in rank
+two}\label{the-symmetric-three-generator-case-in-rank-two}
+
+By the classical three-generator classification {[}3,4{]}, after
+permutation \(x=du\), \(y=dv\), \(z=w\), where \(d>1\),
+\(\gcd(u,v)=\gcd(d,w)=1\), and \(w=\alpha\,u+\beta\,v\) for
+\(\alpha,\beta\ge 0\). Set \(p=v\) and \(q=u\). The presentation
+consists of \(px=qy=B_{1}\) and \(dz=\alpha\,x+\beta\,y=B_{2}\). To see
+connectivity directly, reduce the \(z\) coordinate modulo \(d\) and then
+the \(x\) coordinate modulo \(p\): the result is unique by coprimality.
+The Apéry set of \(T\) modulo \(y\) consists of the weights with
+\(0\le x-coordinate<p\), \(0\le z-coordinate<d\) and y-coordinate zero.
+Therefore \(F(T)=B_{1}+B_{2}-x-y-z\).
+
+Since T⊂S, \(W\le F(T)+m<B_{1}+B_{2}\). A rank-two fiber must use both
+independent presentation directions, so both \(B_{1}\) and \(B_{2}\)
+divide \(W\). Its \(z\) coordinates are \(k+d\,l\), \(l=0,\ldots ,L\),
+with \(0\le k<d\) and \(L\ge 1\). No levels are skipped, by the
+z-reduction trade. At level zero the factorization chain is
+\((a+ip,b-iq,k)\), \(0\le i\le n\), with \(a<p\), \(b-nq<q\) and
+\(n\ge 1\): any occurrence of the first trade at another level persists
+when reducing \(z\). At a positive level the \(x,y\) part has weight at
+most \(W-B_{2}<B_{1}\). It has a unique factorization \((X_l,Y_l)\),
+since a nontrivial equality of two two-generator factorizations has a
+pure critical block. Adjacent positive levels satisfy
+\((X_l,Y_l)=(X_{l+1}+\alpha,Y_{l+1}+\beta)\), so their rectangles are
+nested and the first is contained in the level-zero union.
+
+At \(z\le k\) the lower boxes give the two-dimensional staircase. The
+mixed outside corners \((a+ip+1,b-(i+1)q+1,0)\) have a common weight
+\(P\). The pure corners rewrite by the first trade to dominate one of
+these mixed corners (the endpoint remainders are smaller than \(p\) and
+\(q\)). In the band \(k+d(l-1)<z\le k+dl\), a minimal outside point must
+dominate one of
+
+\[
+\begin{gathered}
+Q_l=(X_l+1,0,k+d(l-1)+1), \\
+R_l=(0,Y_l+1,k+d(l-1)+1).
+\end{gathered}
+\]
+
+These points are outside L(W). Their weights equal
+\(\operatorname{wt}(Q_1)+(l-1)\beta\,y\) and
+\(\operatorname{wt}(R_1)+(l-1)\alpha\,x\). Above the last level, the
+pure \(z\) corner \((0,0,k+dL+1)\) rewrites \(d\) copies of \(z\) by
+\(\alpha\,x+\beta\,y\); it dominates \(Q_L\) or \(R_L\) because
+\(X_L\ge \alpha\) and \(Y_L\ge \beta\) would allow another level.
+Consequently there are at most three minimal nondivisor weights. Lemma 1
+gives \(t(S)\le 4\). Zero \(\alpha\) or \(\beta\) causes equality of
+some weights, not additional weights.
+
+\subsection{4. Nonsymmetric three-generator
+presentations}\label{nonsymmetric-three-generator-presentations}
+
+Assume \(T\) is nonsymmetric and the fiber has rank two. Herzog's
+theorem {[}3,4{]} supplies positive integers \(p,t,v,q,r,s,u,d,e\), with
+\(p=s+d\), \(t=q+e\), \(v=r+u\), and three trades
+
+\[
+\begin{gathered}
+X: px=qy+rz; Y: ty=sx+uz; Z: vz=dx+ey.
+\end{gathered}
+\]
+
+Here \(t\) denotes a critical coefficient, not the type. The pure
+coefficients \(p,t,v\) are the least positive integers giving relations
+to the other two generators. The trades connect every fiber. Let
+\(B_x=px\), \(By=ty\), \(B_z=vz\) and set
+
+\[
+\begin{gathered}
+H_{1}=px+uz=dx+ty=qy+vz, \\
+H_{2}=px+ey=ty+rz=sx+vz.
+\end{gathered}
+\]
+
+The two pseudo-Frobenius numbers of \(T\) are \(f_i=H_i-x-y-z\). For
+example, the quotient of the semigroup ring by the monomial of weight
+\(x\) has standard monomials \(y^j\) \(z^k\) with \(j<t,k<v\), not both
+\(j\ge q\) and \(k\ge r\). Its two socle monomials give
+\(f_{1}=-x+(q-1)y+(v-1)z\) and \(f_{2}=-x+(t-1)y+(r-1)z\). The other
+expressions follow from the trades. H1≠H2 since equality would give
+\(sx=qy\) with \(0<s<p\), violating criticality. Swap \(y,z\) if
+necessary so \(H_{1}<H_{2}\). Then
+
+\[
+\begin{gathered}
+\Delta=H_{2}-H_{1}=sx-qy=ey-uz=rz-dx>0.
+\end{gathered}
+\]
+
+We have \(W\le F(T)+m=H_{2}-x-y-z+m<H_{2}\). Also \(H_{2}\) is strictly
+less than the sum of any two distinct \(B_i\), using its three
+expressions and \(s<p,e<t,r<v\). Thus no vertex can contain two sides of
+distinct trades with disjoint supports. For a pure side and a mixed side
+of another trade that overlap, their coordinatewise maximum is an
+\(H_{1}\) or \(H_{2}\) factorization: for pure \(X\) the maxima are
+\((p,0,u)\) for mixed \(Y\) and \((p,e,0)\) for mixed \(Z\); rotate
+cyclically for the other four. The \(H_{2}\) maxima are impossible. This
+is the entire overlap argument.
+
+Use the graph whose edges are applications of these three specified
+trades (not the common-support graph used to define Betti elements). It
+is connected by the presentation. We distinguish whether \(W-H_{1}\) is
+in \(T\).
+
+\subsubsection{4.1. Star case: W-H1 not in
+T}\label{star-case-w-h1-not-in-t}
+
+Any vertex with a pure side can use only that trade direction, by the
+overlap and pair-sum arguments. Rank two and connectivity require a
+vertex admitting two different directions (otherwise all edges have one
+direction). Such a vertex \((A,B,C)\) is subcritical in every
+coordinate. Every available direction there is a mixed-to-pure trade.
+After one application the new vertex has a pure side and thus can only
+continue or retrace in that direction; every further outward step
+retains the pure side. This proves there is a unique such center and
+every other vertex lies on an arm. Three directions at the center would
+imply \(A\ge s,B\ge e,C\ge r\) and \(W\ge sx+ey+rz=H_{2}+\Delta\),
+impossible. Rotate cyclically to label the two directions \(X\) and
+\(Y\). Then
+
+\[
+\begin{gathered}
+s\le A<p, q\le B<e<t, \max(r,u)\le C<v.
+\end{gathered}
+\]
+
+Indeed the two available mixed sides are \((0,q,r)\) and
+\((s,0,u)\), so \(q\le B\) and the other weak lower bounds follow.
+If \(B\ge e\), then the third mixed side \((d,e,0)\) need not itself
+be present, but already \(A\ge s\) and \(C\ge r\) would give
+\(W\ge sx+ey+rz=H_2+\Delta\), a contradiction. Thus \(q\le B<e\),
+in particular \(q<e\). This strict inequality will also be needed
+in Part V to exclude a second mixed \(Z\) step. The immediate arm
+vertices are \((A+p,B-q,C-r)\) and \((A-s,B+t,C-u)\); the remaining
+ones continue by the same vectors while nonnegative.
+
+The five outside candidates are
+
+\[
+\begin{gathered}
+A_y=(A+1,B-q+1,0), A_z=(A+1,0,C-r+1), \\
+B_x'=(A-s+1,B+1,0), B_z'=(0,B+1,C-u+1), Z_{0}=(0,0,C+1).
+\end{gathered}
+\]
+
+Here labels may denote vectors or their weights. We prove that the five
+listed weights cover the entire minimal boundary, not just the first
+steps of the two arms. Write
+\[
+ C_*=(A,B,C),\quad X_i=(A+ip,B-iq,C-ir),\quad
+ Y_j=(A-js,B+jt,C-ju),
+\]
+where \(1\le i\le n_X\), \(1\le j\le n_Y\) range over the nonnegative
+vertices (both lengths are positive). The box with apex \(C_*\) is the
+centre. In the following table the entry is a coordinate in which the
+corner exceeds the indicated family of apices; hence none of these
+corners is covered by any box:
+\begin{center}
+\begin{tabular}{c|ccc}
+corner & centre & all \(X_i\) & all \(Y_j\)\\\hline
+\(A_y\)&first&second&first\\
+\(A_z\)&first&third&first\\
+\(B_x'\)&second&second&first\\
+\(B_z'\)&second&second&third\\
+\(Z_0\)&third&third&third
+\end{tabular}
+\end{center}
+Every immediate decrement in a positive coordinate of each corner is
+covered: for \(A_y,A_z\), decreasing the first coordinate lands in the
+centre and decreasing the other positive coordinate lands in the first
+\(X\)-arm box. For \(B_x',B_z'\) use the centre and the first \(Y\)-arm
+box, respectively; the decrement of \(Z_0\) lands in the centre.
+
+Now consider a coordinate-minimal point \((i,j,k)\) outside the union.
+If \(k>C\), it dominates \(Z_0\); if \(i>A\) and \(j>B\), it
+strictly dominates \(A_y\). If none of these conditions holds and
+\(i\le A,j\le B\), it lies in the centre, impossible. Suppose then
+\(i>A,j\le B,k\le C\). Only the \(X\) arms can cover the first
+coordinate. For \(i\le A+n_Xp\), let \(h\) be the least positive index
+with \(i\le A+hp\). All later boxes have smaller second and third
+coordinates, and earlier boxes do not reach \(i\). Noncoverage is
+therefore equivalent to \(j>B-hq\) or \(k>C-hr\). It follows that the
+point dominates one of the two outside thresholds
+\[
+ (A+(h-1)p+1,B-hq+1,0),\quad
+ (A+(h-1)p+1,0,C-hr+1).
+\]
+Their respective weights are \(\operatorname{wt}(A_y)+(h-1)rz\) and
+\(\operatorname{wt}(A_z)+(h-1)qy\). Thus a weight-minimal nondivisor
+in this region has one of the two listed weights. If instead
+\(i>A+n_Xp\), the pure outside endpoint \((A+n_Xp+1,0,0)\) divides
+the point. Applying the relation \(px=qy+rz\) to that endpoint
+produces \((A+(n_X-1)p+1,q,r)\). At the final arm vertex either
+\(B-n_Xq<q\) or \(C-n_Xr<r\), since otherwise another outward step
+would be possible. The rewritten endpoint consequently dominates one
+of the two thresholds at index \(n_X\). This again supplies no new
+minimal weight.
+
+For the remaining region \(j>B,i\le A,k\le C\), take the least
+\(h\) with \(j\le B+ht\). The two outside thresholds are
+\[
+ (A-hs+1,B+(h-1)t+1,0),\quad
+ (0,B+(h-1)t+1,C-hu+1),
+\]
+whose weights equal \(\operatorname{wt}(B_x')+(h-1)uz\) and
+\(\operatorname{wt}(B_z')+(h-1)sx\). For \(j>B+n_Yt\), rewrite the
+pure endpoint using \(ty=sx+uz\); the terminal condition
+\(A-n_Ys<s\) or \(C-n_Yu<u\) gives the same conclusion. In all cases
+one of the five weights divides a minimal nondivisor, so equality of
+weights is forced. This is the required exhaustive boundary covering;
+it does not require distinct corner weights at this stage. Lemma 1
+now gives the provisional bound six in the star.
+
+\subsubsection{4.2. Triangle case: W-H1 in
+T}\label{triangle-case-w-h1-in-t}
+
+The shift \(W-H_{1}\) has a unique factorization \((A,B,C)\). Otherwise
+a trade degree divides the shift; \(H_{1}\) is divisible by all three
+trade degrees, yielding a forbidden sum of two distinct degrees dividing
+\(W\). The shifted \(H_{1}\) vertices are
+
+\[
+\begin{gathered}
+U=(A+p,B,C+u), V=(A,B+q,C+v), J=(A+d,B+t,C).
+\end{gathered}
+\]
+
+They satisfy \(A<s,B<e,C<r\), since violation makes \(H_{2}\) divide
+\(W\) via \(V,U,J\) respectively. The three vertices form a triangle by
+the specified trades. Any pure-side vertex that admits a second
+direction must be one of these three by the overlap argument and
+uniqueness of the shift. At \(U\) the only possible moves are the pure
+\(X\) side, mixed \(Y\) side (the triangle edges), and optionally the
+mixed \(X\) side (outward); the inequalities on \(A,B,C\) prohibit the
+other sides, as does the pair-sum bound. Cyclically \(V\) extends along
+increasing pure \(Z\) and \(J\) along increasing pure \(Y\). All tail
+vertices retain the corresponding pure side and cannot branch.
+Connectivity proves that the graph is precisely the triangle with these
+possibly empty straight tails.
+
+The following four vectors are outside L(W):
+
+\[
+\begin{gathered}
+P_{xy}=(A+d+1,B+1,0), P_{yz}=(0,B+q+1,C+1), \\
+P_{xz}=(A+1,0,C+u+1), R=(A+1,B+1,C+1).
+\end{gathered}
+\]
+
+To check noncoverage, the next table records a coordinate in which
+each corner exceeds every vertex on the indicated base vertex and its
+outward tail. The indicated coordinates are nonincreasing along that
+tail, so the table checks every factorization of \(W\).
+\begin{center}
+\begin{tabular}{c|ccc}
+corner & \(U\) and its tail & \(V\) and its tail & \(J\) and its tail\\\hline
+\(P_{xy}\)&second&first&first\\
+\(P_{yz}\)&second&second&third\\
+\(P_{xz}\)&third&first&third\\
+\(R\)&second&first&third
+\end{tabular}
+\end{center}
+In particular all four weights are outside \(D\). The exhaustiveness
+argument that follows concerns minimal \emph{weights}, allowing a
+change of factorization before testing a corner.
+
+Let \(h\le W\) be a minimal nondivisor weight. If \(H_{1}\) divides
+\(h\), write \(h=H_{1}+\operatorname{wt}(a',b',c')\). The shift cannot
+be dominated by \((A,B,C)\) since otherwise \(h\) divides \(W\). If
+\(a'>A\), its shifted \(J\) vertex dominates \(P_{xy}\); if \(b'>B\),
+its shifted \(V\) vertex dominates \(P_{yz}\); if \(c'>C\), its shifted
+\(U\) vertex dominates \(P_{xz}\). Minimality identifies the weight with
+one candidate.
+
+Otherwise \(H_{1}\) and \(H_{2}\) do not divide \(h\), and no two pure
+sides can occur in any factorization. If a pure side occurs, reduce it
+repeatedly by its mixed side until the pure coordinate is below
+threshold. No other pure threshold can be reached: for \(X\), crossing
+\(y=t\) requires the preceding \(y\ge e\), and crossing \(z=v\) requires
+the preceding \(z\ge u\), so \(H_{2}\) or \(H_{1}\) respectively would
+divide \(h\). The other cases are cyclic. Thus a subcritical
+factorization exists, within {[}0,p-1{]}×{[}0,t-1{]}×{[}0,v-1{]}, hence
+inside the triangle's bounding box \([0,A+p]×[0,B+t]×[0,C+v]\). Write its coordinates as \((i,j,k)\). If it avoids all four corners,
+avoiding \(R\) forces \(i\le A\), \(j\le B\), or \(k\le C\).
+In the first case avoidance of \(P_{yz}\) gives \(j\le B+q\) or
+\(k\le C\). The remaining bounding-box coordinates then put it in
+\([0,V]\) or \([0,J]\), respectively. In the second case avoidance of
+\(P_{xz}\) gives \(i\le A\) or \(k\le C+u\), putting it in \([0,V]\)
+or \([0,U]\). In the third case avoidance of \(P_{xy}\) gives
+\(i\le A+d\) or \(j\le B\), putting it in \([0,J]\) or \([0,U]\).
+Thus any point of the bounding box outside these three boxes must
+dominate one of the four outside corners. A minimal nondivisor must
+therefore have one of the four weights. Lemma 1 gives \(t(S)\le 5\).
+
+\subsection{5. Excluding the fifth effective star
+corner}\label{excluding-the-fifth-effective-star-corner}
+
+The notation is that of Section 4.1. Put \(K=v-1-C\ge 0\). Direct
+substitution yields \(W-\operatorname{wt}(A_y)=f_{1}-Kz\),
+\(W-\operatorname{wt}(B_x')=f_{2}-Kz\). We prove that the following
+three properties are incompatible:
+
+\(f_{1}-Kz\) and \(f_{2}-Kz\) are non-F pseudo-Frobenius numbers of
+\(S\);
+
+\((C+1)z\) belongs to A.
+
+Indeed, \(K\ge 1\): if \(K=0\), \(f_{2}\) is a gap of \(S\) and, since
+\(f_{2}=F(T)\) and T⊂S, \(f_{2}=F(S)\), contrary to the hypothesis.
+By adding \(z\) to each pseudo-Frobenius number we obtain
+
+\[
+\begin{gathered}
+f_{1}=i_{1}\,x+j_{1}\,y+(K-1)z+\lambda\,m, \\
+f_{2}=i_{2}\,x+j_{2}\,y+(K-1)z+\mu\,m,
+\end{gathered}
+\]
+
+with all coordinates nonnegative and \(\lambda,\mu\ge 1\) (the \(f_i\)
+are gaps of \(T\)). No representation of either \(f_i\) can use \(K\) or
+more copies of \(z\), since that would make \(f_i-Kz\) belong to \(S\).
+Applying the \(X\) trade to the first representation or \(Y\) to the
+second would increase \(z\) if \(i_{1}\ge p\) or \(j_{2}\ge t\); hence
+\(i_{1}\le p-1\), \(j_{2}\le t-1\). From the alternative expressions
+
+\[
+\begin{gathered}
+f_{1}=-x+(q-1)y+(v-1)z, \\
+f_{2}=(s-1)x-y+(v-1)z
+\end{gathered}
+\]
+
+we obtain
+
+\[
+\begin{gathered}
+(C+1)z=(i_{1}+1)x+(j_{1}-q+1)y+\lambda\,m, \\
+(C+1)z=(i_{2}-s+1)x+(j_{2}+1)y+\mu\,m.
+\end{gathered}
+\]
+
+The Apéry assumption forces \(j_{1}\le q-2\) and \(i_{2}\le s-2\); if
+\(q=1\) or \(s=1\) this is already impossible. Subtraction gives
+
+\[
+\begin{gathered}
+a\,x=b\,y+(\mu-\lambda)m, \\
+a=s+i_{1}-i_{2}, b=q+j_{2}-j_{1}.
+\end{gathered}
+\]
+
+Here \(2\le a\le s+p-1\le A+p\) and \(2\le b\le q+t-1\le B+t\), using
+\(A\ge s,B\ge q\). Thus both pure weights divide \(W\) through the
+immediate arm vertices and lie in A. They have the same residue modulo
+\(m\), so are equal as weights. By criticality \(a\ge p\) and
+\(b\ge t\). The \(X\) trade then gives
+
+\[
+\begin{gathered}
+(b-q)y=(a-p)x+r\,z,
+\end{gathered}
+\]
+
+with \(0<b-q<t\). This violates the defining minimality of \(t\), a
+contradiction. This proof includes the equal-coefficient case
+\(\lambda=\mu\) and makes no uniqueness assumption about the corner
+factorizations. QED.
+
+\textbf{Proposition (preliminary bound).} Every positioned numerical
+semigroup of embedding dimension four has type at most five.
+
+Proof. Lemma 1, the nonprimitive case, Sections 2--3 and the triangle
+case already establish the desired bound except possibly in the star.
+There the five candidate weights can support at most five distinct non-F
+pseudo-Frobenius numbers. If \(t(S)=6\), all five labels must be
+effective, in particular \(A_y\) and Bx' give the two non-F
+pseudo-Frobenius numbers in Section 5 and \(Z_{0}\) lies in A. This is
+impossible by that lemma. QED.
+
+\section{Part II. Strong rank-one theorem: type at most
+four}\label{part-ii.-strong-rank-one-theorem-type-at-most-four}
+
+For the notation of this part, \(U=\operatorname{Ap}(S,m)\setminus D\).
+The boundary count and rank-zero bound were proved in Part I. Assume the
+affine dimension is exactly one.
+
+\subsection{Rank-one geometry}\label{rank-one-geometry}
+
+Permute \(x,y,z\) and orient the primitive integer direction so all
+\(W\) factorizations are
+
+\[
+\begin{gathered}
+u_i=(a+i p,b-i q,c-i r), i=0,\ldots ,n, \\
+n\ge 1, p,q>0, r\ge 0, \gcd(p,q,r)=1, \\
+p\,x=q\,y+r\,z.
+\end{gathered}
+\]
+
+All nonnegative lattice points along this line are factorizations. Thus
+\(0\le a<p\), \(b\ge nq,c\ge nr\), and \(b-nq<q\) or (\(r>0\) and
+\(c-nr<r\)). The coordinate-minimal excluded vectors of \(L\) are
+\(X=(a+np+1,0,0)\), \(Y=(0,b+1,0)\), \(Z=(0,0,c+1)\),
+\(P_i=(a+ip+1,b-(i+1)q+1,0)\) for \(0\le i<n\) and
+\(Q_i=(a+ip+1,0,c-(i+1)r+1)\) if \(r>0\). To check completeness, for a
+first coordinate \(\le a+np\) choose the earliest box covering it. The
+other coordinates are nonincreasing with the box index, so at least one
+must exceed its threshold to be excluded; minimality forces the first
+threshold of a new box, exactly one positive other coordinate and its
+first excluded value. Outside the final first-coordinate threshold only
+\(X\) is minimal. All listed vectors are minimal by checking each
+immediate decrement.
+
+If \(r=0\), \(P_i\) have equal weights. Replacing \(p\) copies of \(x\)
+in \(X\) by \(q\) copies of \(y\) gives a vector dominating \(P_{n-1}\);
+replacing \(q\) copies of \(y\) in \(Y\) by \(p\) copies of \(x\) gives
+a vector dominating \(P_0\). Only the common \(P\) weight and \(Z\) may
+remain minimal in \(U=\operatorname{Ap}\setminus D\); \(t\le 3\).
+
+If \(r>0\), \(P_i=P_0+i\,r\,z\) and \(Q_i=Q_0+i\,q\,y\) in weight, so
+later mixed corners cannot be minimal. Rewrite \(X\) with \(px=qy+rz\),
+yielding strict domination of \(P_{n-1}\) or \(Q_{n-1}\) by the endpoint
+condition. Thus only four candidate weights (hence \(t\le 5\)) remain:
+
+\[
+\begin{gathered}
+Y=(b+1)y, Z=(c+1)z, \\
+P=(a+1)x+(b-q+1)y, Q=(a+1)x+(c-r+1)z.
+\end{gathered}
+\]
+
+If \(t=5\), these four weights are distinct minimal elements of the
+Apéry complement \(U=\operatorname{Ap}\setminus D\). Each has a unique
+factorization in \(S\): every factorization must appear among the four
+listed vectors, which have distinct weights. Their associated
+\(\operatorname{PF}\) numbers are
+
+\[
+\begin{gathered}
+f_Y=a\,x+c\,z-y, f_Z=a\,x+b\,y-z, \\
+f_P=-x+(q-1)\,y+c\,z, f_Q=-x+b\,y+(r-1)\,z.
+\end{gathered}
+\]
+
+If \(a=0\), \(f_Y+z=Z-y\) in \(S\) contradicts unique factorization of
+\(Z\). If \(q=1\), \(f_Z+x=P-z\) in \(S\) contradicts uniqueness of
+\(P\). If \(r=1\), \(f_Y+x=Q-y\) similarly. If \(a=p-1\), \(P=Y+r\,z\)
+is not minimal. Thus assume \(1\le a\le p-2\) and \(q,r\ge 2\).
+
+\subsection{Contradiction for the remaining rank-one
+family}\label{contradiction-for-the-remaining-rank-one-family}
+
+\subsubsection{Forbidden substitutions}\label{forbidden-substitutions}
+
+Every power \(s\,x\), \(1\le s<p\), has unique factorization in \(S\).
+It divides \(W\) via \(u_1\); a factorization involving \(m\) is
+impossible, and any alternative would reduce the \(x\) coefficient by an
+integer from 1 to \(s\). Extending it to \(W\) contradicts the primitive
+step \(p\). More generally, a divisor of \(W\) cannot admit an
+alternative factorization using \(m\), and two factorizations of such a
+divisor cannot have first-coordinate difference strictly between 0 and
+\(p\) in absolute value (extend by a fixed complement to \(W\)). Every
+divisor of \(Y\) or \(Z\) also has unique factorization.
+
+\subsubsection{Two mixed-corner PF
+additions}\label{two-mixed-corner-pf-additions}
+
+Since \(f_P+z\) and \(f_Q+y\) belong to \(S\), choose their
+factorizations. The former cannot use \(z\) (subtracting it would give
+\(f_P\) in \(S\)), the latter cannot use \(y\). On rearrangement,
+
+\[
+\begin{gathered}
+(c+1)z+h\,y = I\,x+\lambda\,m \qquad (C) \\
+(b+1)y+k\,z = J\,x+\mu\,m \qquad (D)
+\end{gathered}
+\]
+
+with \(I,J\ge 1\), \(\lambda,\mu\ge 0\). Here \(h=q-1-j\), with
+\(j\ge 0\) the \(y\) coefficient of \(f_P+z\). If \(j\ge q-1\), \(C\)
+gives another factorization of \(Z\), impossible. Similarly \(k\ge 1\).
+Thus \(1\le h\le q-1\), \(1\le k\le r-1\).
+
+If \(I\ge p\), replace \(px\) with \(qy+rz\) on the right of \(C\) and
+rearrange to get
+
+\[
+\begin{gathered}
+(c+1-r)z = (I-p)x+(q-h)y+\lambda\,m,
+\end{gathered}
+\]
+
+contradicting uniqueness of a divisor of \(Z\). Hence \(I<p\), and
+\(\lambda\ge 1\), since \(\lambda=0\) gives an alternative factorization
+of \(I\,x\). Similarly \(J<p\) and \(\mu\ge 1\).
+
+Adding \(C,D\) yields
+
+\[
+\begin{gathered}
+W-(\lambda+\mu)m=(a+I+J)x-(h+1)y-(k+1)z.
+\end{gathered}
+\]
+
+If \(a+I+J\ge p\), replace \(px\) with \(qy+rz\); all coefficients on
+the right are then nonnegative. This contradicts \(W\) in A. Therefore
+\(a+I+J\le p-1\).
+
+Subtract \(D\) from \(C\):
+
+\[
+\begin{gathered}
+(c+1-k)z-(b+1-h)y=(I-J)x+(\lambda-\mu)m.
+\end{gathered}
+\]
+
+If \(I=J\), whichever sign \(\lambda-\mu\) has, this gives an
+alternative factorization of a positive pure \(y\) or \(z\) divisor of
+\(Y\) or \(Z\). Thus \(I\ne J\). Exchange \(y,z\) (also
+\(I,J,h,k,\lambda,\mu\)) if necessary to have \(I>J\). If
+\(\lambda\ge \mu\), the same equation contradicts the uniqueness of the
+pure \(z\) divisor. Hence \(\lambda<\mu\). Now
+
+\[
+\begin{gathered}
+(I-J)x+(b+1-h)y=(c+1-k)z+(\mu-\lambda)m.
+\end{gathered}
+\]
+
+If \(I-J\le a\), the left side divides \(W\) via \(u_0\) but the right
+uses \(m\). Therefore \(I-J\ge a+1\). As \(J\ge 1\), combining with
+\(a+I+J\le p-1\) gives
+
+\[
+\begin{gathered}
+p\ge 2a+4. \qquad (1)
+\end{gathered}
+\]
+
+\subsubsection{Four pure-corner PF
+additions}\label{four-pure-corner-pf-additions}
+
+Factoring \(f_Y+x\) (without \(x\)) and \(f_Y+z\) (without \(z\)) gives,
+after rearrangement,
+
+\[
+\begin{gathered}
+(a+1)x+(c-j_{0})z=B\,y+\ell\,m, \qquad (E) \\
+d\,x+(c+1)z=B'\,y+l\,m. \qquad (G)
+\end{gathered}
+\]
+
+Here \(B,B'\ge 1\), \(\ell,l\ge 0\), \(j_{0}\ge 0\), and \(d=a-i\) with
+\(i\ge 0\). If \(j_{0}\ge c\), \(E\) violates uniqueness of \((a+1)x\).
+If \(r\le j_{0}<c\), the left of \(E\) divides \(W\) via \(u_1\), and
+its alternative either uses \(m\) or changes the \(x\) coefficient by
+\(a+1<p\). Thus \(0\le j_{0}<r\). If \(i\ge a\), G violates uniqueness
+of \(Z\). Thus \(1\le d\le a\).
+
+Subtract \(E\) from G:
+
+\[
+\begin{gathered}
+(j_{0}+1)z-(a+1-d)x=(B'-B)y+(l-\ell)m.
+\end{gathered}
+\]
+
+Put \(\Delta=B'-B\) and \(\tau=l-\ell\). The two pure powers on the left
+are positive, unique, and divide \(W\) via \(u_0\):
+\(j_{0}+1\le r\le c\) and \(1\le a+1-d\le a\). If \(\Delta,\tau\) are
+both nonnegative or both nonpositive, one pure power acquires a
+different factorization, impossible. Hence they have strictly opposite
+signs. If \(|\Delta|\le b\), then either
+
+\[
+\begin{gathered}
+(a+1-d)x+\Delta\,y=(j_{0}+1)z+(-\tau)m   (\Delta>0), \\
+(j_{0}+1)z+(-\Delta)y=(a+1-d)x+\tau\,m   (\Delta<0)
+\end{gathered}
+\]
+
+introduces \(m\) into a divisor of \(W\) via \(u_0\). Therefore
+\(|\Delta|\ge b+1\), and since \(B,B'\ge 1\),
+
+\[
+\begin{gathered}
+\max(B,B')\ge b+2. \qquad (2)
+\end{gathered}
+\]
+
+Interchanging \(y,z\) and \(P,Q\) gives from \(f_Z+x\) and \(f_Z+y\)
+
+\[
+\begin{gathered}
+(a+1)x+(b-i_{0})y=C\,z+\ell'\,m, \\
+e\,x+(b+1)y=C'\,z+l'\,m, \\
+0\le i_{0}<q, 1\le e\le a, C,C'\ge 1, \ell',l'\ge 0, \\
+\max(C,C')\ge c+2. \qquad (3)
+\end{gathered}
+\]
+
+\subsubsection{Closure}\label{closure}
+
+Choose the equation from \(E,G\) with larger \(B\) coefficient, and the
+analogous equation with larger \(C\) coefficient. They have the form
+
+\[
+\begin{gathered}
+\alpha\,x+\gamma\,z=B_{\ast}\,y+\eta\,m, \\
+\beta\,x+\delta\,y=C_{\ast}\,z+\theta\,m,
+\end{gathered}
+\]
+
+where \(1\le \alpha,\beta\le a+1\), \(\gamma\le c+1\),
+\(\delta\le b+1\), \(B_{\ast}\ge b+2,C_{\ast}\ge c+2\),
+\(\eta,\theta\ge 0\). Adding gives
+
+\[
+\begin{gathered}
+(\alpha+\beta)x=(B_{\ast}-\delta)y+(C_{\ast}-\gamma)z+(\eta+\theta)m.
+\end{gathered}
+\]
+
+Both \(y\) and \(z\) coefficients are strictly positive. By (1),
+\(0<\alpha+\beta\le 2a+2<p\). This violates uniqueness of that pure
+power of \(x\). Contradiction. Thus \(t\le 4\) in rank one, as claimed.
+QED.
+
+\section{Part III. Exclusion of the type-five
+triangle}\label{part-iii.-exclusion-of-the-type-five-triangle}
+
+\subsection{Local setup}\label{local-setup}
+
+Let \(S=\langle m,x,y,z\rangle\) be minimally generated with \(m\) its
+multiplicity, \(T=\langle x,y,z\rangle\) primitive and nonsymmetric,
+\(A=\operatorname{Ap}(S,m)\), \(F=F(S)\), \(W=F+m\). Assume \(S\)
+positioned, and the rank-two fiber of \(W\) is in the triangle case
+\(W-H_{1}\) in \(T\), with Herzog notation as in Part I. Then the
+triangle has type at most four. In fact \(h=F(T)-F\) has unique
+T-factorization of support exactly one.
+
+We use the positive presentation, pseudo-Frobenius degrees, triangle
+graph classification and boundary completeness of Part I. The exact-type
+theorem is derived below and does not assume the preliminary bound.
+
+Notation: critical relations
+
+\[
+\begin{gathered}
+p\,x=q\,y+r\,z, t\,y=s\,x+u\,z, v\,z=d\,x+e\,y, \\
+p=s+d, t=q+e, v=r+u,
+\end{gathered}
+\]
+
+all six parameters positive. (\(t\) here is the critical coefficient,
+not type.) Set
+
+\[
+\begin{gathered}
+H_{1}=p\,x+u\,z=d\,x+t\,y=q\,y+v\,z, \\
+H_{2}=p\,x+e\,y=t\,y+r\,z=s\,x+v\,z, \\
+\Delta=H_{2}-H_{1}=s\,x-q\,y=e\,y-u\,z=r\,z-d\,x>0, \\
+f_{1}=H_{1}-x-y-z, f_{2}=H_{2}-x-y-z=F(T).
+\end{gathered}
+\]
+
+Use \(A_{0},B_{0},C_{0}\) for the shift (denoted \(A,B,C\) in many of
+the older proofs). Write
+\(W=H_{1}+\operatorname{wt}(A_{0},B_{0},C_{0})\). The triangle vertices
+are
+
+\[
+\begin{gathered}
+U_{0}=(A_{0}+p,B_{0},C_{0}+u), V_{0}=(A_{0},B_{0}+q,C_{0}+v), J_{0}=(A_{0}+d,B_{0}+t,C_{0}).
+\end{gathered}
+\]
+
+The full fiber consists of these vertices and optional straight outward
+tails along the corresponding pure trades. The shift is unique;
+\(A_{0}<s,B_{0}<e,C_{0}<r\). Write \(\operatorname{wt}\) for dot product
+with \((x,y,z)\).
+
+\subsection{1. Exact type lemma and reduction to
+bounds}\label{exact-type-lemma-and-reduction-to-bounds}
+
+We first derive the assumptions used by the group-ring argument.
+
+Since \(W=H_1+\operatorname{wt}(A_0,B_0,C_0)\ge H_1\) and
+\(m<\min(x,y,z)<x+y+z\), we have explicitly
+\[
+ F(S)-f_1=W-m-(H_1-x-y-z)
+ =\operatorname{wt}(A_0,B_0,C_0)+x+y+z-m>0.
+\]
+Moreover \(F(S)\notin T\) because \(T\subseteq S\). Every gap of the
+numerical semigroup \(T\) lies below a pseudo-Frobenius number in the
+\(T\)-order. The preceding strict numerical inequality excludes \(f_1\),
+so \(f_2-F(S)\in T\). Denote this difference by \(h\). Put \(R_{0}=(A_{0}+1,B_{0}+1,C_{0}+1)\). The identity
+\(m=\operatorname{wt}(R_{0})+h-\Delta\) gives, in any factorization
+\((a,b,c)\) of \(h\),
+
+\[
+\begin{gathered}
+\operatorname{wt}(R_{0}+(a,b,c))=\Delta+m<\min(s\,x,e\,y,r\,z),
+\end{gathered}
+\]
+
+because \(m<x,y,z\) and each of the subtracted multiples in the three
+expressions for \(\Delta\) is positive. Consequently
+
+\[
+\begin{gathered}
+0\le a\le L_x=s-2-A_{0}, 0\le b\le L_y=e-2-B_{0}, 0\le c\le L_z=r-2-C_{0}.
+\end{gathered}
+\]
+
+Both \(h\) and \(\Delta+m\) have unique \(T\) factorizations: their
+weights are below every critical degree, so no presentation trade can
+occur. Using \(H_{1}+2Delta=s\,x+e\,y+r\,z\) gives
+
+\[
+\begin{gathered}
+f_{2}-m=\operatorname{wt}(L-(a,b,c)), W-2m=\operatorname{wt}(L-2(a,b,c)).
+\end{gathered}
+\]
+
+In particular \(h\ne 0\). Indeed \(h=0\) would make W-2m belong to
+\(T\). No half-box condition is needed.
+
+Use the divisor/reflection identity and exact boundary count of Part I.
+Write \(H=E\) minus (I union bar(I)), where bar denotes reflection
+across \(W+m\).
+
+The four boundary corner vectors are
+
+\[
+\begin{gathered}
+P_x=(0,B_{0}+q+1,C_{0}+1), P_y=(A_{0}+1,0,C_{0}+u+1), \\
+P_z=(A_{0}+d+1,B_{0}+1,0), R_{0}=(A_{0}+1,B_{0}+1,C_{0}+1).
+\end{gathered}
+\]
+
+They have unique \(T\) factorizations, no critical trade applies (use
+the strict shift bounds \(A_{0}\le s-2\), \(B_{0}\le e-2\),
+\(C_{0}\le r-2\)). They are outside \(D\) and every immediate decrement
+is in one of the three base boxes. Tails cannot cover a corner; Part I
+boundary completeness says these exhaust all possible minimal nondivisor
+weights \(\le W\). Distinctness follows from their unique
+factorizations.
+
+An explicit factorization of \(W+m\) is
+
+\[
+\begin{gathered}
+Q_{0}=(2A0+d+1+a,2B0+q+1+b,2C0+u+1+c).
+\end{gathered}
+\]
+
+All four corners divide \(Q_{0}\). The complements are
+
+\[
+\begin{gathered}
+Q_{0}-P_x=(2A0+d+1+a,B_{0}+b,C_{0}+u+c), \\
+Q_{0}-P_y=(A_{0}+d+a,2B0+q+1+b,C_{0}+c), \\
+Q_{0}-P_z=(A_{0}+a,B_{0}+q+b,2C0+u+1+c), \\
+Q_{0}-R_{0}=(A_{0}+d+a,B_{0}+q+b,C_{0}+u+c).
+\end{gathered}
+\]
+
+The last dominates \(R_{0}\). \(Q_{0}-P_x\) is outside \(D\) iff
+\(b+c>0\): if \(b>0\) it dominates \(P_z\), if \(c>0\) it dominates
+\(P_y\); if both zero it lies in \(U_{0}\). The other two cases follow
+cyclically. Thus \(R_{0}\) is in \(H\) always and \(P_x,P_y,P_z\) are in
+\(H\) respectively iff \(b+c,a+c,a+b\) are positive. All such corners
+are in A and their complements are in A. The minimal elements of \(H\)
+are exactly the minimal nondivisor weights in \(H\) (if a smaller
+T-nondivisor divides \(p\) in \(H\), it is in A by downward closure and
+hence in \(H\)). It follows that type is 4 for support one and 5 for
+support at least two. This proves the exact type characterization.
+Moreover \(R_{0}+(a,b,c)\) divides \(Q_{0}\), and both it and its
+complement \((A_{0}+d,B_{0}+q,C_{0}+u)\) dominate \(R_{0}\), so
+\(\Delta+m\) is in A; \(h\) divides it and is in A.
+
+Assume towards contradiction support \(\ge 2\). By cyclic
+permutation, take \(a,b>0\), \(c\ge 0\) (any two of three axes form a
+consecutive cyclic pair). This preserves the orientation
+\(H_{1}<H_{2}\). All four corner weights and their \(Q_{0}\) complements
+belong to A.
+
+The three f2-derived pseudo-Frobenius numbers are \(f_{2}-(L_i+1)g_i\),
+where \(g=(x,y,z)\). Hence the maximum exponent of \(g_i\) in any
+S-factorization of \(f_{2}\) equals \(L_i\): adding \(g_i\) to this
+\(\operatorname{PF}\) gives a factorization with \(L_i\) copies, and
+\(L_i+1\) would make the \(\operatorname{PF}\) a member of \(S\). Every
+factorization of \(f_{2}\) uses \(m\) (\(f_{2}\) is a \(T\) gap). The
+\(T\) part of a factorization with \(m\) coefficient one must be
+\(v_{0}=L-(a,b,c)\), since every \(T\) factorization of \(f_{2}-m\) is
+bounded by \(L\) and no trade is possible in that box (\(x<s\), \(y<e\),
+\(z<r\)). For an index \(i\) with \(h_i>0\), choose a factorization
+attaining \(L_i\). Its \(m\) coefficient \(lambda_i\ge 2\). The positive
+part of its T-vector minus \(v_{0}\) is bounded by h's factorization and
+hence has weight in A. The negative part must be supported on both other
+axes: if on at most one, its pure weight divides \(W\), belongs to A,
+and the two part weights differ by the positive multiple (lambda\_i-1)m,
+impossible. Therefore it has the form
+
+\[
+\begin{gathered}
+n_{ij}\,g_j+n_{ik}\,g_k=h_i\,g_i+(lambda_i-1)\,m, \\
+1\le n_{ij}\le L_j-h_j, 1\le n_{ik}\le L_k-h_k.
+\end{gathered}
+\]
+
+The left side is outside A, hence outside \(D\). Checking the three base
+boxes forces
+
+\[
+\begin{gathered}
+i=x: n_{xy}\ge B_{0}+q+1, n_{xz}\ge C_{0}+1; \\
+i=y: n_{yx}\ge A_{0}+1, n_{yz}\ge C_{0}+u+1; \\
+i=z: n_{zx}\ge A_{0}+d+1, n_{zy}\ge B_{0}+1.
+\end{gathered}
+\]
+
+For example, \(n_{xy}\le B_{0}+q\) would fit \(V_{0}\), and
+\(n_{xz}\le C_{0}\) would fit \(J_{0}\); the other checks are immediate
+from the same three boxes. Comparing lower and upper bounds, using
+\(a,b>0\), gives the following \(\,only\,\) numerical bounds needed in
+the residue argument:
+
+\[
+\begin{gathered}
+s\ge 2A0+a+3, \\
+e\ge 2B0+q+b+3, \\
+r\ge 2C0+u+c+3. \qquad (1)
+\end{gathered}
+\]
+
+If \(c>0\), the \(n_{zx}\) bound strengthens the first to
+
+\[
+\begin{gathered}
+s\ge 2A0+d+a+3. \qquad (2)
+\end{gathered}
+\]
+
+These inequalities imply \(Q_{0,x}\le p-2\), \(Q_{0,y}\le e-2\),
+\(Q_{0,z}\le r-2\). In particular \(W+m\) has no pure trade at \(Q_{0}\)
+and no mixed \(X\) or \(Z\) trade, only possibly mixed \(Y\). If
+\(c>0\), (2) gives \(Q_{0,x}\le s-2\) so \(Q_{0}\) is its only
+factorization.
+
+\subsection{2. Canonical divisor boxes}\label{canonical-divisor-boxes}
+
+Every \(T\) element has a unique factorization \((i,j,k)\) in the normal
+form
+
+\[
+\begin{gathered}
+i\ge 0, 0\le j<t, 0\le k<v, \quad\text{and}\quad  (j<q \quad\text{or}\quad  k<r).
+\end{gathered}
+\]
+
+Indeed, the three replacements of \(y^t\), \(z^v\), \(y^q\) \(z^r\) by
+their complementary sides increase \(i\) and terminate at fixed weight.
+The possible normal pairs \((j,k)\) number \(t\,v-e\,u=x\). Since \(T\)
+is primitive, every residue mod \(x\) occurs. The \(x\) pairs therefore
+have distinct residues, proving uniqueness. Alternatively, a normal
+vector with \(i=0\) is isolated in the presentation graph. Two such
+vectors of the same residue would yield a different factorization of the
+larger one by adding copies of \(x\) to the smaller. This proves residue
+uniqueness without invoking the determinant count. This is the classical
+\(\operatorname{Ap}(T,x)\) normal form.
+
+For a divisor of \(W\), its normal vector must be dominated by a \(W\)
+factorization (add a factorization of its complementary divisor). By
+(1), \(C_{0}+u<r\) and \(B_{0}+q<e\). Thus no \(X\) tail from \(U_{0}\)
+and no \(Z\) tail from \(V_{0}\); the \(Y\) tail from \(J_{0}\), if any,
+adds no canonical vector beyond \(J_{0}\), since \(j<t\) and the other
+coordinates decrease. Partition the normal vectors for \(D\) into the
+following disjoint inclusive boxes (empty intervals contribute zero):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+x coordinate i
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+y coordinate j
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+z coordinate k
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\,\ldots\,A_{0}\) & \(0\,\ldots\,q-1\) & \(0\,\ldots\,v-1\) \\
+\(0\,\ldots\,A_{0}\) & \(q\,\ldots\,B_{0}+q\) & \(0\,\ldots\,r-1\) \\
+\(0\,\ldots\,A_{0}\) & \(B_{0}+q+1\,\ldots\,t-1\) &
+\(0\,\ldots\,C_{0}\) \\
+\(A_{0}+1\,\ldots\,A_{0}+d\) & \(0\,\ldots\,t-1\) &
+\(0\,\ldots\,C_{0}\) \\
+\(A_{0}+1\,\ldots\,A_{0}+d\) & \(0\,\ldots\,B_{0}\) &
+\(C_{0}+1\,\ldots\,C_{0}+u\) \\
+\(A_{0}+d+1\,\ldots\,A_{0}+p\) & \(0\,\ldots\,B_{0}\) &
+\(0\,\ldots\,C_{0}+u\) \\
+\end{longtable}
+
+All entries follow by clipping \(U_{0},V_{0},J_{0}\) to the normal
+region. The inequalities in (1) ensure all required comparisons.
+
+For \(E\), if \(Q_{0,x}<s\) there is only \(Q_{0}\), so its normal
+vectors form its entire box. If \(Q_{0,x}\ge s\), the mixed \(Y\) trade
+at \(Q_{0}\) goes to \((Q_{0,x}-s,Q_{0,y}+t,Q_{0,z}-u)\). Thereafter
+\(x<d\), \(z<r\) and no other direction is possible: mixed \(Z\) needs
+\(x\ge d\), mixed \(X\) needs \(z\ge r\), pure \(X\) or \(Z\) are
+impossible. Further \(Y\) moves only decrease \(x,z\) and increase
+\(y\). Hence the canonical vectors for \(E\) are the \(Q_{0}\) box and
+the additional disjoint box
+
+\[
+\begin{gathered}
+i=0\,\ldots\,Q_{0,x}-s, j=Q_{0,y}+1\,\ldots\,t-1, k=0\,\ldots\,Q_{0,z}-u. \qquad (3)
+\end{gathered}
+\]
+
+The latter can occur only when \(c=0\). The part of \(I=D\) intersection
+\(E\) in the \(Q_{0}\) box consists of these five disjoint boxes:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+i
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+j
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+k
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\,\ldots\,A_{0}\) & \(0\,\ldots\,B_{0}+q\) &
+\(0\,\ldots\,Q_{0,z}\) \\
+\(0\,\ldots\,A_{0}\) & \(B_{0}+q+1\,\ldots\,Q_{0,y}\) &
+\(0\,\ldots\,C_{0}\) \\
+\(A_{0}+1\,\ldots\,A_{0}+d\) & \(0\,\ldots\,Q_{0,y}\) &
+\(0\,\ldots\,C_{0}\) \\
+\(A_{0}+1\,\ldots\,A_{0}+d\) & \(0\,\ldots\,B_{0}\) &
+\(C_{0}+1\,\ldots\,C_{0}+u\) \\
+\(A_{0}+d+1\,\ldots\,Q_{0,x}\) & \(0\,\ldots\,B_{0}\) &
+\(0\,\ldots\,C_{0}+u\) \\
+\end{longtable}
+
+Indeed \(Q_{0,x}\ge A_{0}+d\), \(Q_{0,y}\ge B_{0}+q\),
+\(Q_{0,z}\ge C_{0}+u\), \(Q_{0,x}<p\), \(Q_{0,y}<e\), \(Q_{0,z}<r\). In
+the extra box (3), the intersection with \(D\) is exactly the same
+\(x,y\) ranges with \(k=0\,\ldots\,C_{0}\), because \(y>B_{0}+q\),
+\(x<d\), and \(Q_{0,z}-u\ge C_{0}\). This proves all box descriptions
+without numerical enumeration.
+
+\subsection{3. Exact group-ring numerator (the decisive
+step)}\label{exact-group-ring-numerator-the-decisive-step}
+
+Work in the group ring $\mathbb Z[\mathbb Z/m\mathbb Z]$, writing \(\tau\) for its generator
+\((\tau^m=1)\). Let \(X=\tau^x,Y=\tau^y,Z=\tau^z\), and let
+\(B_g=(1-X)(1-Y)(1-Z)\). For a finite set \(L\) of weights define
+\(P_L=\sum_{n\in L}\tau^n\). Use formal monomials
+
+\[
+\begin{gathered}
+A=X^{A_{0}+1}, B=Y^{B_{0}+1}, C=Z^{C_{0}+1}, \\
+D_{0}=X^d, Q=Y^q, U=Z^u, \\
+H=X^a, J=Y^b, K=Z^c, P=A\,B\,C\,H\,J\,K.
+\end{gathered}
+\]
+
+In the following expressions capital \(D_{0},Q,U,H,J,K\) are formal
+monomials, not sets or vertices. By
+\(m=\operatorname{wt}(R_{0})+h-\Delta\), \(P=\tau^\Delta\). Thus
+
+\[
+\begin{gathered}
+S_{0}=X^s=Q\,P, E_{0}=Y^e=U\,P, R_{1}=Z^r=D_{0}\,P.
+\end{gathered}
+\]
+
+Let \(X_{0}=A^2\,D_{0}\,H\), \(Y_{0}=B^2\,Q\,J\), \(Z_{0}=C^2\,U\,K\).
+These equal \(X^{Q_{0,x}+1}\), \(Y^{Q_{0,y}+1}\), \(Z^{Q_{0,z}+1}\).
+
+For a box the numerator \(B_g\,P_{box}\) is a product of differences of
+powers, by finite geometric sums. \textbf{No division in the group ring
+is performed.} From Section 2 the base numerators are
+
+\[
+\begin{gathered}
+N_D = (1-A)(1-Q)(1-R_{1}\,U) \\
++ (1-A)(Q-B\,Q)(1-R_{1}) \\
++ (1-A)(B\,Q-Q\,E_{0})(1-C) \\
++ (A-A\,D_{0})(1-Q\,E_{0})(1-C) \\
++ (A-A\,D_{0})(1-B)(C-C\,U) \\
++ (A\,D_{0}-A\,S_{0}\,D_{0})(1-B)(1-C\,U).
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+N_E = (1-X_{0})(1-Y_{0})(1-Z_{0}).
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+N_I = (1-A)(1-B\,Q)(1-Z_{0}) \\
++ (1-A)(B\,Q-Y_{0})(1-C) \\
++ (A-A\,D_{0})(1-Y_{0})(1-C) \\
++ (A-A\,D_{0})(1-B)(C-C\,U) \\
++ (A\,D_{0}-X_{0})(1-B)(1-C\,U).
+\end{gathered}
+\]
+
+The correct identity for the actual Apéry set is
+
+\[
+\begin{gathered}
+P_A = P_D + P_E - P_I - \tau^{W+m} P_I(\tau^{-1}).
+\end{gathered}
+\]
+
+Do NOT replace the last two terms by -2P\_I: this replacement is valid
+only for cardinalities, not for residue polynomials. Since
+\(B_g(\tau^-1)=-(XYZ)^{-1}\) Bden(tau) and \(\tau^{W+m}\)
+\(XYZ=X0Y0Z0\), the numerator equals
+
+\[
+\begin{gathered}
+N = N_D+N_E-N_I+X_{0}\,Y_{0}\,Z_{0}\,N_I(\operatorname{inv}), \qquad (4)
+\end{gathered}
+\]
+
+where \(\operatorname{inv}\) inverts all formal monomials. In the branch
+(3), add to \(N_E\) and \(N_I\) respectively
+
+\[
+\begin{gathered}
+N_{E,e}=(1-X_{0}/S_{0})(Y_{0}-Q\,E_{0})(1-C^2), \\
+N_{I,e}=(1-X_{0}/S_{0})(Y_{0}-Q\,E_{0})(1-C),
+\end{gathered}
+\]
+
+because \(c=0\). Their correction to (4) vanishes:
+\(N_{E,e}-N_{I,e}=(1-X_{0}/S_{0})(Y_{0}-Q\,E_{0})\) C(1-C), while X0Y0Z0
+Ie(inv) is its negative, using \(S_{0}\,U=Q\,E_{0}\). Thus (4) holds in
+every case after the displayed substitutions.
+
+Since A contains precisely one element in each residue,
+\(P_{\mathcal A}=\sum_{i=0}^{m-1}\tau^i\), annihilated by 1-X. Therefore
+\(N=0\) in the group ring is necessary.
+
+Expand (4), substituting \(S_{0}=QP\), \(E_{0}=UP\), \(R_{1}=D0P\). The
+exact expansion is the sum of the following ten positive monomials minus
+the ten negative monomials:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+positive
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+negative
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(A^2 B C H D_{0} U\) & \(A^2 B^2 C^2 H J K D_{0} Q U\) \\
+\(A^2 B H J D_{0}\) & \(A^2 B H D_{0}\) \\
+\(A^2 C H K D_{0} U\) & \(A^2 C H D_{0} U\) \\
+\(A B^2 C J D_{0} Q\) & \(A B^2 J D_{0} Q\) \\
+\(A B^2 H J D_{0} Q\) & \(A B H J D_{0}\) \\
+\(A B C^2 K Q U\) & \(A C^2 K U\) \\
+\(A C^2 H K U\) & \(A C H K U\) \\
+\(B^2 C J K Q\) & \(B^2 C J Q\) \\
+\(B C^2 J K Q U\) & \(B C^2 K Q U\) \\
+\(1\) & \(B C J K Q\) \\
+\end{longtable}
+
+If \(c=0\) \((K=1)\), rows 3 and 8 of both columns cancel, leaving eight
+positive and eight negative terms. All formal coefficients here are
+integers ±1. The supplementary checker independently expands (4) and
+checks this list and branch cancellation by exact sparse Laurent
+arithmetic.
+
+\subsection{4. A negative residue that no positive term can
+cancel}\label{a-negative-residue-that-no-positive-term-can-cancel}
+
+The negative monomial \(M=ABHJD_0\) has vector
+
+\[
+\begin{gathered}
+T^*=(A_{0}+1+a+d,B_{0}+1+b,0).
+\end{gathered}
+\]
+
+This target has a geometric origin shared with the star proof. The
+first intersection box is
+\([0,A_0]\times[0,B_0+q]\times[0,Q_{0,z}]\). Its exterior upper corner
+\(c_*=(A_0+1,B_0+q+1,Q_{0,z}+1)\) has sign \(-1\) in \(N_I\).
+The reflected contribution in (RG) sends it to
+\[
+ (Q_{0,x}+1,Q_{0,y}+1,Q_{0,z}+1)-c_*
+ =(A_0+1+a+d,B_0+1+b,0)=T^*.
+\]
+Equivalently the Laurent monomial is \(X_0Y_0Z_0/(ABQZ_0)=ABHJD_0\).
+The explicit expansion shows that it survives with coefficient \(-1\)
+in both support cases; its geometric origin alone would not ensure
+survival. We show that no positive monomial has its residue. For clarity write \(A_{0}=A_a\),
+\(B_{0}=B_b\), \(C_{0}=C_c\) just in the following table (these are
+integer shifts, not monomials). For every positive term take its
+exponent vector minus \(T^*\). In the last row only, add the vector
+
+\[
+\begin{gathered}
+M_z=(A_a+1+a+d,B_b+1+b,C_c+1+c-r),
+\end{gathered}
+\]
+
+of weight \(m\) (from \(\Delta=r\,z-d\,x\) and the formula for \(m\)).
+This preserves the residue and gives the displayed difference. All
+entries use the positive terms in the order of the preceding table.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2083}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2083}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+row
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+signed difference vector
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+box bounding positive part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+box bounding negative part
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \((A_a+1,-b,C_c+u+1)\) & \(P_y\) & \(J_{0}\) \\
+2 & \((A_a+1,0,0)\) & \(U_{0}\) & \(U_{0}\) \\
+3 & \((A_a+1,-B_b-1-b,C_c+u+1+c)\) & \(Q_{0}-P_z\) & \(J_{0}\) \\
+4 & \((-a,B_b+q+1,C_c+1)\) & \(P_x\) & \(U_{0}\) \\
+5 & \((0,B_b+q+1,0)\) & \(J_{0}\) & \(U_{0}\) \\
+6 & \((-d-a,q-b,2Cc+u+2+c)\) & \(V_{0}\) & \(Q_{0}-P_x\) \\
+7 & \((-d,-B_b-1-b,2Cc+u+2+c)\) & \(V_{0}\) & \(J_{0}\) \\
+8 & \((-A_a-1-d-a,B_b+q+1,C_c+1+c)\) & \(Q_{0}-P_z\) & \(U_{0}\) \\
+9 & \((-A_a-1-d-a,q,2Cc+u+2+c)\) & \(V_{0}\) & \(U_{0}\) \\
+10 & \((0,0,-(r-C_c-1-c))\) & \(U_{0}\) & \(V_{0}\) \\
+\end{longtable}
+
+All the box apex weights are in Apéry: \(U_{0},V_{0},J_{0}\) represent
+\(W\); \(P_x,P_y\) and \(Q_{0}-P_x,Q_{0}-P_z\) are among the effective
+corners and complements. Thus every weight of a positive or negative
+part in the table belongs to Apéry by downward closure. Check the box
+inequalities directly from (1), (2) when \(c>0\), and \(a,b>0\). For
+example, row 6 has positive part \((0,\max(q-b,0),2Cc+u+2+c)\) \(\le\)
+\(V_{0}\) because \(2Cc+u+2+c\le r-1\); negative part
+\((d+a,\max(b-q,0),0)\) \(\le\) \(Q_{0}-P_x\) because
+\(d+a\le 2Aa+d+1+a\) and \(\max(b-q,0)\le B_b+b\). Row 3 and row 8 are
+required only for \(c>0\); both positive parts fit \(Q_{0}-P_z\) since
+\(a,b\ge 1\). All other comparisons are immediate in the displayed
+boxes. For row 10 the exponent \(r-C_c-1-c\) is positive and less than
+\(r\), hence also fits \(V_{0}\).
+
+Every signed vector is nonzero and \textbf{each absolute coordinate is
+strictly below its corresponding critical threshold p,t,v}. These bounds
+follow from (1) and the displayed positive integer assumptions. For
+\(x\) the largest magnitude is \(A_a+1+d+a\) \(<\) \(s+d\); for \(y\)
+the relevant bounds are \(B_b+1+b<t\) and \(B_b+q+1<t\); for \(z\) the
+largest displayed positive bound \(2Cc+u+2+c<r\le v\), and the last
+exponent is positive \(<r\). The supplementary checker additionally
+verifies all these inequalities coefficient by coefficient after
+substituting \(s=2Aa+a+3+slack\) (\(+d\) if \(c>0\)),
+\(e=2Bb+q+b+3+slack\), \(r=2Cc+u+c+3+slack\), all slack variables
+nonnegative. It does not use a finite parameter domain.
+
+If a positive monomial had the residue of \(M^*\), the signed vector for
+its row would have weight zero mod \(m\). The two part weights lie in
+Apéry and thus must be equal. But a nonzero signed vector in three
+coordinates has disjoint positive/negative supports, so at least one
+side is empty or consists of a single generator. In the empty case
+equality is impossible by positivity. In the single-generator case its
+coefficient is positive and strictly less than the critical exponent,
+contradicting the defining minimality of that critical relation in
+\(T\). This establishes that all positive terms have different residues
+from \(M^*\).
+
+Hence the coefficient of \(\tau^{\operatorname{wt}(T^*)}\) in the group
+ring numerator \(N\) is strictly negative (at least the term \(-M^*\),
+perhaps further negative terms, and no positive term). This contradicts
+\(N=0\). QED.
+
+\subsection{5. Conclusion and scope}\label{conclusion-and-scope}
+
+Support \(\ge 2\) is impossible for a positioned triangle with \(W\) in
+Apéry; \(h\) is nonzero, so its support is exactly one, and the exact
+type established in Section 1 is 4. This finishes the triangle
+conditional on the prior graph/boundary lemmas. The proof is independent
+of any multiplicity enumeration or R2-strong. It does not exclude
+triangles of type four. The star is treated in Parts IV and \(V\).
+
+\section{Part IV. Exact star type and the two mixed
+omissions}\label{part-iv.-exact-star-type-and-the-two-mixed-omissions}
+
+\subsection{Preliminary reduction of the
+star}\label{preliminary-reduction-of-the-star}
+
+Use the Part I star notation, with \(a=Kx=p-1-A\), \(b=Ky=t-1-B\),
+\(c=Kz=v-1-C\). Write \(P=A_y,Q=A_z,R=B_x,U=B_z,V=Z\). Type 5 requires
+four distinct effective candidates. The triple exclusion means that
+\(A_z\) and \(B_z\) must be effective, and exactly two of
+\(\{A_y,B_x,Z\}\) are effective. Thus there are only three omissions:
+\(A_y\), \(B_x\), or \(Z\). No claim that all three configurations
+exist.
+
+\subsection{Both f1 and f2 must be in
+S}\label{both-f1-and-f2-must-be-in-s}
+
+If \(A=p-1\), \(A_z=p\,x+(C-r+1)z=q\,y+Z\), so \(A_z\) is not a minimal
+T-nondivisor (\(Z\) is outside \(D\)). If \(C=v-1\),
+\(A_z=(A+1)x+u\,z=(A-s+1)x+t\,y\), strictly dominating \(B_x\) since
+\(B+1<t\). Both contradict \(A_z\) effective. Hence \(Kx,Kz\ge 1\).
+Since \(B_z\) and \(A_z\) are effective, adding \(Kx\,x\) or \(Ky\,y\)
+to their \(\operatorname{PF}\) complements forces \(f_{1},f_{2}\) in
+\(S\). If both \(A_y\) and \(B_x\) are effective then
+\(\Delta=f_{2}-f_{1}\) is outside \(S\), by \(\operatorname{PF}\)
+incomparability. In particular all star type-five cases satisfy
+\(F(S)<F(T)\). The preliminary theorem has already excluded type six.
+
+\subsection{Disjoint maxima}\label{disjoint-maxima}
+
+If \(A_y\) and \(B_z\) are effective, \(\max\) \(x\) and \(\max\) \(z\)
+of \(f_{1}\) factorizations equal \(Kx-1\) and \(Kz-1\). They cannot be
+attained together: using \(f_{1}=(p-1)x-y+(u-1)z\), that would express
+\(A_z=(A+1)x+(C-r+1)z\) as \((j+1)y+\lambda\,m\), \(\lambda\ge 1\),
+contradicting \(A_z\) in A. In particular \(Kx,Kz\ge 2\). If \(A_z\) and
+\(B_x\) are effective, \(\max\) \(y\) and \(\max\) \(z\) of \(f_{2}\)
+equal \(Ky-1,Kz-1\) and cannot be attained together: use
+\(f_{2}=-x+(t-1)y+(r-1)z\) to express \(B_z\) as \((i+1)x+\lambda\,m\).
+Thus \(Ky,Kz\ge 2\) in this case.
+
+\subsection{Exact star type: setup and
+dependencies}\label{exact-star-type-setup-and-dependencies}
+
+\(S=\langle m,x,y,z\rangle\) minimal, positioned; \(m<\min(x,y,z)\),
+\(F=F(S)\), \(W=F+m\), \(\operatorname{Ap}=\operatorname{Ap}(S,m)\).
+\(T=\langle x,y,z\rangle\) primitive nonsymmetric, with classical
+positive Herzog presentation
+
+\[
+\begin{gathered}
+p\,x=q\,y+r\,z, t\,y=s\,x+u\,z, v\,z=d\,x+e\,y, \\
+p=s+d, t=q+e, v=r+u.
+\end{gathered}
+\]
+
+Orient the two \(\operatorname{PF}\) numbers \(f_{1}<f_{2}\);
+\(\Delta=f_{2}-f_{1}=s\,x-q\,y=e\,y-u\,z=r\,z-d\,x>0\). Formulas:
+
+\[
+\begin{gathered}
+f_{1}=-x+(q-1)y+(v-1)z=(p-1)x-y+(u-1)z=(d-1)x+(t-1)y-z, \\
+f_{2}=(s-1)x-y+(v-1)z=-x+(t-1)y+(r-1)z=(p-1)x+(e-1)y-z.
+\end{gathered}
+\]
+
+Use the nonsymmetric graph classification and boundary coverage proved
+in Part I. In the two-arm star, \(W=A\,x+B\,y+C\,z\), the central
+factorization is \((A,B,C)\), \(s\le A<p\), \(q\le B<e\),
+\(\max(r,u)\le C<v\). Its immediate \(X\) and \(Y\) arms are
+\((A+p,B-q,C-r),(A-s,B+t,C-u)\); subsequent arms increase one pure
+coordinate and decrease the other two. Write \(a=p-1-A\), \(b=t-1-B\),
+\(c=v-1-C\), \(k_b=b-q=e-1-B\). Here \(a,b,c\) are deficits, not
+generators. We work with \(a,c\ge 1\) and \(f_{1},f_{2}\) in \(S\), as
+is guaranteed in all remaining type-five cases (see the preceding
+preliminary reduction). Thus \(b\ge q\), \(a\le d-1\), \(b\le e-1\),
+\(c\le \min(r,u)-1\). The five boundary weights, denoted \(P,Q,R,U,V\),
+respectively \(A_y,A_z,B_x,B_z,Z\), are
+
+\[
+\begin{gathered}
+P=(A+1)x+(B-q+1)y\qquad W-P=f_{1}-c\,z \\
+Q=(A+1)x+(C-r+1)z\qquad W-Q=f_{2}-b\,y \\
+R=(A-s+1)x+(B+1)y\qquad W-R=f_{2}-c\,z \\
+U=(B+1)y+(C-u+1)z\qquad W-U=f_{1}-a\,x \\
+V=(C+1)z\qquad W-V=f_{2}-a\,x-k_b\,y.
+\end{gathered}
+\]
+
+All five are outside \(D=D_T(W)\). They have unique factorizations in
+\(T\): each indicated vector is below its pure thresholds and has no
+applicable mixed trade. For \(P\) use \(B-q+1\le B<e\); \(R\) has
+\(A-s+1\le d-1\); \(Q\) has \(C-r+1\le u-1\); \(U\) has
+\(C-u+1\le r-1\); \(V\) has \(C+1<v\). Thus distinct. Each immediate
+coordinate decrement is covered by the center or corresponding immediate
+arm: \(P,Q\) decrement \(x\) \(\to\) center, \(y\) or \(z\) respectively
+\(\to\) \(X\) arm; \(R,U\) decrement \(y\) \(\to\) center, \(x\) or
+\(z\) respectively \(\to\) \(Y\) arm; \(V\) decrement \(z\) \(\to\)
+center. They are minimal T-nondivisors. Boundary coverage from Part I
+shows these exhaust the possible minimal nondivisors \(\le W\). (If some
+exceed \(W\) they cannot be in Ap.)
+
+By the exact boundary count of Part I, these five corners are
+effective precisely when in \(\operatorname{Ap}\); this is equivalent to
+their W-complements being non-Frobenius pseudo-Frobenius numbers.
+
+\subsection{The gap difference and its
+box}\label{the-gap-difference-and-its-box}
+
+Because \(F\) is a T-gap, it is dominated by at least one of
+\(f_{1},f_{2}\) in \(T\) order (extend a gap by \(T\) until a maximal
+gap). Select such \(f_i\) and put \(h=f_i-F\) in \(T\). Since \(f_i\) in
+\(S\) and \(F\) outside \(S\), \(h\ne 0\). Take a T-factorization
+\((i,j,l)\) of \(h\); use modes 1 and 2 for \(f_{1}\) and \(f_{2}\)
+respectively. Then
+
+\[
+\begin{gathered}
+\text{Mode 1:}\quad m=P-c\,z+h, W_E=W+m=\operatorname{wt}(2A+1+i, 2B-q+1+j, C-c+l) \\
+\text{Mode 2:}\quad m=R-c\,z+h, W_E=W+m=\operatorname{wt}(2A-s+1+i, 2B+1+j, C-c+l).
+\end{gathered}
+\]
+
+Let \((X,Y,Z_{0})\) denote the explicit \(W_E\) vector (\(Z_{0}\) is a
+coordinate, not the corner \(V\)). It has \(X>A\), \(Y>B\),
+\(Z_{0}\ge C-r+1,C-u+1\) since \(c\le r-1,u-1\). No factorization of
+\(W+m\) can dominate a factorization of \(W\) (otherwise \(m\) in
+\(T\)). Comparing with the center and immediate arms gives \(Z_{0}<C\),
+\(X<A+p\), \(Y<B+t\). In particular
+
+\[
+\begin{gathered}
+\text{Mode 1:}\quad 0\le i\le a-1, 0\le j\le b+q-1, 0\le l\le c-1; \\
+\text{Mode 2:}\quad 0\le i\le a+s-1, 0\le j\le b-1, 0\le l\le c-1.
+\end{gathered}
+\]
+
+Each vector in the first box has \(x\) exponent \(<d\), \(y\) exponent
+\(<t\), \(z\) exponent \(<r,u\); in the second, \(x\) exponent \(<p\),
+\(y\) exponent \(<e\), \(z\) exponent \(<r,u\). No trade of the
+presentation can be applied to either vector, so the factorization of
+\(h\) is unique. Also \(h\) divides \(W_E\), and \(W_E-h\) has the same
+displayed factorization with \(i=j=l=0\), which dominates all four mixed
+corners and hence is outside \(D\). Thus \(h\) belongs to
+\(\operatorname{Ap}\).
+
+\subsection{Four exact mixed-corner
+tests}\label{four-exact-mixed-corner-tests}
+
+The explicit \(W_E\) vector dominates all four mixed corner vectors, so
+they lie in \(E\). Compare their complementary vectors to the downset of
+W's arms. Since membership of a weight in \(D\) is equivalent to
+\(\,every\,\) factorization being covered by a \(W\) factorization, it
+suffices to use the displayed vector. Mode 1 complements:
+
+\[
+\begin{gathered}
+W_E-P : (A+i, B+j, C-c+l) \\
+W_E-Q : (A+i, 2B-q+1+j, r-c-1+l) \\
+W_E-R : (A+s+i, B-q+j, C-c+l) \\
+W_E-U : (2A+1+i, B-q+j, u-c-1+l).
+\end{gathered}
+\]
+
+First belongs to \(D\) iff \(i=j=0\) (center; \(z\) too high for arms).
+Second has \(y>B\), \(x\ge A>A-s\), so outside \(D\). Third has \(x>A\),
+\(z\) too high for \(X\) arm, hence outside \(D\). Fourth has \(x>A\)
+and is covered exactly if \(j=l=0\), by the immediate \(X\) arm using
+\(X<A+p\). Mode 2 complements:
+
+\[
+\begin{gathered}
+W_E-P : (A-s+i, B+q+j, C-c+l) \\
+W_E-Q : (A-s+i, 2B+1+j, r-c-1+l) \\
+W_E-R : (A+i, B+j, C-c+l) \\
+W_E-U : (2A-s+1+i, B+j, u-c-1+l).
+\end{gathered}
+\]
+
+First has \(y>B,z\) too high for \(Y\) arm; fourth \(x>A,y\ge B>B-q\);
+both outside \(D\). Second lies in \(D\) iff \(i=l=0\) (immediate \(Y\)
+arm; use \(Y<B+t\)). Third belongs to \(D\) iff \(i=j=0\). Thus the
+effective-corner table is
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+corner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mode 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mode 2
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(P\) & \(i+j>0\) & always \\
+\(Q\) & always & \(i+l>0\) \\
+\(R\) & always & \(i+j>0\) \\
+\(U\) & \(j+l>0\) & always \\
+\end{longtable}
+
+\subsection{Exact pure-z test}\label{exact-pure-z-test}
+
+The signed representation of \(W_E-V\) is \((X,Y,l-c-1)\). If \(X\ge p\)
+or \(Y\ge t\) or (\(X\ge d\) and \(Y\ge e\)), a single respective trade
+to the side containing \(z\) makes this representation nonnegative,
+since \(r,u,v\ge c+1\). If none holds, the first two coordinates are in
+the canonical \(L\) region \(0\le X<p,0\le Y<t\), \(X<d\) or \(Y<e\). In
+this region the pairs represent distinct residues modulo \(z\) (reduce
+any nonnegative \(x,y\) pair by \(X,Y,Z\) trades increasing \(z\); every
+residue occurs by \(\gcd(x,y,z)=1\), and \(|L|=pt-qs=z\)). Therefore a
+negative \(z\) coordinate means a T-gap. Consequently
+
+\(V\) divides \(W_E\) iff \(X\ge p\) or \(Y\ge t\) or (\(X\ge d\) and
+\(Y\ge e\)).
+
+If \(V-m\) in \(T\), a factorization cannot use \(z\), since \(V-z\)
+divides \(W\) and then would be outside \(\operatorname{Ap}\). Write
+\(V=m+I\,x+J\,y\), \(I,J\ge 0\). Substitute the corresponding formula
+for \(m\). This expresses (v-l)z as a nonnegative combination of \(x,y\)
+with positive coefficients from the center. Critical minimality of \(v\)
+implies \(l=0\). The \(x,y\) factorization of \(v\,z\) is uniquely
+\((d,e)\), since the presentation graph of this critical degree has
+exactly the two vertices \((0,0,v)\) and \((d,e,0)\), each admitting
+only the \(Z\) trade. Comparison yields:
+
+\[
+\begin{gathered}
+\text{Mode 1:}\quad V-m \in  T \Longleftrightarrow  l=0, a-s-i\ge 0, b-j\ge 0; \\
+\text{Mode 2:}\quad V-m \in  T \Longleftrightarrow  l=0, a-i\ge 0, b-q-j\ge 0.
+\end{gathered}
+\]
+
+The converses follow by substitution. Since \(V\) outside \(D\),
+positioning makes \(V\) effective iff it lies in \(E\) and \(V-m\)
+outside \(T\), by the two-divisor criterion. If \(V\) lies in \(E\),
+\(V-m\) in \(S\) would imply \(V-m\) in \(T\) (add \(W_E-V\) to reach
+\(W\)). Thus these two threshold tests completely decide the fifth
+indicator. The type is one plus the sum of the five indicators. No
+assumption of existence of rank-two Apery examples, nor of R2-strong.
+
+\subsection{Consequences for type
+five}\label{consequences-for-type-five}
+
+For a star of type five, the Part I triple exclusion lemma implies that
+\(Q,U\) must be effective, and exactly two of \(P,R,V\). From the table,
+omitting \(P\) forces mode 1, \(i=j=0\), \(1\le l\le c-1\),
+i.e.~\(h=l\,z\), \(F=f_{1}-l\,z\), \(P=m+(c-l)\,z\). Omitting \(R\)
+forces mode 2, \(i=j=0\), \(F=f_{2}-l\,z\), \(R=m+(c-l)\,z\). In
+particular the omitted mixed corner has a representation using exactly
+one \(m\); no alternative gap domination mode is possible. If omitting
+\(V\), all mixed corners effective and mode 1 requires \(i+j>0,j+l>0\);
+mode 2 requires \(i+j>0,i+l>0\). These formulas directly generate
+candidate \(m\) from bounded \(h\) boxes for each fixed \(T\) and
+center, rather than a scan of all \(m\). The following sections derive
+the two contradictions and the residual system.
+
+\subsection{Exclusion of the two mixed
+omissions}\label{exclusion-of-the-two-mixed-omissions}
+
+Continue with the notation and hypotheses of the exact star type
+subsection above. Assume positioned type five in the two-arm star; by
+the Part I triple exclusion lemma, \(Q,U\) effective and exactly two of
+\(P,R,V\) effective. The effective complements give \(f_{1},f_{2}\) in
+\(S\), \(a,c\ge 1\) as proved in the preliminary reduction. More
+explicitly if \(a=0\), \(Q\) rewrites to \(q\,y+V\), and if \(c=0\),
+\(Q\) rewrites to \((A-s+1)x+t\,y\), dominating \(R\); in both cases
+\(Q\) cannot be a minimal nondivisor. For omissions \(P\) or \(R\),
+\(c\ge 2\): in the first, the maxima of \(y,z\) exponents of \(f_{2}\)
+equal \(b-1,c-1\) from the \(\operatorname{PF}\) property of
+\(W-Q,W-R\), and cannot be simultaneous because \(U\) would have an
+m-factorization (use \(f_{2}=-x+(t-1)y+(r-1)z\)). In the second the
+maxima of \(x,z\) of \(f_{1}\) are \(a-1,c-1\) and cannot be
+simultaneous because \(Q\) would have an m-factorization (use
+\(f_{1}=(p-1)x-y+(u-1)z\)). If a maximum were zero it would be attained
+in every factorization, so disjointness implies positive maxima. Every
+S-factorization of \(f_i\) uses at least one \(m\), since \(f_i\) is a
+T-gap.
+
+\subsection{Common elementary reduction for both
+omissions}\label{common-elementary-reduction-for-both-omissions}
+
+By the exact star type formula, the gap difference is \(l\,z\) for
+\(1\le l\le c-1\), and \(k=c-l\) satisfies \(1\le k\le c-1<\min(r,u)\).
+In omission \(P\), \(F=f_{1}-l\,z\), \(P=m+k\,z\), and take a \(\max-z\)
+factorization of \(f_{2}\) from \(W-R\) in \(\operatorname{PF}(S)\):
+
+\[
+\begin{gathered}
+f_{2}=i\,x+j\,y+(c-1)z+\mu\,m, \mu\ge 1.
+\end{gathered}
+\]
+
+The equality \(f_{1}-(l-1)z=f_{2}-(c-1)z+R-m\) follows from
+\(P-R=\Delta\). The left side is a T-gap, hence \(\mu\ge 2\), and it
+gives a factorization of \(f_{1}\) with \(x\) exponent \(i+A-s+1\),
+\(y\) exponent \(j+B+1\) and \(z\) exponent \(l-1\). Because \(W-U\) is
+\(\operatorname{PF}\), \(\max\) \(x\) of \(f_{1}\) equals \(a-1\); hence
+\(i\le a-A+s-2\). Adding \(\Delta=s\,x-q\,y\) is possible since
+\(j+B+1\ge q\), giving a factorization of \(f_{2}\) with \(y\) exponent
+\(j+B+1-q\). Because \(W-Q\) is \(\operatorname{PF}\), \(\max\) \(y\) of
+\(f_{2}\) equals \(b-1\); hence \(j\le b-B+q-2\).
+
+In omission \(R\), \(F=f_{2}-l\,z\), \(R=m+k\,z\), take a \(\max-z\)
+factorization \(f_{1}=i\,x+j\,y+(c-1)z+\mu\,m\) from \(W-P\)
+\(\operatorname{PF}\). The equality \(f_{2}-(l-1)z=f_{1}-(c-1)z+P-m\)
+gives \(\mu\ge 2\), a factorization of \(f_{2}\) with \(x\) exponent
+\(i+A+1\), \(y\) exponent \(j+B-q+1\), \(z\) exponent \(l-1\). Subtract
+\(\Delta=s\,x-q\,y\) since \(i+A+1\ge s\), giving \(f_{1}\) with \(x\)
+exponent \(i+A-s+1\). The same maximum bounds yield \(i\le a-A+s-2\) and
+\(j\le b-B+q-2\). In either omission,
+
+\[
+\begin{gathered}
+A\le a+s-2, B\le b+q-2. \qquad (1)
+\end{gathered}
+\]
+
+These inequalities require \(\operatorname{PF}\) effectiveness, not just
+corner divisibility.
+
+\subsection{Theorem P: omission A\_y=P is
+impossible}\label{theorem-p-omission-a_yp-is-impossible}
+
+The three other mixed corners and \(V\) are effective. Since
+\(P=m+k\,z\), using \(f_{2}=(p-1)x+(e-1)y-z\) gives the explicit
+S-factorization
+
+\[
+\begin{gathered}
+f_{2}=(a-1)x+(b-1)y+(k-1)z+m. \qquad (2)
+\end{gathered}
+\]
+
+The effective \(V\) corresponds to \(g=f_{2}-a\,x-(b-q)\,y\) in
+\(\operatorname{PF}(S)\). Suppose \(b-q\ge 1\). Adding \(y\) to \(g\)
+and factoring yields a representation of \(f_{2}\) with \(x\) exponent
+\(L\ge a\) and \(y\) exponent exactly \(b-q-1\) (if greater, \(g\) in
+\(S\)). Write
+
+\[
+\begin{gathered}
+f_{2}=L\,x+(b-q-1)y+J\,z+\lambda\,m, \lambda\ge 1.
+\end{gathered}
+\]
+
+Subtract (2):
+
+\[
+\begin{gathered}
+(L-a+1)x+(J-k+1)z+(\lambda-1)m=q\,y. \qquad (3)
+\end{gathered}
+\]
+
+If \(J\ge k-1\) then \(q\,y\) belongs to \(D\) \((q\le B)\), so
+\(\lambda=1\), and \(q\,y\) is a positive combination of \(x\) and
+\(z\), with positive \(x\) coefficient, contradicting criticality
+\(q<t\). If \(J<k-1\), rewrite (3) as
+
+\[
+\begin{gathered}
+(L-a+1)x+(\lambda-1)m=q\,y+(k-1-J)z.
+\end{gathered}
+\]
+
+The right side divides \(W\) by the center (\(q\le B\), \(k-1-J<C\)), so
+\(\lambda=1\). It is strictly less than \(q\,y+r\,z=p\,x\) since
+\(k-1-J<r\), so this expresses a strictly subcritical positive multiple
+of \(x\) using \(y,z\), again impossible. Thus
+
+\[
+\begin{gathered}
+b=q. \qquad (4)
+\end{gathered}
+\]
+
+Now \(g=f_{2}-a\,x\) is \(\operatorname{PF}\), so every f2-factorization
+has \(x\) exponent \(\le a-1\). Since \(Q\) effective, every
+f2-factorization has \(y\) exponent \(\le b-1\). Use the \(\max-z\)
+factorization from the common reduction, with \(\mu\ge 2\). Compare with
+(2):
+
+\[
+\begin{gathered}
+(a-1-i)x+(b-1-j)y=l\,z+(\mu-1)m. \qquad (5)
+\end{gathered}
+\]
+
+Both coefficients on the left are nonnegative. If \(a-1\le A\) then the
+left weight divides \(W\) via center because \(b-1=q-1\le B\), but the
+right uses \(m\). Therefore \(a\ge A+2\ge s+2\). Subtract
+\(\Delta=s\,x-q\,y\) from (2) \((a-1\ge s)\) to get a representation of
+\(f_{1}\) with \(z\) exponent \(k-1\). Because \(F=f_{1}-l\,z\) is a
+gap, \(k\le l\), so \(2k\le c\).
+
+The explicit \(W_E=W+m\) vector of the exact star type formula is
+\((X,Y,Z_{0})=(2A+1,2B-q+1,C-k)\). Since \(a\ge A+2\), \(X<p=A+a+1\).
+From (1), \(Y<t=B+b+1\). Since \(V\) effective, \(V\) divides \(W_E\);
+the pure-z test requires \(X\ge d\) and \(Y\ge e\). Thus
+
+\[
+\begin{gathered}
+2P+q\,y=(X+1)x+(Y+1)y \ge  v\,z+x+y.
+\end{gathered}
+\]
+
+But \(q\,y<s\,x\le A\,x<P\) \((\Delta>0)\). Hence \(3P>v\,z\). On the
+other hand \(P=m+k\,z\), \(m<z\), \(2k\le c\), \(c\ge 2\), and
+\(v\ge 2c+2\) give
+
+\[
+\begin{gathered}
+3P < (3+3c/2)\,z \le  (2c+2)\,z \le  v\,z.
+\end{gathered}
+\]
+
+Contradiction. QED.
+
+\subsection{Theorem R: omission B\_x=R is
+impossible}\label{theorem-r-omission-b_xr-is-impossible}
+
+Here \(P,Q,U,V\) effective, and \(R=m+k\,z\), \(F=f_{2}-l\,z\). First
+\(b\ge q+1\): if \(b=q\) then \(B=e-1\) and
+
+\[
+\begin{gathered}
+R=(A-s+1)x+e\,y > u\,z
+\end{gathered}
+\]
+
+because \(e\,y=u\,z+\Delta\), \(\Delta>0\). This forces
+\(m=R-k\,z>(u-k)z\ge z\), impossible. By (1), \(X=2A-s+1<p=A+a+1\)
+in the explicit \(W_E\) vector \((X,Y,Z_{0})=(2A-s+1,2B+1,C-k)\).
+Because \(V\) divides \(W_E\), the pure-z test requires \(Y\ge t\) or
+(\(X\ge d\) and \(Y\ge e\)), hence \(Y\ge e\). Thus
+
+\[
+\begin{gathered}
+2R=(2A-2s+2)x+(2B+2)y \ge  2x+(e+1)y = u\,z+\Delta+2x+y.
+\end{gathered}
+\]
+
+If \(2k\le u\), then \(2m=2R-2k\,z\) \(\ge\) \(\Delta+2x+y>2m\) since
+\(x,y>m\). Therefore \(2k>u\). Now directly substitute \(R=m+k\,z\) into
+W-2m and trade \(v\,z=d\,x+e\,y\):
+
+\[
+\begin{gathered}
+W-2m=(2s-A-2)x+(-B-2)y+(C+2k)z \\
+=(a+s-1)x+(b-q-1)y+(2k-c-1)z.
+\end{gathered}
+\]
+
+All three coefficients are nonnegative (\(a\ge 1\), \(b\ge q+1\),
+\(2k>u\ge c+1\)). This contradicts \(W\) in \(\operatorname{Ap}\). QED.
+
+\section{Part V. Exclusion of the pure-corner omission of the
+star}\label{part-v.-exclusion-of-the-pure-corner-omission-of-the-star}
+
+\subsection{Hypotheses of the pure-corner
+omission}\label{hypotheses-of-the-pure-corner-omission}
+
+Let \(S=\langle m,x,y,z\rangle\) be minimally generated with \(m\) its
+multiplicity, \(T=\langle x,y,z\rangle\) primitive and nonsymmetric,
+\(F=F(S)\), \(W=F+m\), \(\operatorname{Ap}=\operatorname{Ap}(S,m)\).
+Assume \(S\) is positioned. Use the positive Herzog presentation
+
+\[
+\begin{gathered}
+p\,x=q\,y+r\,z, t\,y=s\,x+u\,z, v\,z=d\,x+e\,y, \\
+p=s+d, t=q+e, v=r+u,
+\end{gathered}
+\]
+
+where all six parameters \(s,d,q,e,r,u\) are positive and the indicated
+pure coefficients are critical (the smallest positive exponents whose
+weights belong to the semigroup generated by the other two generators).
+The presentation connects every factorization fiber. Orient the
+pseudo-Frobenius numbers of \(T\) as \(f_{1}<f_{2}\), with
+
+\[
+\begin{gathered}
+\Delta=s\,x-q\,y=e\,y-u\,z=r\,z-d\,x>0, \\
+f_{1}=-x+(q-1)y+(v-1)z=(p-1)x-y+(u-1)z, \\
+f_{2}=(s-1)x-y+(v-1)z=-x+(t-1)y+(r-1)z.
+\end{gathered}
+\]
+
+In the two-arm star the central factorization of \(W\) is \((A,B,C)\),
+with \(s\le A<p\), \(q\le B<e\), \(\max(r,u)\le C<v\). Its immediate
+arms are \((A+p,B-q,C-r)\) and \((A-s,B+t,C-u)\). Let \(a=p-1-A\),
+\(b=t-1-B\), \(c=v-1-C\) (deficits). The remaining type-five case has
+all four mixed corners effective and \(V_{0}\) omitted:
+
+\[
+\begin{gathered}
+P_{0}=(A+1)x+(B-q+1)y,\qquad W-P_{0}=f_{1}-c\,z, \\
+Q_{0}=(A+1)x+(C-r+1)z,\qquad W-Q_{0}=f_{2}-b\,y, \\
+R_{0}=(A-s+1)x+(B+1)y,\qquad W-R_{0}=f_{2}-c\,z, \\
+U_{0}=(B+1)y+(C-u+1)z,\qquad W-U_{0}=f_{1}-a\,x, \\
+V_{0}=(C+1)z.
+\end{gathered}
+\]
+
+Here effectiveness means the corner belongs to \(\operatorname{Ap}\),
+equivalently its W-complement belongs to \(\operatorname{PF}(S)\), under
+the prior boundary theorem. All five are outside \(D=Div_T(W)\). By
+the prior type-five reduction and elimination of \(P_{0}\) and \(R_{0}\)
+omissions, these are exactly the local hypotheses needed. Here
+\(a,c\ge 1\) were proved in Part IV, and \(b\ge q\ge 1\) follows from
+\(B<e\). The labels \(P_{0},Q_{0},R_{0},U_{0},V_{0}\) are precisely
+\(P,Q,R,U,V\) of Part IV; the subscript prevents collision with the
+local monomial and increment labels. The local theorem is that these
+hypotheses are impossible.
+
+Since each mixed complement belongs to \(\operatorname{PF}(S)\),
+\(f_{1},f_{2}\) belong to \(S\). In every S-factorization of \(f_{1}\)
+the \(x\) exponent is \(\le a-1\), and its maximum is exactly \(a-1\);
+the \(z\) maximum is \(c-1\). For \(f_{2}\) the \(y,z\) maxima are
+\(b-1,c-1\). This follows by adding the corresponding generator to the
+indicated \(\operatorname{PF}\) gap and using that any greater exponent
+would make the gap itself a member of \(S\). Every S-factorization of
+\(f_{1},f_{2}\) uses at least one \(m\), since these are gaps of \(T\).
+The \(x,z\) maxima of \(f_{1}\) cannot be attained together: using
+\(f_{1}=(p-1)x-y+(u-1)z\), such a factorization gives
+\(Q_{0}=(j+1)y+\lambda\,m\), \(\lambda\ge 1\), contrary to \(Q_{0}\) in
+\(\operatorname{Ap}\). For \(f_{2}\), simultaneous \(y,z\) maxima
+analogously give \(U_{0}=(i+1)x+\lambda\,m\). Thus \(a,b,c\ge 2\), and
+\(\max-z\) factorizations have \(x\le a-2\) (f1), \(y\le b-2\) (f2).
+Also \(c\le \min(r,u)-1\).
+
+The \(F\) gap of \(T\) is dominated in the \(T\) order by one of its two
+pseudo-Frobenius numbers: starting at \(F\), take a maximal gap in
+\(F+T\) (finite because \(T\) is numerical). Choose that \(f_i\) and
+\(h=f_i-F\) in \(T\), nonzero since \(f_i\) in \(S\). Write any
+T-factorization of \(h\) as \((i,j,l)\). In mode 1 (f1) or mode 2 (f2),
+respectively,
+
+\[
+\begin{gathered}
+m=P_{0}-c\,z+h, \quad\text{or}\quad  m=R_{0}-c\,z+h. \\
+W_E=W+m=\operatorname{wt}(X,Y,Z_{0}), \\
+\text{Mode 1:}\quad X=2A+1+i, Y=2B-q+1+j, Z_{0}=C-c+l; \\
+\text{Mode 2:}\quad X=2A-s+1+i, Y=2B+1+j, Z_{0}=C-c+l.
+\end{gathered}
+\]
+
+Here \(\operatorname{wt}\) is dot product with \((x,y,z)\). In either
+mode \(X>A,Y>B\) and \(Z_{0}\ge C-c\ge 0\). Because \(m\) is a minimal
+generator outside \(T\), no \(W_E\) factorization dominates a \(W\)
+factorization. The central \(W\) factorization therefore gives
+\(Z_{0}<C\) and hence \(0\le l\le c-1\). In particular \(K=C-Z_{0}=c-l\)
+satisfies \(1\le K\le c\) and \(K<\min(r,u)\). Put \(U=X-A\), \(V=Y-B\);
+these capital letters \(U,V\) in the rest of the proof are
+\(\,increments\,\), not the corner weights \(U_{0},V_{0}\). We will
+prove \(X<p,Y<t\) in both branches, so \(U\le a,V\le b\).
+
+The mixed-corner tests needed below are only the following necessary
+conditions:
+
+\[
+\begin{gathered}
+\text{Mode 1:}\quad i+j\ge 1, j+l\ge 1; \\
+\text{Mode 2:}\quad i+j\ge 1, i+l\ge 1.
+\end{gathered}
+\]
+
+They follow directly from the two-divisor criterion proved below: in
+mode 1 if \(i=j=0\), \(W_E-P_{0}=(A,B,Z_{0})\) belongs to \(D\), so
+\(P_{0}\) not effective; if \(j=l=0\), \(W_E-U_{0}=(X,B-q,u-c-1)\) is
+dominated by the immediate \(X\) arm since \(X<p\le A+p\) (this argument
+is used after establishing \(X<p\)). In mode 2 if \(i=j=0\),
+\(W_E-R_{0}=(A,B,Z_{0})\) belongs to \(D\); if \(i=l=0\),
+\(W_E-Q_{0}=(A-s,Y,r-c-1)\) is dominated by the immediate \(Y\) arm
+since \(Y<t\le B+t\). The last coordinates are nonnegative by
+\(c<\min(r,u)\). No converse of these mixed-corner tests is required.
+
+\subsection{Divisor/reflection
+criterion}\label{divisorreflection-criterion}
+
+Apply the exact boundary count from Part I. In particular every
+effective mixed corner lies in \(E\) and its Eweight-complement lies in
+\(\operatorname{Ap}\). Therefore all coordinatewise divisors of either
+its factorization or the complement's factorization belong to
+\(\operatorname{Ap}\). This is the local fact required for the
+residue-separation lemma.
+
+\subsection{Bounds on the coordinates of the factorization of
+W+m}\label{bounds-on-the-coordinates-of-the-factorization-of-wm}
+
+\subsubsection{Branch A: V0-m outside T}\label{branch-a-v0-m-outside-t}
+
+The signed representation of \(W_E-V_{0}\) is \((X,Y,-K-1)\). If
+\(X\ge p\), replace \(p\,x\) by \(q\,y+r\,z\); if \(Y\ge t\) replace
+\(t\,y\) by \(s\,x+u\,z\); if \(X\ge d,Y\ge e\) replace \(d\,x+e\,y\) by
+\(v\,z\). Each replacement makes the \(z\) exponent nonnegative since
+\(r,u\ge c+1>K\). Hence any of these thresholds would imply \(V_{0}\)
+divides \(W_E\). Then \(V_{0}\) outside \(\operatorname{Ap}\) forces
+\(V_{0}-m\) in \(T\) by the divisor/reflection criterion, contradiction.
+Thus \(X<p,Y<t\), and \(X<d\) or \(Y<e\).
+
+\subsubsection{Branch B: V0-m in T}\label{branch-b-v0-m-in-t}
+
+Any factorization of \(V_{0}-m\) in \(T\) has zero \(z\) exponent:
+otherwise \(V_{0}-z=C\,z\) divides \(W\) but has an \(m\) factorization.
+Write \(V_{0}=m+I_{0}\,x+J_{0}\,y\) with \(I_{0},J_{0}\ge 0\).
+Substituting \(m\) from the local setup expresses (v-l)z as a
+nonnegative combination of \(x,y\) with positive coefficients.
+Criticality gives \(l=0\). The \(x,y\) factorization of \(v\,z\) is
+uniquely \((d,e)\): the vertices \((0,0,v)\) and \((d,e,0)\) form a
+connected component of size two under the presentation, since each has
+only the \(Z\) trade (\(d<p,e<t\); no \(z\) to consume). The
+presentation is connected. Thus
+
+\[
+\begin{gathered}
+\text{Mode 1:}\quad I_{0}=a-s-i, J_{0}=b-j; \\
+\text{Mode 2:}\quad I_{0}=a-i, J_{0}=b-q-j.
+\end{gathered}
+\]
+
+In particular \(I_{0}\le a\), \(J_{0}\le b\). Neither \(I_{0}\) nor
+\(J_{0}\) can be zero. If \(I_{0}=0\), compare any \(\max-z\) \(f_{1}\)
+factorization (i1,j1,c-1;lambda1), \(\lambda_{1}\ge 1\), to the signed
+expression for \(f_{1}\) obtained from \(V_{0}=m+J_{0}\,y\):
+
+\[
+\begin{gathered}
+(i_{1}+1)x=(J_{0}+q-1-j_{1})y+(1-\lambda_{1})m.
+\end{gathered}
+\]
+
+If the \(y\) coefficient is negative, the RHS is negative. Otherwise
+both pure weights belong to \(D\) by the immediate arms:
+\(1\le i_{1}+1\le a-1<p\) and \(0\le J_{0}+q-1-j_{1}\le b+q-1\le t-2\).
+Equality of their residues forces equality of the weights (\(D\) subset
+\(\operatorname{Ap}\)), impossible by criticality or positivity. If
+\(J_{0}=0\), use any \(\max-z\) \(f_{2}\) factorization
+(i2,j2,c-1;lambda2) to get
+\((j_{2}+1)y=(I_{0}+s-1-i_{2})x+(1-\lambda_{2})m\). The same proof works
+since \(j_{2}+1\le b-1<t\) and \(I_{0}+s-1\le a+s-1<p\). Thus
+\(I_{0},J_{0}>0\).
+
+Consequently the paired representations (\(Z_{1}\) with \(\lambda=1\))
+are
+
+\[
+\begin{gathered}
+f_{1}=(I_{0}-1)x+(J_{0}+q-1)y+(c-1)z+m, \\
+f_{2}=(I_{0}+s-1)x+(J_{0}-1)y+(c-1)z+m.
+\end{gathered}
+\]
+
+Disjointness of the maxima implies \(I_{0}\le a-1,J_{0}\le b-1\). Take a
+\(\max-x\) factorization of \(f_{1}\), (a-1,alpha,beta;mu),
+\(\mu\ge 1\), \(\beta\le c-2\). Subtract the paired representation (the
+first \(Z_{4}\) identity):
+
+\[
+\begin{gathered}
+(a-I_{0})x+(\alpha-J_{0}-q+1)y=(c-1-\beta)z+(1-\mu)m.
+\end{gathered}
+\]
+
+Both pure terms have positive subcritical exponents and belong to \(D\)
+by the center/arms. If \(\alpha-J_{0}-q+1\ge 0\), moving (1-mu)m to the
+left contradicts the pure \(z\) weight's \(\operatorname{Ap}\)
+membership if \(\mu\ge 2\), or its criticality if \(\mu=1\). Hence
+\(\alpha-J_{0}-q+1<0\). If \(\mu=1\), the equation now violates
+x-criticality. Thus \(\mu\ge 2\) and the mixed weight
+\((J_{0}+q-1-\alpha)y+(c-1-\beta)z\) is outside \(\operatorname{Ap}\).
+If its \(y\) exponent were \(\le B\), it would be in \(D\) by the
+center, since \(c-1-\beta\le C\). Therefore \(J_{0}+q\ge B+2\). The
+\(\max-y\) \(f_{2}\) representation gives, with \(x\) and \(y\)
+exchanged, \(I_{0}+s\ge A+2\) (the second \(Z_{4}\) identity). This is
+the portion of \(Z_{5}\) needed here. The other inequalities
+\(Z_{2},Z_{3}\) and the full \(Z_{1}\) existence theorem for arbitrary
+\(\lambda\) are not needed by the final proof.
+
+Substituting the two expressions for \(I_{0},J_{0}\) yields in both
+modes \(p-X\ge 2,t-Y\ge 2\). Thus \(X<p,Y<t\), and \(l=0\). The mixed
+\(Z\) trade may or may not be present. The proof covers both, without
+assuming that \(V_{0}-m\) in \(T\) implies \(V_{0}\) divides \(W_E\).
+
+\subsection{Canonical divisor boxes and the mixed-trade
+correction}\label{canonical-divisor-boxes-and-the-mixed-trade-correction}
+
+The normal forms for \(T\) are precisely triples \((i,j,k)\) with
+\((i,j)\) in
+\(\mathcal L=\{(i,j):0\leq i<p,\ 0\leq j<t,\ i<d\text{ or }j<e\}\),
+\(k\ge 0\). Indeed reductions by the three trades that increase \(z\)
+terminate (the \(x+y\) exponent decreases or the weight is fixed and
+\(z\) increases). Each residue modulo \(z\) has a representative in
+\(L\): \(\gcd(x,y,z)=1\), and nonnegative \(x,y\) combinations represent
+all residues. A normal vector with z-coordinate zero is isolated in the
+presentation graph: no side of any trade applies. Two distinct normal
+pairs with the same residue would yield a different factorization of the
+greater weight by adding \(z\) to the smaller (or a different
+factorization at the same weight). This contradicts isolation. Hence the
+representatives are unique. Thus every integer has a unique such pair
+with a signed integer \(z\) coefficient, and a member of \(T\) has a
+unique nonnegative normal triple.
+
+For a fiber with an initial vector \((L_{0},M_{0},N_{0})\) satisfying
+\(L_{0}<p,M_{0}<t,N_{0}<v\), first suppose \(L_{0}<d\) or \(M_{0}<e\).
+It admits no trade increasing \(z\) and no pure \(z\) trade. The only
+possible trades are X- and Y-forward, replacing \(q\,y+r\,z\) by
+\(p\,x\) or \(s\,x+u\,z\) by \(t\,y\). After X-forward, \(y<e\) and
+\(z<u\); no Y-forward, Y-backward or \(Z\) trade can occur. Further
+X-forward steps maintain those bounds; X-backward returns along that
+arm. Symmetrically after Y-forward, \(x<d\) and \(z<r\). The connected
+presentation therefore gives exactly the central vertex and its straight
+X/Y arms, including any number of repetitions allowed by nonnegativity.
+A divisor's normal factorization must be dominated by a factorization of
+the full weight, by adding any factorization of its complement.
+Conversely such domination suffices. Clip the arm boxes to \(i<p,j<t\).
+Their \(x\) and \(y\) bounds and the normal region show all farther arm
+boxes are contained in the first clipped arm box. Subtract overlaps with
+the central box. The disjoint normal divisor boxes are exactly
+
+\[
+\begin{gathered}
+[0,L_{0}]\times[0,M_{0}]\times[0,N_{0}] \\
+[L_{0}+1,p-1]\times[0,M_{0}-q]\times[0,N_{0}-r] \\
+[0,L_{0}-s]\times[M_{0}+1,t-1]\times[0,N_{0}-u].
+\end{gathered}
+\]
+
+An interval whose upper bound is below its lower bound is empty. The
+\(X\) arm has \(j<e\) and the \(Y\) arm has \(i<d\), so all listed
+points are normal. This proves the canonical-box lemma, including
+possible absent arms, without the numerical tests. Applying it to
+\((A,B,C)\) is valid because \(B<e\); applying it to \((X,Y,Z_{0})\) is
+valid in branch A and the no-mixed part of branch \(B\). For their
+intersection, note \(X>A,Y>B,Z_{0}<C\) and \(Z_{0}\ge C-r,C-u\).
+D-center intersects only E-center; the two crossed arm intersections are
+empty (compare \(x\) or \(y\)); each \(D\) arm intersects E-center and
+the corresponding \(E\) arm. Thus I consists exactly of the five
+disjoint boxes:
+
+\[
+\begin{gathered}
+[0,A]\times[0,B]\times[0,Z_{0}] \\
+[A+1,X]\times[0,B-q]\times[0,C-r] \\
+[X+1,p-1]\times[0,B-q]\times[0,Z_{0}-r] \\
+[0,A-s]\times[B+1,Y]\times[0,C-u] \\
+[0,A-s]\times[Y+1,t-1]\times[0,Z_{0}-u].
+\end{gathered}
+\]
+
+In the remaining mixed part of branch \(B\), \(X\ge d,Y\ge e\). The
+initial \((X,Y,Z_{0})\) admits the additional \(Z\) trade to
+\((X-d,Y-e,Z_{0}+v)\). Its first two exponents satisfy \(X-d<p-d=s\) and
+\(Y-e<t-e=q\le B<e\), where the last strict inequality is the star
+centre inequality proved in Part I, Section 4.1. In particular
+\(q<e\). The forward \(X\) and \(Y\) moves are impossible because they
+require, respectively, a second coordinate at least \(q\) and a first
+coordinate at least \(s\); their pure reverse moves require \(p\) and
+\(t\), also impossible. A further mixed \(Z\) move would require
+both \(X-d\ge d\) and \(Y-e\ge e\), contradicted by \(Y-e<e\).
+Thus its only move is the inverse \(Z\) trade, which returns to the
+initial vertex (and \(Z_0+v<2v\)). X/Y
+arms from the original vertex remain exactly as above, since after their
+first step the same \(y<e,z<u\) or \(x<d,z<r\) exclusions apply. Hence
+the full normal \(E\) divisor boxes are the original three, with the
+nonnormal rectangle {[}d,X{]} \(x\) {[}e,Y{]} \(x\) {[}0,Z0{]} removed
+from the center, and with one extra box
+
+\[
+\begin{gathered}
+[0,X-d]\times[0,Y-e]\times[Z_{0}+1,Z_{0}+v].
+\end{gathered}
+\]
+
+The lower part of the new vertex's box is already in the normal center.
+The high-z box is disjoint from all others. Since
+\(X-d<s\le A,Y-e<q\le B\), it intersects \(D\) in exactly
+
+\[
+\begin{gathered}
+[0,X-d]\times[0,Y-e]\times[Z_{0}+1,C].
+\end{gathered}
+\]
+
+The removed rectangle does not intersect the normal \(D\) points. Thus I
+is the previous five boxes plus this last one. This proves the
+mixed-trade extension. The proof of the box lemmas is combinatorial; the
+optional bounded check in the supplement compares their full weight sets
+by dynamic programming; it is not used in the proof.
+
+\subsection{Residue polynomial and cancellation of the mixed
+branch}\label{residue-polynomial-and-cancellation-of-the-mixed-branch}
+
+Work in $\mathbb Z[\mathbb Z/m\mathbb Z]$, let \(\tau^m=1\), and use
+\(X_g=\tau^x,Y_g=\tau^y,Z_g=\tau^z\). For a finite set \(L\) of weights
+define \(P_L=\sum_{n\in L}\tau^n\). By the divisor/reflection
+criterion,
+
+\[
+\begin{gathered}
+P_{\operatorname{Ap}}=P_D+P_E-P_I-\tau^{W+m}\,P_I(\tau^{-1}).
+\end{gathered}
+\]
+
+Apply (RG) to the canonical boxes. The numerator of a box is the product
+of its three endpoint differences, without division in the group ring.
+
+Use the following nine formal monomial labels (lowercase \(a,b,c\) here
+are \textbf{monomial labels}, not deficit integers):
+
+\[
+\begin{gathered}
+a=X_g^{A+1}, b=Y_g^{B+1}, c=Z_g^{C+1}, \\
+L=X_g^s, M=Y_g^q, R=Z_g^r, T=Z_g^u, \\
+U=X_g^{X-A}, V=Y_g^{Y-B}.
+\end{gathered}
+\]
+
+Then \(X_g^p=M\,R\), \(Y_g^t=L\,T\), \(Z_g^v=R\,T\); \(U\,V=Z_g^K\)
+because \(m=\operatorname{wt}(U_{\rm inc},V_{\rm inc},-K)\). Let
+\(a'=a\,U\), \(b'=b\,V\), \(c'=c/(U\,V)\). Here Laurent monomials are
+units; fractions mean their inverses, not division by a sum. Let
+\(b_r,b_t\) be 0/1 indicators for the two \(E\) arms, choosing \(b_r=1\)
+when \(u-c-K\ge 0\) and \(b_t=1\) when \(r-c-K\ge 0\) (equality can be
+assigned either way because the arm has zero height). Their values are
+covered by the weak opposite inequalities in the certificate. Denote the
+numerators of the original D/E/I boxes by \(N_D,N_E,N_I\):
+
+\[
+\begin{gathered}
+N_D=(1-a)(1-b)(1-c)+(a-MR)(1-b/M)(1-c/R) \\
++(1-a/L)(b-LT)(1-c/T) \\
+N_E=(1-a')(1-b')(1-c')+b_r\,(a'-MR)(1-b'/M)(1-c'/R) \\
++b_t\,(1-a'/L)(b'-LT)(1-c'/T) \\
+N_I=(1-a)(1-b)(1-c')+(a-a')(1-b/M)(1-c/R) \\
++b_r\,(a'-MR)(1-b/M)(1-c'/R)+(1-a/L)(b-b')(1-c/T) \\
++b_t\,(1-a/L)(b'-LT)(1-c'/T).
+\end{gathered}
+\]
+
+Reflection of I multiplies its inverted numerator by
+\(-\tau^{W+m+x+y+z}=-abc\), where the minus sign comes from three
+inverted differences. Subtracting reflection therefore gives the
+numerator
+
+\[
+\begin{gathered}
+N=N_D+N_E-N_I+abc\,N_I(\operatorname{inv}).
+\end{gathered}
+\]
+
+In the mixed case put \(a_{1}=a'\,L/(MR)=X_g^{X-d+1}\),
+\(b_{1}=b'\,M/(LT)=Y_g^{Y-e+1}\). The changes in \(N_E\) and \(N_I\)
+from the canonical-box argument are
+
+\[
+\begin{gathered}
+N_{E,\rm extra}=(1-a_{1})(1-b_{1})\,(c'-RT) \\
+N_{I,\rm extra}=(1-a_{1})(1-b_{1})\,(c'-c).
+\end{gathered}
+\]
+
+Indeed the added \(E\) high-z box contributes
+\((1-a_{1})(1-b_{1})\,(c'-c'\,RT)\), and the removed rectangle
+contributes \((1-a_{1})(1-b_{1})\,RT\,(1-c')\); their difference is the
+expression above. The I correction is the extra intersection. Their
+total contribution to \(N\) is
+
+\[
+\begin{gathered}
+N_{E,\rm extra}-N_{I,\rm extra}+abc\,N_{I,\rm extra}(\operatorname{inv}) \\
+=(1-a_{1})(1-b_{1})\,(c-RT/(UV)).
+\end{gathered}
+\]
+
+Since \(l=0\) in branch \(B\), \(K=c_{deficit}\) and \(C+1=v-K\).
+Therefore \(c=RT/(UV)\) in the group ring. The correction vanishes
+identically. Thus the same \(N\) must be zero in BOTH branches,
+including the mixed \(Z\) trade.
+
+\subsection{Universal separation
+certificate}\label{universal-separation-certificate}
+
+Expansion of \(N\) has 20 formal Laurent terms with coefficients \(+1\)
+or -1 for each choice of \(b_r,b_t\). A specialization to the actual
+group ring may identify terms; we do NOT assume formal monomials have
+distinct residues. Instead isolate a negative target:
+
+Case \(J\): mode 1 \(j\ge 1\) or mode 2 \(i\ge 1\): target \(U\,V\).
+
+Case \(J_{0}\): mode 1 \(j=0\): target \(L\,T/V\).
+
+Case \(I_{0}\): mode 2 \(i=0\): target \(M\,R/U\).
+
+All three targets are reflected exterior upper corners of boxes in
+\(I\), just as in Part III. In this part the reflecting exponent
+vector is \((A+1,B+1,C+1)\), because \(\tau^{W+m+x+y+z}=abc\).
+For the centre intersection box the exterior upper corner is
+\((A+1,B+1,Z_0+1)\); reflection produces \((0,0,K)\) and monomial
+\(Z_g^K=UV\). For the intersection on the \(Y\)-arm,
+\([0,A-s]\times[B+1,Y]\times[0,C-u]\), it produces
+\((s,B-Y,u)\), or \(LT/V\). For the intersection on the \(X\)-arm,
+\([A+1,X]\times[0,B-q]\times[0,C-r]\), it produces
+\((A-X,q,r)\), or \(MR/U\). The three exterior upper corners have
+sign \(-1\) in their box numerators. The reflected terms have the same
+sign in (RG); the full expansion and the branchwise separation
+certificates, rather than reflection alone, establish the contradiction.
+In the mixed branch the correction has already been proved zero, so
+these are still the appropriate targets.
+
+For every opposite-sign (positive) term O, take its exponent vector
+minus the target's. Exponents are affine forms in
+\(A,B,s,q,r,u,a_{def},b_{def},c_{def},U_{\rm inc},V_{\rm inc},K\). We
+may add integer multiples of the following three congruence vectors
+(their weights are \(0,0,m\) respectively):
+
+\[
+\begin{gathered}
+R_{1}=(p,-q,-r), R_{2}=(-s,t,-u), R_{3}=(U_{\rm inc},V_{\rm inc},-K).
+\end{gathered}
+\]
+
+The resulting signed vector \(b\) has the same residue difference. The
+positive and negative coordinate parts of \(b\) are separately bounded
+by one of these seven vectors, all of whose coordinatewise divisors
+belong to \(\operatorname{Ap}\):
+
+\[
+\begin{gathered}
+D_{0}=(A,B,C), D_x=(A+p,B-q,C-r), D_y=(A-s,B+t,C-u), \\
+Q=(A+1,0,C-r+1), \\
+E-P=(X,Y,Z_{0})-(A+1,B-q+1,0), \\
+E-Q=(X,Y,Z_{0})-(A+1,0,C-r+1), \\
+E-R=(X,Y,Z_{0})-(A-s+1,B+1,0).
+\end{gathered}
+\]
+
+The last three are nonnegative and are factorizations of
+Eweight-complements of effective corners. They need not be normal. Their
+divisors are in \(\operatorname{Ap}\) by the divisor/reflection
+criterion; no uniqueness of their factorizations is needed. The first
+three are \(W\) factorizations. \(Q\) is itself effective. The
+certificate bounds the whole signed \(b\) above by the positive box and
+below by the negative box, so both part weights belong to
+\(\operatorname{Ap}\). It proves \(b\) nonzero and either strictly
+subcritical in each absolute coordinate or of one weak sign. The
+residue-separation lemma of Part I now applies to each opposite-sign
+term. The target's residue coefficient is strictly negative, contrary to
+(RG).
+
+The following compact table lists every possible positive term (ten are
+present in each choice of indicators). Each entry
+(\(k_{1},k_{2},k_{3}\); \(box+,box-\)) specifies the shift and bounding
+boxes. The case-dependent numerical inequalities are verified exactly in
+verify\_star.py using group\_certificates.json; the table has no
+numerical parameter cutoff. The affine hypotheses are stated in full
+below. The checker verifies the formal expansion, signs, all
+opposite-sign rows, all boxes, nonzero/critical conditions and every
+rational certificate.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1856}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1340}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2268}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2268}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2268}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Positive term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Present when
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+J
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+J0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+I0
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & always & \((0,0,1\); \(D_{0},D_{0}\)) & \((0,0,0\);
+\(D_{0},D_{0}\)) & \((0,0,0\); \(D_{0},D_{0}\)) \\
+\(L\,c/V\) & \(b_t=0\) & \((0,0,1\); \(D_{0},D_y\)) & \((0,0,0\);
+\(D_{0},D_{0}\)) & \((0,0,0\); \(Q,D_y\)) \\
+\(M\,c/U\) & \(b_r=0\) & \((0,0,1\); \(D_{0},D_x\)) & \((0,0,0\);
+\(E-Q,D_x\)) & \((0,0,0\); \(D_{0},D_{0}\)) \\
+\(R\,b/U\) & always & \((0,0,1\); \(E-P,D_x\)) & \((0,-1,1\);
+\(D_{0},D_y\)) & \((0,0,0\); \(D_{0},D_{0}\)) \\
+\(T\,a/V\) & always & \((0,0,1\); \(E-R,D_y\)) & \((0,0,0\);
+\(D_{0},D_{0}\)) & \((-1,0,1\); \(D_{0},D_x\)) \\
+\(U\,V\,a\) & \(b_r=0\) & \((0,0,0\); \(D_x,D_{0}\)) & \((0,0,-1\);
+\(D_{0},D_{0}\)) & \((-1,0,-1\); \(D_{0},D_x\)) \\
+\(U\,V\,b\) & \(b_t=0\) & \((0,0,0\); \(D_y,D_{0}\)) & \((0,-1,-1\);
+\(D_{0},D_y\)) & \((0,0,-1\); \(D_{0},D_{0}\)) \\
+\(a\,b\,c/(U\,V)\) & always & \((0,0,1\); \(D_{0},E-P\)) & \((0,0,0\);
+\(E-Q,D_x\)) & \((0,0,0\); \(Q,D_y\)) \\
+\(U\,a\,b\,c/(MR)\) & always & \((0,0,0\); \(Q,D_y\)) & \((0,0,-1\);
+\(D_{0},D_{0}\)) & \((-1,0,0\); \(D_{0},D_x\)) \\
+\(V\,a\,b\,c/(LT)\) & always & \((0,0,0\); \(E-P,D_x\)) & \((0,-1,0\);
+\(D_{0},D_y\)) & \((0,0,-1\); \(D_{0},D_{0}\)) \\
+\(L\,T\,U\) & \(b_t=1\) & \((0,0,0\); \(D_{0},D_y\)) & \((0,0,-1\);
+\(D_{0},D_{0}\)) & \((-1,0,0\); \(D_{0},D_x\)) \\
+\(b\,c/T\) & \(b_t=1\) & \((0,0,0\); \(D_{0},E-R\)) & \((0,-1,0\);
+\(D_{0},D_y\)) & \((0,0,0\); \(D_{0},D_{0}\)) \\
+\(M\,R\,V\) & \(b_r=1\) & \((0,0,0\); \(D_{0},D_x\)) & \((0,-1,0\);
+\(D_{0},D_y\)) & \((0,0,-1\); \(D_{0},D_{0}\)) \\
+\(a\,c/R\) & \(b_r=1\) & \((0,0,0\); \(D_{0},E-P\)) & \((0,0,0\);
+\(D_{0},D_{0}\)) & \((-1,0,0\); \(D_{0},D_x\)) \\
+\end{longtable}
+
+For reproducibility, the exact checker uses the following affine
+assumptions (all independent variables are nonnegative integers; here
+\(a,b,c,U,V\) are integers again):
+
+\[
+\begin{gathered}
+s\ge 1, q\ge 1, A\ge s, B\ge q, a\ge 2, b\ge 2, b\ge q, c\ge 2, \\
+r\ge c+1,u\ge c+1, U\ge 1,V\ge 1,K\ge 1,K\le c,U\le a,V\le b. \\
+C=r+u-1-c, p=A+a+1,t=B+b+1,v=r+u,d=p-s,e=t-q, \\
+X=A+U,Y=B+V,Z_{0}=C-K. \\
+\text{Mode1:}\quad i=U-A-1\ge 0,j=V-B+q-1\ge 0,i+j\ge 1,j+c-K\ge 1. \\
+\text{Mode2:}\quad i=U-A+s-1\ge 0,j=V-B-1\ge 0,i+j\ge 1,i+c-K\ge 1. \\
+b_r=1: u-c-K\ge 0; b_r=0: u-c-K\le 0. \\
+b_t=1: r-c-K\ge 0; b_t=0: r-c-K\le 0.
+\end{gathered}
+\]
+
+mode1 split \(j=0\) or \(j\ge 1\); mode2 split \(i=0\) or \(i\ge 1\).
+
+These are all established in the preceding local setup and bounds. In
+particular the checker does NOT need the disjunction \(X<d\) or \(Y<e\),
+the primitive-generator bound, \(m<\min(x,y,z)\) as an inequality of
+quadratic forms, Z2/Z3, the order of \(\mu\) and \(\nu\), or any of the
+earlier finite enumeration bounds. The disjunction is needed only in
+proving the uncorrected box identities in branch A; the correction
+handles the mixed alternative in branch \(B\).
+
+Every certified inequality \(f\ge 0\) is checked either by nonnegativity
+of its affine coefficients (the variables are nonnegative) or by an
+explicit rational nonnegative linear combination of the displayed
+hypotheses plus a nonnegative constant. The generation of some
+certificates by a floating-point LP is NOT relied upon for their
+validity: all coefficients and combinations are checked exactly with
+fractions by a separate verifier that does not import the LP solver.
+This finite table is a proof of universal affine implications, not a
+sampling of parameter values. It covers 2 modes \(x\) 2 indicators \(x\)
+2 indicators \(x\) 2 support branches \(=16\) cases, 10 positive terms
+per case \(=160\) exclusions.
+
+The contradiction to the group-ring identity proves the local theorem,
+for every multiplicity and both \(V_{0}-m\) branches. QED.
+
+\section{Conclusion and sharpness}\label{conclusion-and-sharpness}
+
+\textbf{Proof of Theorem 1.} The positioning condition follows from
+the arbitrary-field equivalence in the introduction. If the
+three nonmultiplicity generators are not primitive, Part I gives type
+one. For a primitive triple, the affine rank of the fiber of \(W\) is at
+most two. Rank zero is covered by the single-box argument, rank one by
+Part II, and rank two over symmetric \(T\) by Part I. In the remaining
+nonsymmetric rank-two case the classification in Part I is exhaustive.
+The preliminary bound shows that a counterexample has type five. Part
+III excludes a triangle of that type. In a star, the triple-corner
+exclusion forces exactly one of \(P,R,V\) to be omitted and \(Q,U\) to
+be effective; Part IV excludes the omissions \(P\) and \(R\). In Part
+\(V\) the omission \(V\) is split by membership of \(V-m\) in \(T\);
+both branches lead to the same impossible residue polynomial. This
+exhausts the possibilities. Consequently \(t(S)\le 4\). No part of this
+implication uses R2-strong, an exhaustive finite multiplicity bound, or
+a numerical test. QED.
+
+\textbf{Optimality.} The example \(S=\langle16,17,19,39\rangle\) is due
+to Moscariello and Strazzanti {[}2{]}. Its generators are minimal. In
+residue order modulo 16 its Apéry set is
+
+\[ (0,17,34,19,36,53,38,39,56,57,58,75,76,77,78,95). \]
+
+Its maximal elements for the semigroup order are \(53,75,77,95\), giving
+\(\operatorname{PF}(S)=\{37,59,61,79\}\). Since \(W=95\), their
+complements are \(58,36,34,16\), all in \(S\). The canonical reduction
+criterion holds, and \(t(S)=4\). This proves sharpness.
+
+\textbf{Scope.} The result does not assert that every Apéry fiber has
+rank at most one. The stronger conjecture R2-strong remains unproved.
+The earlier finite computation through multiplicity 63 and the separate
+bound-five manuscript are not dependencies. The finite certificate
+computations in Parts III and \(V\) are statements about affine forms on
+unbounded parameter domains; the auxiliary numerical checks only test
+the derivations. Favorable GPT and Claude Opus audits are documented in
+the supplement; independent human scrutiny and full formal verification
+remain outstanding.
+
+\section{Evidence and limitations}\label{evidence-and-limitations}
+The mathematical proof uses only the structural arguments and universal
+identities and affine implications stated in the text and supplement.
+For clarity, we distinguish three kinds of additional evidence.
+\begin{itemize}
+\item Actual numerical semigroups: the independent Claude Opus audit
+reports about 1.11 billion minimally generated four-generator instances
+across overlapping bounded search domains, of which about 78.7 million
+were positioned. No type exceeding four was found. Rank was measured
+only in specified domains; no primitive positioned rank-two maximal
+Apéry fiber was found where it was measured. These are search counts,
+not counts of distinct semigroups or a proof for all multiplicities.
+The decomposition and boundary identity were also checked on 118,345
+actual positioned semigroups in a separate bounded experiment.
+\item Genuine three-generator fibers, not necessarily maximal Apéry
+fibers of a positioned four-generator semigroup: 2,516 stars and 1,735
+triangles were checked in the Opus audit, together with the lower-rank
+geometries. These provide nonvacuous tests of the geometric classification
+and boundary coverage. They do not establish that the rank-two
+configurations arise under the complete hypotheses of the theorem.
+\item Relaxed parameter instances: the two group-ring exclusions are
+conditional arguments. In the domains explored no primitive positioned
+rank-two maximal Apéry fiber was found; therefore the numerical tests
+of the terminal configurations necessarily use relaxed data. Opus
+independently tested 1,500 star and 1,500 triangle residue identities,
+including extra-branch cases, with exact weight-set computations. These
+checks test the identities, not the existence of a positioned semigroup
+satisfying the residual hypotheses. They are distinct from the universal
+symbolic verification of all 160 star and 18 triangle comparisons,
+which Opus also independently reconstructed with Z3.
+\end{itemize}
+The complete inter-model report, its code and logs are included as
+provenance in the supplement. Its verdict is favorable, as were the
+prior GPT audits. The new arbitrary-field translation is an editorial
+addition in this revision and was not part of that audit. Full Lean
+formalization is underway separately, with no integral certification
+claimed here. There has been no human expert review, submission or
+publication. No priority claim is made.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  M. Rahimi, \emph{Rings with Canonical Reductions}, Bull. Iran. Math.
+  Soc. 46 (2020), 1801--1825, Theorem 3.13. DOI:
+  10.1007/s41980-020-00360-2. Published Notation 3.12 and Theorem 3.13; preprint arXiv:1712.00755, Notation 3.11 and Theorem 3.12.
+\item
+  A. Moscariello and F. Strazzanti, \emph{Nearly Gorenstein vs Almost
+  Gorenstein Affine Monomial Curves}, Mediterr. J. Math. 18 (2021), 127.
+  DOI: 10.1007/s00009-021-01761-1.
+\item
+  J. Herzog, \emph{Generators and relations of abelian semigroups and
+  semigroup rings}, Manuscripta Math. 3 (1970), 175--193. DOI:
+  10.1007/BF01273309. Classical theorem used as reported in {[}4{]}.
+\item
+  J. Herzog, T. Hibi and D. I. Stamate, \emph{Canonical trace ideal and
+  residue for numerical semigroup rings}, Semigroup Forum 103 (2021),
+  550--566, §2. DOI: 10.1007/s00233-021-10205-x.
+  https://arxiv.org/html/2008.01428
+\item
+  A. Moscariello and A. Sammartano, \emph{Open problems on relations of
+  numerical semigroups}, arXiv:2406.00790v3 (28 September 2026), Problem
+  21. https://arxiv.org/html/2406.00790v3
+\item
+  M. B. Branco, M. C. Faria and J. C. Rosales, \emph{Positioned
+  numerical semigroups}, Quaest. Math. 44 (2021), 679--691. DOI:
+  10.2989/16073606.2020.1742245.
+\item
+  C. Delorme, \emph{Sous-monoïdes d'intersection complète de N}, Ann.
+  Sci. Éc. Norm. Sup. (4) 9 (1976), 145--154.
+  https://www.numdam.org/item/ASENS\_1976\_4\_9\_1\_145\_0/
+\item
+  D. I. Stamate and F. Strazzanti, \emph{Nearly Gorenstein and almost
+  symmetric properties in shifted numerical semigroups}, J. Pure Appl.
+  Algebra (2026), arXiv:2601.19629v1.
+\item
+  K. Chomicz, \emph{The type and cardinality of minimal presentations of
+  numerical semigroups with embedding dimension four},
+  arXiv:2609.04000v1 (3 September 2026).
+\item
+  C. Brower, J. McDonough and C. O'Neill, \emph{Numerical semigroups,
+  polyhedra, and posets IV: walking the faces of the Kunz cone},
+  Algebraic Combinatorics (2025), DOI: 10.5802/alco.425.
+\item
+  E.-A. Ciolan, P. A. García-Sánchez and P. Moree, \emph{Cyclotomic
+  numerical semigroups}, SIAM J. Discrete Math. (2016), DOI:
+  10.1137/140989479.
+\item
+  K. Chomicz, \emph{On numerical semigroups with embedding dimension four},
+  arXiv:2604.25653v3 (17 June 2026).
+  \url{https://arxiv.org/abs/2604.25653v3}.
+\item
+  K. Eto and K.-i. Watanabe, \emph{Inverse polynomials of numerical semigroup rings},
+  J. Algebra 644 (2024), 329--350. DOI: 10.1016/j.jalgebra.2024.01.006.
+  \url{https://arxiv.org/abs/2108.04513}.
+\item
+  Z.-L. Zhang, \emph{Betti sequences of four-generated non-almost-symmetric
+  nearly Gorenstein numerical semigroup rings}, arXiv:2611.05788v1
+  (4 November 2026). \url{https://arxiv.org/abs/2611.05788v1}.
+\end{enumerate}
+
+\end{document}
