@@ -1,0 +1,6 @@
+[submodule "research/h5/public"]
+	path = research/h5/public
+	url = https://github.com/nathan16082006-sys/h5-lattice-of-regions.git
+[submodule "research/finite-groups/part-ii-public"]
+	path = research/finite-groups/part-ii-public
+	url = https://github.com/nathan16082006-sys/finite-groups-cubic-bound.git
