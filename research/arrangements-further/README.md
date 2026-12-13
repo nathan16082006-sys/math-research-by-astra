@@ -1,0 +1,3 @@
+# Further hyperplane arrangement research (phase 5)
+
+**Research notes, not a finished paper.** Archived 30 November 2026 in `phase-5-research-program(3).zip`. The distinct further candidates concern tight lattice quotients for ideal arrangements, independence of rank-generating-function factorization and the fixed-base lattice property, and K(pi,1) properties of proper localizations. The full asphericity problem is not asserted solved. Other phase-5 findings overlap H5-II and Pilaud and must not be double-counted. Proof notes and exact-check scripts were located; their binary/source package is in the prepared local import, not yet in this GitHub directory. Priority and correctness remain to be independently established.
